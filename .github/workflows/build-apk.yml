@@ -69,6 +69,24 @@ jobs:
             keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Persist Android signing identity for future updates
+        run: |
+          KEY_FILE=".github/signing/pooyesh-debug.keystore.b64"
+          mkdir -p .github/signing
+          if [ -f "$KEY_FILE" ]; then
+            base64 -d "$KEY_FILE" > ~/.android/debug.keystore
+            echo "Restored the permanent signing key from the repository."
+          else
+            base64 -w 0 ~/.android/debug.keystore > "$KEY_FILE"
+            printf '\\n' >> "$KEY_FILE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$KEY_FILE"
+            git commit -m "chore: preserve Android signing key for app updates"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "Saved the signing key permanently for future APK updates."
+          fi
+
       - name: Create Android project
         run: npx cap add android
 
