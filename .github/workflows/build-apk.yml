@@ -78,7 +78,7 @@ jobs:
             echo "Restored the permanent signing key from the repository."
           else
             base64 -w 0 ~/.android/debug.keystore > "$KEY_FILE"
-            printf '\\n' >> "$KEY_FILE"
+            printf '\n' >> "$KEY_FILE"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add "$KEY_FILE"
@@ -101,7 +101,7 @@ jobs:
           from pathlib import Path
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
-          permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\\n'
+          permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
           if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
               s = s.replace("<application", permission + "    <application", 1)
           p.write_text(s)
