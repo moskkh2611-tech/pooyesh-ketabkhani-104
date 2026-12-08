@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1559a6">
 <meta name="color-scheme" content="light">
-  <title>پویش کتابخوانی | نسخه ۱.۱.۸</title>
+  <title>پویش کتابخوانی | نسخه ۱.۱.۹</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--header:#1559a6;--primary:#1768bd;--accent:#19a6a0;--bg:#f2f6fb;--panel:#fff;--text:#172b43;--muted:#718096;--line:#e3eaf2;--danger:#d74747;--shadow:0 8px 24px rgba(22,54,91,.07);--font:'Vazirmatn',Tahoma,sans-serif;--fs:13px}
@@ -227,7 +227,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
     <div class="brand-mark" aria-label="عکس پروفایل">ص</div>
     <div><h1>پویش کتابخوانی</h1><p>مدیریت کتاب‌ها، اعضا و امانت‌ها</p></div>
   </div>
-  <div class="header-meta"><span class="version">نسخه ۱.۱.۷</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
+  <div class="header-meta"><span class="version">نسخه ۱.۱.۹</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
     <button class="dots-btn" id="adminMenuBtn" type="button" aria-label="گزینه‌های مدیریت" aria-expanded="false">⋮</button>
     <div class="admin-dropdown" id="adminDropdown" hidden>
       <button type="button" id="openRefreshToolsBtn">رفرش اطلاعات (بدون حذف)</button>
@@ -423,7 +423,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
   <button type="button" data-mobile-target="reports"><span>▥</span><small>گزارش</small></button>
   <button type="button" data-mobile-target="settings"><span>⚙</span><small>تنظیمات</small></button>
 </nav>
-<footer>پویش کتابخوانی <span>نسخهٔ ۱.۱.۸</span> · نسخه مستقل اندروید</footer>
+<footer>پویش کتابخوانی <span>نسخهٔ ۱.۱.۹</span> · نسخه مستقل اندروید</footer>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script>/* inline database.js */
 /* IndexedDB persistence layer */
@@ -1015,7 +1015,7 @@ function downloadBlob(blob, filename) {
 }
 async function createBackup() {
   const [assets, settings, history, people] = await Promise.all([DB.all(), DB.allSettings(), DB.allHistory(), DB.allPeople()]);
-  const payload={application:"Karimi Library",version:"1.1.0",createdAt:new Date().toISOString(),assets,settings,history,people};
+  const payload={application:"Karimi Library",version:"1.1.9",createdAt:new Date().toISOString(),assets,settings,history,people};
   downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"}),`karimi-library-backup-${new Date().toISOString().slice(0,10)}.json`);
 }
 async function restoreBackup(file) {
@@ -1169,7 +1169,7 @@ function render(){
     <td>${a.imageData?`<img class="thumb" src="${a.imageData}" alt="تصویر ${escapeHtml(a.product)}" data-detail="${a.id}">`:'<span class="no-image">—</span>'}</td>
     <td><b>${escapeHtml(a.code)}</b></td><td><button class="product-link" data-detail="${a.id}">${escapeHtml(a.product)}</button></td>
     <td>${escapeHtml(a.department||"—")}</td><td>${escapeHtml(a.ageGroup||"—")}</td><td>${escapeHtml(a.dimensions||"—")}</td><td>${escapeHtml([a.storage,a.location].filter(Boolean).join(" / ")||"—")}</td>
-    <td>${escapeHtml(a.recipient||"—")}</td><td>${escapeHtml(displayJalali(a.loanDate))}</td><td>${escapeHtml(a.dueDate?displayJalali(a.dueDate):"—")}</td><td>${escapeHtml((a.actualReturnDate||a.returnDate)?displayJalali(a.actualReturnDate||a.returnDate):"—")}</td><td>${faNumber(calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status))}</td><td><span class="status ${a.status}">${a.status==="borrowed"?"امانت‌داده‌شده":"موجود"}</span></td>
+    <td>${escapeHtml(a.recipient||"—")}</td><td>${escapeHtml(displayJalali(a.loanDate))}</td><td>${escapeHtml(a.dueDate?displayJalali(a.dueDate):"—")}</td><td>${escapeHtml((a.actualReturnDate||a.returnDate)?displayJalali(a.actualReturnDate||a.returnDate):"—")}</td><td>${displayLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status)}</td><td><span class="status ${a.status}">${a.status==="borrowed"?"امانت‌داده‌شده":"موجود"}</span></td>
     <td><div class="row-actions">${window.SolhaAuth?.can("assets_edit")?`<button data-edit="${a.id}" title="ویرایش">ویرایش</button>`:""}${window.SolhaAuth?.can("assets_loan")?`<button data-loan="${a.id}" title="تغییر وضعیت">${a.status==="borrowed"?"بازگشت":"امانت"}</button>`:""}${window.SolhaAuth?.can("assets_delete")?`<button class="delete" data-delete="${a.id}" title="حذف">حذف</button>`:""}</div></td></tr>`).join(""):`<tr><td colspan="14" class="empty">هیچ کتاب مطابق جستجو یافت نشد.</td></tr>`;
   populateFilters();renderReports();$("storageInfo").textContent=`ذخیره‌شده روی همین دستگاه · ${faNumber(assets.length)} رکورد`;
 }
@@ -1380,7 +1380,7 @@ function setTheme(name){const cfg=themes[name];if(!cfg)return;applyAppearance({.
 // تقویم انتخاب تاریخ شمسی با ارقام فارسی
 let jalaliPickerTarget=null, jalaliPickerYear=1405, jalaliPickerMonth=1;
 function faDigits(v){return String(v).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);}
-function jalaliParts(date=new Date()){const p=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date),o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=+x.value;});return o;}
+function jalaliParts(date=null){if(!date)date=new Date(localISODate()+"T12:00:00Z");const p=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(date),o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=+x.value;});return o;}
 function renderJalaliCalendar(){const first=jalaliToGregorian(`${jalaliPickerYear}/${String(jalaliPickerMonth).padStart(2,"0")}/01`),d=new Date(first+"T12:00:00");const title=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long",year:"numeric"}).format(d);$("jalaliMonthTitle").textContent=title;let offset=(d.getDay()+1)%7;let days=jalaliPickerMonth<=6?31:jalaliPickerMonth<=11?30:29;try{jalaliToGregorian(`${jalaliPickerYear}/12/30`);if(jalaliPickerMonth===12)days=30;}catch(_){}let html=["ش","ی","د","س","چ","پ","ج"].map(x=>`<div class="weekday">${x}</div>`).join("");for(let i=0;i<offset;i++)html+="<span></span>";for(let day=1;day<=days;day++)html+=`<button type="button" data-jday="${day}">${faDigits(day)}</button>`;$("jalaliCalendar").innerHTML=html;}
 document.querySelectorAll(".jalali-date").forEach(el=>el.addEventListener("click",()=>{jalaliPickerTarget=el;const parts=jalaliParts();const v=el.value?normalizeDigits(el.value).split("/").map(Number):[parts.year,parts.month,parts.day];jalaliPickerYear=v[0]||1405;jalaliPickerMonth=v[1]||1;renderJalaliCalendar();openModal("jalaliPickerModal");}));
 let returnPickerYear=1405,returnPickerMonth=1;
@@ -1390,16 +1390,64 @@ $("jalaliPrev").addEventListener("click",()=>{if(--jalaliPickerMonth<1){jalaliPi
 $("audienceAgeFilter").addEventListener("change",render);
 
 
-function localISODate(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+let appInternalCalendar=null,appClockTickerStarted=false;
+function internalTodayISO(){
+  if(!appInternalCalendar?.baseDate)return "";
+  const elapsed=Math.max(Number(appInternalCalendar.elapsedDays)||0,Math.floor((Date.now()-Number(appInternalCalendar.anchorMs||Date.now()))/86400000));
+  if(elapsed>(Number(appInternalCalendar.elapsedDays)||0))appInternalCalendar.elapsedDays=elapsed;
+  const d=new Date(appInternalCalendar.baseDate+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+elapsed);
+  return d.toISOString().slice(0,10);
+}
+function localISODate(){return internalTodayISO();}
+async function persistInternalCalendar(){if(appInternalCalendar)await DB.setSetting("app_internal_calendar",appInternalCalendar);}
+function startInternalClockTicker(){
+  if(appClockTickerStarted)return;appClockTickerStarted=true;
+  const tick=async()=>{if(!appInternalCalendar)return;const old=Number(appInternalCalendar.elapsedDays)||0;internalTodayISO();if(old!==appInternalCalendar.elapsedDays){await persistInternalCalendar();await refresh();}};
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")tick().catch(console.error);});
+  setInterval(()=>tick().catch(console.error),60000);
+}
+function renderInitialDateCalendar(year,month,selected){
+  const first=jalaliToGregorian(`${year}/${String(month).padStart(2,"0")}/01`),d=new Date(first+"T12:00:00Z");
+  $("initialDateMonthTitle").textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long",year:"numeric",timeZone:"UTC"}).format(d);
+  const offset=(d.getUTCDay()+1)%7;let days=month<=6?31:month<=11?30:29;
+  if(month===12){try{jalaliToGregorian(`${year}/12/30`);days=30;}catch(_){days=29;}}
+  let html=["ش","ی","د","س","چ","پ","ج"].map(x=>'<div class="weekday">'+x+'</div>').join("");
+  for(let i=0;i<offset;i++)html+="<span></span>";
+  for(let day=1;day<=days;day++){const value=`${year}/${String(month).padStart(2,"0")}/${String(day).padStart(2,"0")}`;html+=`<button type="button" data-initial-date="${day}" class="${selected===value?"selected":""}">${faDigits(day)}</button>`;}
+  $("initialDateCalendar").innerHTML=html;
+}
+async function ensureInternalCalendar(){
+  const saved=await DB.getSetting("app_internal_calendar");
+  if(saved?.value?.baseDate&&Number.isFinite(Number(saved.value.anchorMs))){
+    appInternalCalendar=saved.value;
+    const elapsed=Math.max(Number(appInternalCalendar.elapsedDays)||0,Math.floor((Date.now()-Number(appInternalCalendar.anchorMs))/86400000));
+    if(elapsed>(Number(appInternalCalendar.elapsedDays)||0)){appInternalCalendar.elapsedDays=elapsed;await persistInternalCalendar();}
+    startInternalClockTicker();return;
+  }
+  const parts=jalaliParts(new Date()),yearStart=parts.year;
+  let year=yearStart,month=parts.month,selected="";
+  document.body.insertAdjacentHTML("beforeend",`<div class="modal open" id="initialDateSetupModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2>تنظیم تاریخ شروع برنامه</h2></div><p>امروز چندم است؟ تاریخ صحیح امروز را از تقویم انتخاب کن. برنامه از این تاریخ، روزها را به‌صورت داخلی و مستقل از تاریخ گوشی جلو می‌برد.</p><div class="return-calendar-head"><button class="btn small ghost" id="initialDatePrev" type="button">ماه قبل</button><strong id="initialDateMonthTitle"></strong><button class="btn small ghost" id="initialDateNext" type="button">ماه بعد</button></div><div id="initialDateCalendar" class="jalali-calendar"></div><p id="initialDateChosen" class="muted">هنوز تاریخی انتخاب نشده است.</p><div class="modal-actions"><button class="btn primary" id="saveInitialDate" type="button" disabled>تأیید و شروع برنامه</button></div></div></div>`);
+  const draw=()=>renderInitialDateCalendar(year,month,selected);draw();
+  $("initialDatePrev").addEventListener("click",()=>{if(--month<1){month=12;year--;}draw();});
+  $("initialDateNext").addEventListener("click",()=>{if(++month>12){month=1;year++;}draw();});
+  $("initialDateCalendar").addEventListener("click",e=>{const b=e.target.closest("[data-initial-date]");if(!b)return;selected=`${year}/${String(month).padStart(2,"0")}/${String(+b.dataset.initialDate).padStart(2,"0")}`;$("initialDateChosen").textContent="تاریخ انتخاب‌شده: "+faDigits(selected);$("saveInitialDate").disabled=false;draw();});
+  await new Promise(resolve=>$("saveInitialDate").addEventListener("click",async()=>{
+    if(!selected)return;
+    appInternalCalendar={baseDate:jalaliToGregorian(selected),anchorMs:Date.now(),elapsedDays:0};
+    await persistInternalCalendar();startInternalClockTicker();
+    $("initialDateSetupModal").remove();resolve();
+  },{once:true}));
+}
 function calculateLateDays(due,actual,status){if(!due)return 0;const end=actual||((status==="borrowed")?localISODate():"");if(!end)return 0;const s=Date.parse(due+"T00:00:00Z"),e=Date.parse(end+"T00:00:00Z");if(!Number.isFinite(s)||!Number.isFinite(e))return 0;return Math.max(0,Math.floor((e-s)/86400000));}
+function displayLateDays(due,actual,status){const days=calculateLateDays(due,actual,status);return days>0?faNumber(days):"";}
 function localNotificationPlugin(){return window.Capacitor?.Plugins?.LocalNotifications||null;}
 async function cancelDueReminder(a){const p=localNotificationPlugin();if(!p||!a?.id)return;try{await p.cancel({notifications:[{id:100000+(Number(a.id)%2000000000)}]});}catch(e){console.warn(e);}}
-async function scheduleDueReminder(a,ask){const p=localNotificationPlugin();if(!p||!a?.id||!a.dueDate||a.status!=="borrowed")return false;try{let permission=await p.checkPermissions();if(permission.display!=="granted"&&ask)permission=await p.requestPermissions();if(permission.display!=="granted"){if(ask)toast("برای اعلان موعد بازگشت، مجوز اعلان را فعال کن.",true);return false;}if(p.createChannel)await p.createChannel({id:"loan-due-reminders",name:"یادآوری موعد بازگشت",description:"اعلان موعد بازگشت کتاب‌های امانت‌داده‌شده",importance:4});const parts=a.dueDate.split("-").map(Number);let at=new Date(parts[0],parts[1]-1,parts[2],9,0,0,0);if(at.getTime()<=Date.now()){if(localISODate()!==a.dueDate)return false;at=new Date(Date.now()+60000);}const id=100000+(Number(a.id)%2000000000);await p.cancel({notifications:[{id:id}]});await p.schedule({notifications:[{id:id,title:"یادآوری موعد بازگشت کتاب",body:"کتاب: "+(a.product||"—")+" | امانت‌گیرنده: "+(a.recipient||"—")+" | تلفن: "+(a.recipientPhone||"ثبت نشده"),schedule:{at:at,allowWhileIdle:true},channelId:"loan-due-reminders"}]});return true;}catch(e){console.warn("Reminder schedule failed",e);if(ask)toast("زمان‌بندی اعلان انجام نشد: "+(e.message||e),true);return false;}}
+async function scheduleDueReminder(a,ask){const p=localNotificationPlugin();if(!p||!a?.id||!a.dueDate||a.status!=="borrowed")return false;try{let permission=await p.checkPermissions();if(permission.display!=="granted"&&ask)permission=await p.requestPermissions();if(permission.display!=="granted"){if(ask)toast("برای اعلان موعد بازگشت، مجوز اعلان را فعال کن.",true);return false;}if(p.createChannel)await p.createChannel({id:"loan-due-reminders",name:"یادآوری موعد بازگشت",description:"اعلان موعد بازگشت کتاب‌های امانت‌داده‌شده",importance:4});const remainingDays=Math.floor((Date.parse(a.dueDate+"T00:00:00Z")-Date.parse(localISODate()+"T00:00:00Z"))/86400000);let at=new Date(Date.now()+Math.max(0,remainingDays)*86400000);at.setHours(9,0,0,0);if(remainingDays<=0)at=new Date(Date.now()+60000);const id=100000+(Number(a.id)%2000000000);await p.cancel({notifications:[{id:id}]});await p.schedule({notifications:[{id:id,title:"یادآوری موعد بازگشت کتاب",body:"کتاب: "+(a.product||"—")+" | امانت‌گیرنده: "+(a.recipient||"—")+" | تلفن: "+(a.recipientPhone||"ثبت نشده"),schedule:{at:at,allowWhileIdle:true},channelId:"loan-due-reminders"}]});return true;}catch(e){console.warn("Reminder schedule failed",e);if(ask)toast("زمان‌بندی اعلان انجام نشد: "+(e.message||e),true);return false;}}
 async function confirmReturn(){const a=assets.find(x=>x.id===pendingReturnId);if(!a)return;let actual;try{actual=jalaliToGregorian($("actualReturnPicker").value);}catch(err){toast(err.message,true);return;}if(!actual){toast("تاریخ واقعی بازگشت را انتخاب کن.",true);return;}if(actual<(a.loanDate||"")){toast("تاریخ بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}const now=new Date(),time=now.toTimeString().slice(0,5),late=calculateLateDays(a.dueDate,actual,"available");a.status="available";a.actualReturnDate=actual;a.returnTime=time;await cancelDueReminder(a);await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"بازگشت کتاب",recipient:a.recipient||"",recipientPhone:a.recipientPhone||"",loanDate:a.loanDate||"",dueDate:a.dueDate||"",actualReturnDate:actual,eventDate:actual,eventTime:time,lateDays:late,createdAt:now.toISOString(),details:late?"کتاب با "+late+" روز تأخیر بازگشت":"کتاب در موعد مقرر یا زودتر بازگشت"});await DB.put(a);pendingReturnId=null;closeModal("returnDateModal");await refresh();toast(late?"بازگشت ثبت شد؛ "+faNumber(late)+" روز تأخیر.":"بازگشت کتاب ثبت شد.");}
 $("confirmReturnBtn").addEventListener("click",confirmReturn);
 const reportLabels={code:"کد کتاب",product:"نام کتاب",recipient:"امانت‌گیرنده",recipientPhone:"تلفن امانت‌گیرنده",loanDate:"تاریخ امانت",dueDate:"موعد بازگشت",actualReturnDate:"تاریخ بازگشت واقعی",lateDays:"تعداد روزهای تأخیر",status:"وضعیت بازگشت",department:"موضوع"};
 function reportColumns(){return ["code","product",...Array.from(document.querySelectorAll("[data-report-col]:checked")).map(x=>x.dataset.reportCol).filter(x=>x!=="code"&&x!=="product")];}
-function reportValue(a,k){if(k==="dueDate")return a.dueDate?displayJalali(a.dueDate):"—";if(k==="actualReturnDate"){const d=a.actualReturnDate||a.returnDate;return d?displayJalali(d):"—";}if(k==="loanDate")return a.loanDate?displayJalali(a.loanDate):"—";if(k==="lateDays")return String(calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status));if(k==="status")return a.status==="borrowed"?"امانت‌داده‌شده":"بازگشته / موجود";return a[k]||"—";}
+function reportValue(a,k){if(k==="dueDate")return a.dueDate?displayJalali(a.dueDate):"—";if(k==="actualReturnDate"){const d=a.actualReturnDate||a.returnDate;return d?displayJalali(d):"—";}if(k==="loanDate")return a.loanDate?displayJalali(a.loanDate):"—";if(k==="lateDays")return displayLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(k==="status")return a.status==="borrowed"?"امانت‌داده‌شده":"بازگشته / موجود";return a[k]||"—";}
 function getLoanReportRows(){const from=$("reportFromDate").value?jalaliToGregorian($("reportFromDate").value):"",to=$("reportToDate").value?jalaliToGregorian($("reportToDate").value):"",status=$("reportStatus").value,recipient=$("reportRecipientFilter").value.trim().toLocaleLowerCase("fa");return assets.filter(a=>{const loan=a.loanDate||"";if(from&&(!loan||loan<from))return false;if(to&&(!loan||loan>to))return false;if(recipient&&!String(a.recipient||"").toLocaleLowerCase("fa").includes(recipient))return false;const late=calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(status==="borrowed"&&a.status!=="borrowed")return false;if(status==="available"&&a.status!=="available")return false;if(status==="overdue"&&late<=0)return false;return true;}).sort(naturalCodeCompare);}
 let currentLoanReport=[];
 function renderLoanReport(){const rows=getLoanReportRows(),cols=reportColumns(),esc=escapeHtml;currentLoanReport=rows;const head=cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join(""),body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join("");$("loanReportPreview").innerHTML='<div class="table-footer"><span>تعداد رکورد: '+faNumber(rows.length)+'</span><span>کد و نام کتاب همیشه در گزارش هستند.</span></div><table><thead><tr>'+head+'</tr></thead><tbody>'+(body||'<tr><td class="empty" colspan="'+cols.length+'">موردی مطابق فیلترها پیدا نشد.</td></tr>')+'</tbody></table>';}
@@ -1408,7 +1456,7 @@ $("resetLoanReportBtn").addEventListener("click",()=>{$("reportFromDate").value=
 $("loanReportExcelBtn").addEventListener("click",async()=>{const rows=currentLoanReport.length?currentLoanReport:getLoanReportRows(),cols=reportColumns();if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است.",true);return;}const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("گزارش امانت‌ها",{views:[{rightToLeft:true}]});ws.columns=cols.map(k=>({header:reportLabels[k],key:k,width:k==="product"?30:20}));rows.forEach(a=>{const row={};cols.forEach(k=>row[k]=reportValue(a,k));ws.addRow(row);});ws.getRow(1).font={bold:true};const buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-loan-report.xlsx");});
 $("loanReportPdfBtn").addEventListener("click",()=>{const rows=currentLoanReport.length?currentLoanReport:getLoanReportRows(),cols=reportColumns(),esc=escapeHtml,body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join(""),w=window.open("","_blank");if(!w){toast("اجازهٔ بازشدن پنجرهٔ گزارش را بده.",true);return;}w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گزارش امانت‌ها</title><style>body{font-family:Tahoma,Arial;font-size:11px;padding:15px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;text-align:right}th{background:#e8eef5}@page{size:A4 landscape;margin:10mm}</style><h2>گزارش امانت‌های پویش کتابخوانی</h2><p>تعداد رکورد: '+rows.length+'</p><table><thead><tr>'+cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>window.print();<\/script></html>');w.document.close();});
 
-async function init(){try{await openDatabase();await refresh();refreshSelectiveBackupCount();for(const loan of assets.filter(x=>x.status==="borrowed"&&x.dueDate))await scheduleDueReminder(loan,false);const saved=await DB.getSetting("appearance");applyAppearance(saved?.value||{...themes.solha,theme:"solha",font:"'Vazirmatn',Tahoma,sans-serif",fontSize:13});}catch(e){toast("خطا در راه‌اندازی پایگاه داده: "+e.message,true);}}
+async function init(){try{await openDatabase();await ensureInternalCalendar();await refresh();refreshSelectiveBackupCount();for(const loan of assets.filter(x=>x.status==="borrowed"&&x.dueDate))await scheduleDueReminder(loan,false);const saved=await DB.getSetting("appearance");applyAppearance(saved?.value||{...themes.solha,theme:"solha",font:"'Vazirmatn',Tahoma,sans-serif",fontSize:13});}catch(e){toast("خطا در راه‌اندازی پایگاه داده: "+e.message,true);}}
 $("assetForm").addEventListener("submit",saveAsset);
 $("resetFormBtn").addEventListener("click",resetForm);$("newAssetBtn").addEventListener("click",()=>{resetForm();$("formPanel").scrollIntoView({behavior:"smooth"});});
 async function imageFileToDataURL(file,maxSide=1400,quality=.82){
@@ -1466,7 +1514,7 @@ $("exportOperationsPdfBtn").addEventListener("click",async()=>{try{const allOper
 const backupColumnLabels={code:"کد کتاب",product:"نام کتاب",department:"موضوع",ageGroup:"رده سنی کتاب",dimensions:"نویسنده",storage:"ناشر",location:"قفسه",recipient:"امانت‌گیرنده",recipientPhone:"تلفن امانت‌گیرنده",loanDate:"تاریخ امانت",dueDate:"موعد بازگشت",actualReturnDate:"تاریخ بازگشت واقعی",lateDays:"روزهای تأخیر",status:"وضعیت"};
 function getSelectiveBackupRows(){const recipient=$("backupRecipientFilter").value.trim().toLocaleLowerCase("fa"),department=$("backupDepartmentFilter").value.trim().toLocaleLowerCase("fa"),status=$("backupStatusFilter").value,overdue=$("backupOverdueOnly").checked;return assets.filter(a=>(!recipient||String(a.recipient||"").toLocaleLowerCase("fa").includes(recipient))&&(!department||String(a.department||"").toLocaleLowerCase("fa").includes(department))&&(!status||a.status===status)&&(!overdue||calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status)>0)).sort(naturalCodeCompare);}
 function getSelectiveBackupColumns(){return ["code","product",...Array.from(document.querySelectorAll("[data-backup-col]:checked")).map(x=>x.dataset.backupCol).filter(k=>k!=="code"&&k!=="product")];}
-function selectiveBackupValue(a,k){if(k==="loanDate"||k==="dueDate"||k==="actualReturnDate"){const v=k==="actualReturnDate"?(a.actualReturnDate||a.returnDate):a[k];return v?displayJalali(v):"";}if(k==="lateDays")return calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(k==="status")return a.status==="borrowed"?"امانت‌داده‌شده":"موجود";return a[k]??"";}
+function selectiveBackupValue(a,k){if(k==="loanDate"||k==="dueDate"||k==="actualReturnDate"){const v=k==="actualReturnDate"?(a.actualReturnDate||a.returnDate):a[k];return v?displayJalali(v):"";}if(k==="lateDays")return displayLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(k==="status")return a.status==="borrowed"?"امانت‌داده‌شده":"موجود";return a[k]??"";}
 function refreshSelectiveBackupCount(){$("backupSelectiveCount").textContent="تعداد رکورد مطابق فیلترها: "+faNumber(getSelectiveBackupRows().length)+" · کد و نام کتاب همیشه در خروجی هستند.";}
 function exportSelectiveBackupCsv(){const rows=getSelectiveBackupRows(),cols=getSelectiveBackupColumns(),data=[[...cols.map(k=>backupColumnLabels[k])],...rows.map(a=>cols.map(k=>selectiveBackupValue(a,k)))];const csv="\uFEFF"+data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pooyesh-selective-backup.csv");toast("خروجی گزینشی CSV آماده شد.");}
 async function exportSelectiveBackupExcel(){const rows=getSelectiveBackupRows(),cols=getSelectiveBackupColumns();if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است.",true);return;}const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("خروجی گزینشی",{views:[{rightToLeft:true}]});ws.columns=cols.map(k=>({header:backupColumnLabels[k],key:k,width:k==="product"?30:20}));rows.forEach(a=>{const row={};cols.forEach(k=>row[k]=selectiveBackupValue(a,k));ws.addRow(row);});ws.getRow(1).font={bold:true};ws.autoFilter={from:1,to:cols.length};const buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-selective-backup.xlsx");toast("خروجی گزینشی Excel آماده شد.");}
