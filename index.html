@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1559a6">
 <meta name="color-scheme" content="light">
-  <title>پویش کتابخوانی | نسخه ۱.۰</title>
+  <title>پویش کتابخوانی | نسخه ۱.۱.۲</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--header:#1559a6;--primary:#1768bd;--accent:#19a6a0;--bg:#f2f6fb;--panel:#fff;--text:#172b43;--muted:#718096;--line:#e3eaf2;--danger:#d74747;--shadow:0 8px 24px rgba(22,54,91,.07);--font:'Vazirmatn',Tahoma,sans-serif;--fs:13px}
@@ -177,6 +177,35 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 .age-group-options input[type=checkbox]{width:16px;height:16px;min-width:16px;margin:0;accent-color:var(--primary)}
 .age-other-field{margin-top:2px}
 .age-other-field[hidden]{display:none}
+
+/* v1.1.2 — centered dialogs, universal top-left close control and review reporting */
+.modal{align-items:center!important;justify-content:center!important;padding:12px!important;z-index:120}
+.modal-card{position:relative;width:min(680px,100%);max-height:88dvh;overflow:auto;border-radius:16px!important;margin:auto}
+.modal-head{padding-left:44px;min-height:38px}
+.modal-head>[data-close],.modal-head>.modal-universal-close{position:absolute!important;left:14px!important;right:auto!important;top:14px!important;z-index:8}
+.modal-actions{position:sticky;bottom:-14px;background:var(--panel);padding:10px 0 2px;z-index:4}
+#personPickerModal .modal-card{width:min(520px,100%);display:flex;flex-direction:column;gap:12px}
+#personPickerModal .modal-actions{display:flex;justify-content:stretch}
+#confirmPersonSelect{flex:1;min-height:48px;font-size:1.02em}
+#jalaliPickerModal .modal-card{width:min(440px,100%)}
+#detailModal .modal-head{direction:rtl}
+.review-details{margin-top:16px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.review-details h3{margin:0 0 12px;font-size:1.05em}
+.review-details .form-grid{margin-bottom:10px}
+.review-report-actions{margin:14px 0}
+.review-report-results{margin-top:12px}
+.review-report-results .table-scroll{max-height:48vh}
+.review-report-results table,.review-preview-table{min-width:680px}
+.review-report-results td,.review-preview-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.review-report-results .review-text-cell,.review-preview-table .review-text-cell{min-width:220px;max-width:380px;line-height:1.8}
+#reviewReportPreviewModal .modal-card{width:min(1050px,100%)}
+@media(max-width:780px){
+  .modal{align-items:center!important;padding:10px!important}
+  .modal-card{max-height:86dvh;padding:14px!important;border-radius:16px!important}
+  .review-report-actions{display:grid;grid-template-columns:1fr 1fr}
+  .review-report-actions .btn{white-space:normal;min-height:46px}
+  #personPickerModal .modal-card{width:min(100%,520px)}
+}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
@@ -242,7 +271,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
           <label>عنوان کتاب <b>*</b><input id="product" required maxlength="180" placeholder="نام کتاب"></label>
           <label>موضوع<input id="department" maxlength="120"></label>
           <div class="age-group-field">
-            <span class="age-group-title">رده سنی (امکان انتخاب چند مورد)</span>
+            <span class="age-group-title">رده سنی کتاب (امکان انتخاب چند مورد)</span>
             <div class="age-group-options" id="ageGroupOptions">
               <label><input type="checkbox" value="خردسال"> خردسال</label>
               <label><input type="checkbox" value="کودک"> کودک</label>
@@ -257,7 +286,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
           <label>ناشر<input id="storage" maxlength="120"></label>
           <label>قفسه / محل نگهداری<input id="location" maxlength="180"></label>
           <label>نویسنده<input id="dimensions" maxlength="160" placeholder="نام نویسنده"></label>
-          <label>رده سنی مخاطب<div class="age-group-options" id="audienceAgeOptions">
+          <label>رده سنی امانت‌گیرنده<div class="age-group-options" id="audienceAgeOptions">
             <label><input type="checkbox" value="خردسال"> خردسال</label><label><input type="checkbox" value="کودک"> کودک</label><label><input type="checkbox" value="نوجوان"> نوجوان</label><label><input type="checkbox" value="جوان"> جوان</label><label><input type="checkbox" value="بزرگسال"> بزرگسال</label><label><input type="checkbox" value="همهٔ سنین"> همهٔ سنین</label>
           </div></label>
           <label>نوع مالکیت کتاب<select id="ownershipType"><option value="donated">اهدایی</option><option value="organizer">متعلق به برگزارکننده</option><option value="temporary-loan">امانت دریافتی برای استفاده تا پایان پویش</option></select></label>
@@ -286,13 +315,13 @@ body:not([data-theme="dark"]) { background:var(--bg); }
         <select id="departmentFilter"><option value="">تمام موضوع‌ها</option></select>
         <select id="storageFilter"><option value="">تمام ناشرها</option></select>
         <select id="locationFilter"><option value="">تمام قفسه‌ها</option></select>
-        <select id="audienceAgeFilter"><option value="">تمام رده‌های سنی مخاطب</option><option>خردسال</option><option>کودک</option><option>نوجوان</option><option>جوان</option><option>بزرگسال</option><option>همهٔ سنین</option></select>
+        <select id="audienceAgeFilter"><option value="">تمام رده‌های سنی امانت‌گیرنده</option><option>خردسال</option><option>کودک</option><option>نوجوان</option><option>جوان</option><option>بزرگسال</option><option>همهٔ سنین</option></select>
         <select id="statusFilter"><option value="">تمام وضعیت‌ها</option><option value="available">موجود</option><option value="borrowed">امانت‌داده‌شده</option></select>
         <select id="sortOrder" aria-label="ترتیب"><option value="asc">کد: صعودی</option><option value="desc">کد: نزولی</option></select>
       </div>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی</th><th>نویسنده</th><th>ناشر / قفسه</th><th>امانت‌گیرنده</th><th>تاریخ امانت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <thead><tr><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی کتاب</th><th>نویسنده</th><th>ناشر / قفسه</th><th>امانت‌گیرنده</th><th>تاریخ امانت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody id="assetRows"><tr><td colspan="11" class="empty">در حال بارگذاری…</td></tr></tbody>
         </table>
       </div>
@@ -319,11 +348,27 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <button class="btn primary" id="saveAppearanceBtn">ذخیره تنظیمات ظاهر</button>
       <div class="panel" id="passwordModePanel" style="margin-top:14px;padding:12px"><h3 style="margin-top:0">امنیت ورود</h3><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="disableLoginPassword" style="width:22px;height:22px"> حذف صفحهٔ ورود و بازکردن برنامه بدون رمز</label><p class="notice">هشدار: با فعال‌کردن این گزینه، هر فردی که به این دستگاه دسترسی داشته باشد می‌تواند وارد کتابخانه شود. فقط برای دستگاه شخصی یا محیط کنترل‌شده استفاده کنید.</p></div>
     </article>
+    <article class="panel support-review-panel" data-mobile-page="settings">
+      <h3>پشتیبانی و گزارش نظر خوانندگان</h3>
+      <p class="muted">گزارش نظرهای ثبت‌شده با امکان ترکیب هم‌زمان فیلترهای کتاب، امانت‌گیرنده و رده سنی کتاب</p>
+      <div class="form-grid review-filter-grid">
+        <label>نام کتاب<input id="reviewBookFilter" list="reviewBookOptions" placeholder="نام کامل یا بخشی از نام کتاب"><datalist id="reviewBookOptions"></datalist></label>
+        <label>نام امانت‌گیرنده<input id="reviewRecipientFilter" list="reviewRecipientOptions" placeholder="نام کامل یا بخشی از نام"><datalist id="reviewRecipientOptions"></datalist></label>
+        <label class="wide">رده سنی کتاب<select id="reviewAgeFilter"><option value="">تمام رده‌های سنی کتاب</option></select></label>
+      </div>
+      <div class="stack-actions review-report-actions">
+        <button class="btn primary" id="generateReviewReportBtn" type="button">اعمال فیلتر و نمایش گزارش</button>
+        <button class="btn secondary" id="openReviewPreviewBtn" type="button">پیش‌نمایش گزارش</button>
+        <button class="btn secondary" id="exportReviewReportBtn" type="button">خروجی CSV نظرات</button>
+        <button class="btn ghost" id="clearReviewFiltersBtn" type="button">پاک‌کردن فیلترها</button>
+      </div>
+      <div id="reviewReportResults" class="review-report-results"><p class="muted">برای مشاهده گزارش، فیلترها را اعمال کنید.</p></div>
+    </article>
   </div>
 </section>
 </main>
 
-<div class="modal" id="importModal" aria-hidden="true"><div class="modal-card large-modal"><div class="modal-head"><div><h2>پیش‌نمایش ورود اطلاعات اکسل</h2><p id="importMeta"></p></div><button class="icon-btn" data-close="importModal" aria-label="بستن">×</button></div><div class="import-options"><label>رفتار کدهای تکراری<select id="duplicateMode"><option value="skip">ردکردن موارد تکراری</option><option value="update">به‌روزرسانی موارد موجود</option><option value="all">ورود همه (با کد جدید تکراری)</option></select></label></div><div class="table-scroll preview-scroll"><table><thead><tr><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی</th><th>ناشر</th><th>قفسه</th><th>نویسنده</th><th>وضعیت</th><th>اعتبار</th></tr></thead><tbody id="importPreviewRows"></tbody></table></div><div class="modal-actions"><button class="btn ghost" data-close="importModal">لغو</button><button class="btn primary" id="confirmImportBtn">تأیید و ثبت اطلاعات</button></div></div></div>
+<div class="modal" id="importModal" aria-hidden="true"><div class="modal-card large-modal"><div class="modal-head"><div><h2>پیش‌نمایش ورود اطلاعات اکسل</h2><p id="importMeta"></p></div><button class="icon-btn" data-close="importModal" aria-label="بستن">×</button></div><div class="import-options"><label>رفتار کدهای تکراری<select id="duplicateMode"><option value="skip">ردکردن موارد تکراری</option><option value="update">به‌روزرسانی موارد موجود</option><option value="all">ورود همه (با کد جدید تکراری)</option></select></label></div><div class="table-scroll preview-scroll"><table><thead><tr><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی کتاب</th><th>ناشر</th><th>قفسه</th><th>نویسنده</th><th>وضعیت</th><th>اعتبار</th></tr></thead><tbody id="importPreviewRows"></tbody></table></div><div class="modal-actions"><button class="btn ghost" data-close="importModal">لغو</button><button class="btn primary" id="confirmImportBtn">تأیید و ثبت اطلاعات</button></div></div></div>
 
 <div class="modal" id="personPickerModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>انتخاب امانت‌گیرنده</h2><button class="icon-btn" data-close="personPickerModal">×</button></div><label>انتخاب شخص ذخیره‌شده<select id="savedPersonSelect"><option value="">انتخاب کنید</option></select></label><label>یا نام شخص جدید<input id="newLoanPerson" placeholder="در صورت نیاز نام جدید را بنویسید"></label><div class="modal-actions"><button class="btn ghost" data-close="personPickerModal">لغو</button><button class="btn primary" id="confirmPersonSelect">ثبت امانت</button></div></div></div>
 <div class="modal" id="jalaliPickerModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><button class="icon-btn" id="jalaliPrev">‹</button><h2 id="jalaliMonthTitle">انتخاب تاریخ شمسی</h2><button class="icon-btn" id="jalaliNext">›</button></div><div id="jalaliCalendar" class="jalali-calendar"></div><div class="modal-actions"><button class="btn ghost" data-close="jalaliPickerModal">لغو</button></div></div></div>
@@ -353,6 +398,13 @@ body:not([data-theme="dark"]) { background:var(--bg); }
   <section class="danger-section"><h3>بازنشانی کامل کتابخانه</h3><p class="muted">تمام کتاب‌ها، تصاویر جلد، امانت‌ها، کاربران، سوابق و تنظیمات حذف می‌شوند. پس از راه‌اندازی مجدد، برنامه به وضعیت اولیه برمی‌گردد و حساب مدیر پیش‌فرض دوباره ساخته می‌شود.</p><button class="btn danger-btn" id="clearAllAssetsBtn" type="button">پاک‌سازی کامل همه اطلاعات برنامه</button></section>
   <p class="notice">پیشنهاد می‌شود قبل از پاک‌سازی، از بخش پشتیبان‌گیری فایل JSON دریافت کنید.</p>
 </div></div>
+<div class="modal" id="reviewReportPreviewModal" aria-hidden="true">
+  <div class="modal-card large-modal">
+    <div class="modal-head"><h2>پیش‌نمایش گزارش نظرات خوانندگان</h2><button class="icon-btn" data-close="reviewReportPreviewModal" aria-label="بستن">×</button></div>
+    <p id="reviewPreviewMeta" class="muted"></p><div id="reviewPreviewTable" class="table-scroll preview-scroll"></div>
+    <div class="modal-actions"><button class="btn secondary" type="button" data-close="reviewReportPreviewModal">بستن پیش‌نمایش</button></div>
+  </div>
+</div>
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <nav class="mobile-bottom-nav" aria-label="ناوبری اصلی">
   <button type="button" data-mobile-target="dashboard" class="active"><span>⌂</span><small>خانه</small></button>
@@ -361,7 +413,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
   <button type="button" data-mobile-target="reports"><span>▥</span><small>گزارش</small></button>
   <button type="button" data-mobile-target="settings"><span>⚙</span><small>تنظیمات</small></button>
 </nav>
-<footer>پویش کتابخوانی <span>نسخهٔ ۱.۱</span> · نسخه مستقل اندروید</footer>
+<footer>پویش کتابخوانی <span>نسخهٔ ۱.۱.۲</span> · نسخه مستقل اندروید</footer>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script>/* inline database.js */
 /* IndexedDB persistence layer */
@@ -1008,7 +1060,7 @@ function exportAssetsPdf(items, reportTitle="گزارش کتاب‌های پوی
   </style></head><body>
   <header><div><h1>${esc(reportTitle)}</h1><p>پویش کتابخوانی</p></div>
   <div class="meta">تاریخ تهیه: ${esc(new Date().toLocaleDateString("fa-IR"))}<br>تعداد رکورد: ${data.length}</div></header>
-  <table><thead><tr><th>ردیف</th><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی</th><th>نویسنده</th><th>ناشر</th><th>قفسه</th><th>امانت‌گیرنده</th><th>تاریخ امانت</th><th>وضعیت</th></tr></thead>
+  <table><thead><tr><th>ردیف</th><th>تصویر</th><th>کد</th><th>عنوان کتاب</th><th>موضوع</th><th>رده سنی کتاب</th><th>نویسنده</th><th>ناشر</th><th>قفسه</th><th>امانت‌گیرنده</th><th>تاریخ امانت</th><th>وضعیت</th></tr></thead>
   <tbody>${rows||'<tr><td colspan="12">موردی برای نمایش وجود ندارد.</td></tr>'}</tbody></table>
   <div class="foot">برای ذخیره به‌صورت PDF، در پنجرهٔ چاپ گزینهٔ «Save as PDF» را انتخاب کنید.</div>
   <script>window.addEventListener('load',()=>{Promise.all([...document.images].map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>window.print(),300));});<\/script>
@@ -1158,12 +1210,60 @@ function showDetails(id){
   const fmtTime=v=>{if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?escapeHtml(v):d.toLocaleString("fa-IR");};
   const history=historyEntries.filter(h=>Number(h.assetId)===Number(a.id));
   const historyHtml=history.length?`<h3>سوابق تحویل و بازگشت</h3><div class="table-scroll"><table><thead><tr><th>عملیات</th><th>امانت‌گیرنده</th><th>تاریخ و ساعت</th></tr></thead><tbody>${[...history].sort((x,y)=>String(x.createdAt||"").localeCompare(String(y.createdAt||""))).reverse().map(h=>`<tr><td>${escapeHtml(h.action||"رویداد")}</td><td>${escapeHtml(h.recipient||"—")}</td><td>${escapeHtml(h.eventDate?displayJalali(h.eventDate):new Date(h.createdAt).toLocaleDateString("fa-IR"))} ${escapeHtml(h.eventTime||new Date(h.createdAt).toLocaleTimeString("fa-IR"))}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">برای این کتاب هنوز سابقهٔ تحویل و بازگشت ثبت نشده است.</p>';
-  $("assetDetails").innerHTML=`${a.imageData?`<img class="detail-image" src="${a.imageData}" alt="تصویر کتاب">`:""}<div class="detail-list">${[["کد کتاب",a.code],["عنوان کتاب",a.product],["موضوع",a.department],["رده سنی کتاب",a.ageGroup],["رده سنی مخاطب",a.audienceAge],["نوع مالکیت",({donated:"اهدایی",organizer:"متعلق به برگزارکننده","temporary-loan":"امانت دریافتی برای استفاده تا پایان پویش"}[a.ownershipType]||"—")],["نویسنده",a.dimensions],["ناشر",a.storage],["قفسه / محل نگهداری",a.location],["امانت‌گیرنده",a.recipient],["شماره تلفن امانت‌گیرنده",a.recipientPhone],["شماره تلفن پشتیبان",a.recipientBackupPhone],["آیدی شبکه اجتماعی",a.recipientSocial],["تاریخ امانت (شمسی)",displayJalali(a.loanDate)],["ساعت تحویل",a.loanTime||"—"],["تاریخ بازگشت (شمسی)",displayJalali(a.returnDate)],["ساعت بازگشت",a.returnTime||"—"],["وضعیت",a.status==="borrowed"?"امانت‌داده‌شده":"موجود"]].map(([k,v])=>`<div class="detail-item"><strong>${k}</strong>${escapeHtml(v||"—")}</div>`).join("")}</div>${historyHtml}<details class="review-details"><summary>ثبت / مشاهده نظر خواننده</summary><div class="form-grid"><label>نام نظر‌دهنده<input id="reviewerName" maxlength="100" placeholder="نام خواننده"></label><label class="wide">نظر مختصر درباره کتاب<textarea id="reviewText" rows="3" maxlength="1200" placeholder="نظر خواننده..."></textarea></label></div><button class="btn primary" id="saveReviewBtn" type="button">ثبت نظر</button><div id="reviewList">${(a.readerReviews||[]).map(r=>`<div class="detail-item"><strong>${escapeHtml(r.name||"بدون نام")}</strong>${escapeHtml(r.text)}<small>${escapeHtml(r.date||"")}</small></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>'}</div></details>`;
+  $("assetDetails").innerHTML=`${a.imageData?`<img class="detail-image" src="${a.imageData}" alt="تصویر کتاب">`:""}<div class="detail-list">${[["کد کتاب",a.code],["عنوان کتاب",a.product],["موضوع",a.department],["رده سنی کتاب",a.ageGroup],["رده سنی امانت‌گیرنده",a.audienceAge],["نوع مالکیت",({donated:"اهدایی",organizer:"متعلق به برگزارکننده","temporary-loan":"امانت دریافتی برای استفاده تا پایان پویش"}[a.ownershipType]||"—")],["نویسنده",a.dimensions],["ناشر",a.storage],["قفسه / محل نگهداری",a.location],["امانت‌گیرنده",a.recipient],["شماره تلفن امانت‌گیرنده",a.recipientPhone],["شماره تلفن پشتیبان",a.recipientBackupPhone],["آیدی شبکه اجتماعی",a.recipientSocial],["تاریخ امانت (شمسی)",displayJalali(a.loanDate)],["ساعت تحویل",a.loanTime||"—"],["تاریخ بازگشت (شمسی)",displayJalali(a.returnDate)],["ساعت بازگشت",a.returnTime||"—"],["وضعیت",a.status==="borrowed"?"امانت‌داده‌شده":"موجود"]].map(([k,v])=>`<div class="detail-item"><strong>${k}</strong>${escapeHtml(v||"—")}</div>`).join("")}</div>${historyHtml}<section class="review-details"><h3>ثبت و مشاهده نظر خواننده</h3><div class="form-grid"><label>نام نظر‌دهنده<input id="reviewerName" maxlength="100" placeholder="نام خواننده"></label><label class="wide">نظر مختصر درباره کتاب<textarea id="reviewText" rows="3" maxlength="1200" placeholder="نظر خواننده..."></textarea></label></div><button class="btn primary" id="saveReviewBtn" type="button">ثبت نظر</button><div id="reviewList">${(a.readerReviews||[]).map(r=>`<div class="detail-item"><strong>${escapeHtml(r.name||"بدون نام")}</strong>${escapeHtml(r.text)}<small>${escapeHtml(r.date||"")}</small></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>'}</div></section>`;
   openModal("detailModal");
   $("saveReviewBtn")?.addEventListener("click",async()=>{const name=$("reviewerName").value.trim(),text=$("reviewText").value.trim();if(!text){toast("متن نظر را وارد کن.",true);return;}a.readerReviews=Array.isArray(a.readerReviews)?a.readerReviews:[];a.readerReviews.push({name,text,date:new Date().toLocaleDateString("fa-IR")});await DB.put(a);toast("نظر خواننده ثبت شد.");showDetails(a.id);});
 }
 function openModal(id){$(id).classList.add("open");$(id).setAttribute("aria-hidden","false");}
 function closeModal(id){$(id).classList.remove("open");$(id).setAttribute("aria-hidden","true");}
+function getReviewReportRows(){
+  return assets.flatMap(a=>(Array.isArray(a.readerReviews)?a.readerReviews:[]).map(r=>({
+    book:a.product||"",code:a.code||"",recipient:a.recipient||"",ageGroup:a.ageGroup||"",
+    reviewer:r.name||"بدون نام",text:r.text||"",date:r.date||""
+  })));
+}
+function getFilteredReviewReportRows(){
+  const book=($("reviewBookFilter")?.value||"").trim().toLocaleLowerCase("fa");
+  const recipient=($("reviewRecipientFilter")?.value||"").trim().toLocaleLowerCase("fa");
+  const age=$("reviewAgeFilter")?.value||"";
+  return getReviewReportRows().filter(r=>
+    (!book||r.book.toLocaleLowerCase("fa").includes(book)) &&
+    (!recipient||r.recipient.toLocaleLowerCase("fa").includes(recipient)) &&
+    (!age||r.ageGroup.split(/[،,]/).map(x=>x.trim()).includes(age))
+  );
+}
+function reviewReportTableMarkup(rows){
+  const esc=escapeHtml;
+  return `<table class="review-preview-table"><thead><tr><th>عنوان کتاب</th><th>کد</th><th>رده سنی کتاب</th><th>امانت‌گیرنده</th><th>نظر‌دهنده</th><th>نظر</th><th>تاریخ</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${esc(r.book)}</td><td>${esc(r.code)}</td><td>${esc(r.ageGroup||"—")}</td><td>${esc(r.recipient||"—")}</td><td>${esc(r.reviewer)}</td><td class="review-text-cell">${esc(r.text)}</td><td>${esc(r.date||"—")}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">نظری مطابق فیلترها پیدا نشد.</td></tr>'}</tbody></table>`;
+}
+function refreshReviewFilterOptions(){
+  const ages=[...new Set(assets.flatMap(a=>String(a.ageGroup||"").split(/[،,]/).map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"fa"));
+  const age=$("reviewAgeFilter").value;
+  $("reviewAgeFilter").innerHTML='<option value="">تمام رده‌های سنی کتاب</option>'+ages.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("");
+  $("reviewAgeFilter").value=ages.includes(age)?age:"";
+  const books=[...new Set(assets.map(a=>a.product).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa"));
+  const recipients=[...new Set(assets.map(a=>a.recipient).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa"));
+  $("reviewBookOptions").innerHTML=books.map(x=>`<option value="${escapeHtml(x)}"></option>`).join("");
+  $("reviewRecipientOptions").innerHTML=recipients.map(x=>`<option value="${escapeHtml(x)}"></option>`).join("");
+}
+function renderReviewReports(){
+  if(!$("reviewReportResults"))return;
+  refreshReviewFilterOptions();
+  const rows=getFilteredReviewReportRows();
+  $("reviewReportResults").innerHTML=`<p class="muted">تعداد نظرهای مطابق فیلتر: <b>${faNumber(rows.length)}</b></p><div class="table-scroll">${reviewReportTableMarkup(rows)}</div>`;
+}
+function openReviewReportPreview(){
+  const rows=getFilteredReviewReportRows();
+  $("reviewPreviewMeta").textContent=`تعداد نظرها: ${faNumber(rows.length)} · فیلترها به‌صورت هم‌زمان اعمال شده‌اند.`;
+  $("reviewPreviewTable").innerHTML=reviewReportTableMarkup(rows);
+  openModal("reviewReportPreviewModal");
+}
+function exportReviewReportCsv(){
+  const rows=getFilteredReviewReportRows();
+  const data=[["عنوان کتاب","کد","رده سنی کتاب","امانت‌گیرنده","نظر‌دهنده","نظر","تاریخ"],...rows.map(r=>[r.book,r.code,r.ageGroup,r.recipient,r.reviewer,r.text,r.date])];
+  const csv="\\uFEFF"+data.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\\r\\n");
+  downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pooyesh-reader-reviews.csv");
+}
 function renderReports(){
   const borrowed=assets.filter(a=>a.status==="borrowed").length;
   $("reportSummary").innerHTML=[["مجموع کتاب‌ها",assets.length],["موجود",assets.length-borrowed],["امانت",borrowed]].map(([k,v])=>`<div class="report-stat"><strong>${faNumber(v)}</strong><span>${k}</span></div>`).join("");
@@ -1171,6 +1271,7 @@ function renderReports(){
   $("groupReport").innerHTML=groups.length?groups.map(([k,v])=>`<div class="group-row"><span>${escapeHtml(k)}</span><b>${faNumber(v)}</b></div>`).join(""):'<p class="muted">اطلاعاتی برای گزارش وجود ندارد.</p>';
   const recent=[...historyEntries].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,30);
   $("loanHistoryList").innerHTML=recent.length?recent.map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")} (${escapeHtml(h.code||"")})<br><small>${escapeHtml(h.recipient||"")} ${h.eventDate?"· "+escapeHtml(displayJalali(h.eventDate)):""} ${escapeHtml(h.eventTime||"")}</small></span><small>${escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR"))}</small></div>`).join(""):'<p class="muted">هنوز رویدادی ثبت نشده است.</p>';
+  renderReviewReports();
 }
 async function handleImport(file){try{const rows=await readSpreadsheet(file);const parsed=rowsToAssets(rows);pendingImport=parsed.records;const imgInfo=rows._imageExtraction||{};if(imgInfo.warnings?.length)toast(imgInfo.warnings[0],true);else if(imgInfo.extracted)toast(`${faNumber(imgInfo.extracted)} تصویر از اکسل استخراج شد.`);const existing=new Set(assets.map(a=>normalizeCode(a.code)));$("importMeta").textContent=`${faNumber(parsed.records.length)} ردیف معتبر · ${faNumber(parsed.errors.length)} خطا · ${parsed.headers?.length||0} ستون`;if(!parsed.records.length)throw new Error(parsed.errors.join(" "));$("importPreviewRows").innerHTML=parsed.records.slice(0,500).map(a=>`<tr><td>${a.imageData?`<img class="import-thumb" src="${a.imageData}" alt="تصویر">`:"—"}</td><td>${escapeHtml(a.code)}</td><td>${escapeHtml(a.product)}</td><td>${escapeHtml(a.department||"—")}</td><td>${escapeHtml(a.ageGroup||"—")}</td><td>${escapeHtml(a.storage||"—")}</td><td>${escapeHtml(a.location||"—")}</td><td>${escapeHtml(a.dimensions||"—")}</td><td>${a.status==="borrowed"?"امانت":"موجود"}</td><td class="${parsed.errors.length?"invalid":"valid"}">${existing.has(normalizeCode(a.code))?"کد تکراری":"آماده"}</td></tr>`).join("");if(parsed.records.length>500)toast("برای جلوگیری از سنگین‌شدن پیش‌نمایش، فقط ۵۰۰ ردیف نخست نمایش داده شده؛ همهٔ ردیف‌ها قابل ورود هستند.");if(parsed.errors.length)toast(parsed.errors.slice(0,3).join(" "),true);openModal("importModal");}catch(e){toast(e.message,true);}}
 async function confirmImport(){if(window.SolhaAuth&&!window.SolhaAuth.can("assets_add")){toast("دسترسی ورود اکسل برای شما فعال نیست.",true);return;}const mode=$("duplicateMode").value;let added=0,updated=0,skipped=0,duplicates=new Map();for(const a of pendingImport){const key=normalizeCode(a.code),old=assets.find(x=>normalizeCode(x.code)===key);if(old){if(mode==="skip"){skipped++;continue;}if(mode==="update"){await DB.put({...old,...a,id:old.id,imageData:a.imageData||old.imageData});updated++;continue;}let n=2;while(assets.some(x=>normalizeCode(x.code)===`${key}-${n}`)||duplicates.has(`${key}-${n}`))n++;a.code=`${key}-${n}`;duplicates.set(a.code,true);}await DB.add(a);added++;}closeModal("importModal");pendingImport=[];await refresh();toast(`ورود پایان یافت: ${faNumber(added)} جدید، ${faNumber(updated)} به‌روزرسانی، ${faNumber(skipped)} ردشده.`);}
@@ -1314,6 +1415,35 @@ $("fontFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id);}));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab-panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+// v1.1.2: ensure every floating window has a close button at top-left.
+function ensureUniversalModalCloseButtons(root=document){
+  root.querySelectorAll?.(".modal").forEach(modal=>{
+    const card=modal.querySelector(".modal-card");if(!card)return;
+    let head=card.querySelector(".modal-head");
+    if(!head){head=document.createElement("div");head.className="modal-head";card.insertBefore(head,card.firstChild);}
+    const existing=head.querySelector("[data-close]");
+    if(existing){existing.classList.add("modal-universal-close");return;}
+    const close=document.createElement("button");
+    close.type="button";close.className="icon-btn modal-universal-close";close.dataset.close=modal.id;
+    close.setAttribute("aria-label","بستن پنجره");close.title="بستن پنجره";close.textContent="×";
+    head.appendChild(close);
+  });
+}
+ensureUniversalModalCloseButtons();
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+  if(node.nodeType===1){if(node.matches?.(".modal"))ensureUniversalModalCloseButtons(node.parentElement||document);else ensureUniversalModalCloseButtons(node);}
+}))).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",event=>{
+  const button=event.target.closest?.(".modal-universal-close");if(!button)return;
+  const modal=document.getElementById(button.dataset.close);
+  if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+});
+["reviewBookFilter","reviewRecipientFilter"].forEach(id=>$(id).addEventListener("input",renderReviewReports));
+$("reviewAgeFilter").addEventListener("change",renderReviewReports);
+$("generateReviewReportBtn").addEventListener("click",renderReviewReports);
+$("openReviewPreviewBtn").addEventListener("click",openReviewReportPreview);
+$("exportReviewReportBtn").addEventListener("click",exportReviewReportCsv);
+$("clearReviewFiltersBtn").addEventListener("click",()=>{$("reviewBookFilter").value="";$("reviewRecipientFilter").value="";$("reviewAgeFilter").value="";renderReviewReports();});
 init();
 
 </script>
