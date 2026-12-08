@@ -92,8 +92,8 @@ jobs:
 
       - name: Set Android version
         run: |
-          sed -i -E 's/versionCode [0-9]+/versionCode 8/' android/app/build.gradle
-          sed -i -E "s/versionName .*/versionName '1.1.7'/" android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 9/' android/app/build.gradle
+          sed -i -E "s/versionName .*/versionName '1.1.8'/" android/app/build.gradle
 
       - name: Configure Android notification permissions
         run: |
@@ -139,8 +139,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          if gh release view v1.1.7 >/dev/null 2>&1; then
-            gh release upload v1.1.7 "$APK" --clobber
+          if gh release view v1.1.8 >/dev/null 2>&1; then
+            gh release upload v1.1.8 "$APK" --clobber
           else
-            gh release create v1.1.7 "$APK" --title "پویش کتابخوانی نسخه 1.1.7" --notes "افزودن موعد بازگشت، ثبت تاریخ واقعی بازگشت، محاسبه تأخیر، یادآور اندروید و گزارش سفارشی؛ حفظ امضای ثابت برای نصب به‌روزرسانی روی نسخه قبلی."
+            gh release create v1.1.8 "$APK" --title "پویش کتابخوانی نسخه 1.1.8" --notes "تقویم مستقل و پایدار تاریخ بازگشت واقعی، خروجی گزینشی با فیلتر و انتخاب ستون در بخش پشتیبان‌گیری، حفظ پشتیبان کامل JSON و یادآور موعد بازگشت؛ حفظ امضای ثابت برای نصب به‌روزرسانی."
           fi
