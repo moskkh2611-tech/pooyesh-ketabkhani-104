@@ -1261,7 +1261,7 @@ function openReviewReportPreview(){
 function exportReviewReportCsv(){
   const rows=getFilteredReviewReportRows();
   const data=[["عنوان کتاب","کد","رده سنی کتاب","امانت‌گیرنده","نظر‌دهنده","نظر","تاریخ"],...rows.map(r=>[r.book,r.code,r.ageGroup,r.recipient,r.reviewer,r.text,r.date])];
-  const csv="\\uFEFF"+data.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\\r\\n");
+  const csv="\uFEFF"+data.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
   downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pooyesh-reader-reviews.csv");
 }
 function renderReports(){
@@ -1625,6 +1625,7 @@ init();
     if(reportCards[3])reportCards[3].hidden=!can("reports_view");
     if(reportCards[4])reportCards[4].hidden=false;
     if(reportCards[5])reportCards[5].hidden=current.role!=="admin";
+    if(reportCards[6])reportCards[6].hidden=current.role!=="admin";
     const canEditAssets=can("assets_add")||can("assets_edit");
     $("formPanel").hidden=!canEditAssets;$("tablePanel").hidden=!can("assets_view");$("summaryCards").hidden=!can("assets_view");
     $("workspace").classList.toggle("form-hidden",!canEditAssets&&can("assets_view"));
