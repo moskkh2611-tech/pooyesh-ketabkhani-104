@@ -359,7 +359,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <div class="stack-actions review-report-actions">
         <button class="btn primary" id="generateReviewReportBtn" type="button">اعمال فیلتر و نمایش گزارش</button>
         <button class="btn secondary" id="openReviewPreviewBtn" type="button">پیش‌نمایش گزارش</button>
-        <button class="btn secondary" id="exportReviewReportBtn" type="button">خروجی CSV نظرات</button>
+        <button class="btn secondary" id="exportReviewReportExcelBtn" type="button">خروجی Excel نظرات</button><button class="btn secondary" id="exportReviewReportPdfBtn" type="button">خروجی PDF نظرات</button><button class="btn ghost" id="exportReviewReportBtn" type="button">خروجی CSV نظرات</button>
         <button class="btn ghost" id="clearReviewFiltersBtn" type="button">پاک‌کردن فیلترها</button>
       </div>
       <div id="reviewReportResults" class="review-report-results"><p class="muted">برای مشاهده گزارش، فیلترها را اعمال کنید.</p></div>
@@ -1264,6 +1264,41 @@ function exportReviewReportCsv(){
   const csv="\uFEFF"+data.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
   downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pooyesh-reader-reviews.csv");
 }
+
+async function exportReviewReportExcel(){
+  const rows=getFilteredReviewReportRows();
+  if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است. اتصال اینترنت را بررسی کنید.",true);return;}
+  const workbook=new ExcelJS.Workbook();
+  workbook.creator="پویش کتابخوانی";
+  const sheet=workbook.addWorksheet("نظرات خوانندگان",{views:[{rightToLeft:true}]});
+  sheet.columns=[
+    {header:"عنوان کتاب",key:"book",width:30},
+    {header:"کد",key:"code",width:14},
+    {header:"رده سنی کتاب",key:"ageGroup",width:18},
+    {header:"امانت‌گیرنده",key:"recipient",width:22},
+    {header:"نظر‌دهنده",key:"reviewer",width:20},
+    {header:"نظر",key:"text",width:55},
+    {header:"تاریخ",key:"date",width:18}
+  ];
+  rows.forEach(r=>sheet.addRow(r));
+  sheet.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};
+  sheet.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF245B91"}};
+  sheet.eachRow((row,n)=>{row.alignment={vertical:"middle",horizontal:"right",wrapText:true};if(n>1)row.height=36;});
+  sheet.autoFilter={from:{row:1,column:1},to:{row:1,column:7}};
+  const buffer=await workbook.xlsx.writeBuffer();
+  downloadBlob(new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-reader-reviews.xlsx");
+  toast("فایل Excel نظرات آماده شد.");
+}
+function exportReviewReportPdf(){
+  const rows=getFilteredReviewReportRows();
+  const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const w=window.open("","_blank");
+  if(!w){toast("پنجرهٔ چاپ مسدود شده است؛ اجازهٔ بازشدن پنجره را فعال کنید.",true);return;}
+  const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.book)}</td><td>${esc(r.code)}</td><td>${esc(r.ageGroup)}</td><td>${esc(r.recipient)}</td><td>${esc(r.reviewer)}</td><td>${esc(r.text)}</td><td>${esc(r.date)}</td></tr>`).join("");
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گزارش نظرات خوانندگان</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#172b43}h1{font-size:18px;color:#245b91}p{color:#586b7e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5df;padding:6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf1f8}tr{break-inside:avoid;page-break-inside:avoid}.review{min-width:220px;white-space:pre-wrap}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h1>گزارش نظرات خوانندگان پویش کتابخوانی</h1><p>تاریخ تهیه: ${esc(new Date().toLocaleDateString("fa-IR"))} | تعداد نظرها: ${rows.length}</p><table><thead><tr><th>ردیف</th><th>عنوان کتاب</th><th>کد</th><th>رده سنی کتاب</th><th>امانت‌گیرنده</th><th>نظر‌دهنده</th><th>نظر</th><th>تاریخ</th></tr></thead><tbody>${body||'<tr><td colspan="8">نظری مطابق فیلترها پیدا نشد.</td></tr>'}</tbody></table><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));<\/script></body></html>`);
+  w.document.close();
+}
 function renderReports(){
   const borrowed=assets.filter(a=>a.status==="borrowed").length;
   $("reportSummary").innerHTML=[["مجموع کتاب‌ها",assets.length],["موجود",assets.length-borrowed],["امانت",borrowed]].map(([k,v])=>`<div class="report-stat"><strong>${faNumber(v)}</strong><span>${k}</span></div>`).join("");
@@ -1442,7 +1477,7 @@ document.addEventListener("click",event=>{
 $("reviewAgeFilter").addEventListener("change",renderReviewReports);
 $("generateReviewReportBtn").addEventListener("click",renderReviewReports);
 $("openReviewPreviewBtn").addEventListener("click",openReviewReportPreview);
-$("exportReviewReportBtn").addEventListener("click",exportReviewReportCsv);
+$("exportReviewReportBtn").addEventListener("click",exportReviewReportCsv);$("exportReviewReportExcelBtn").addEventListener("click",()=>exportReviewReportExcel().catch(e=>{console.error(e);toast(e.message||"خطا در ساخت فایل Excel",true);}));$("exportReviewReportPdfBtn").addEventListener("click",exportReviewReportPdf);
 $("clearReviewFiltersBtn").addEventListener("click",()=>{$("reviewBookFilter").value="";$("reviewRecipientFilter").value="";$("reviewAgeFilter").value="";renderReviewReports();});
 init();
 
