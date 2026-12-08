@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -69,3 +71,14 @@ jobs:
         with:
           name: Pooyesh-Ketabkhani-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          if gh release view v1.1.2 >/dev/null 2>&1; then
+            gh release upload v1.1.2 "$APK" --clobber
+          else
+            gh release create v1.1.2 "$APK" --title "پویش کتابخوانی نسخه 1.1.2" --notes "نسخه اصلاح‌شده با پنجره‌های وسط‌چین، دکمه بستن سراسری و گزارش نظرات خوانندگان."
+          fi
