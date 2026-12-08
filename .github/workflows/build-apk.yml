@@ -74,8 +74,8 @@ jobs:
 
       - name: Set Android version
         run: |
-          sed -i -E 's/versionCode [0-9]+/versionCode 4/' android/app/build.gradle
-          sed -i -E "s/versionName .*/versionName '1.1.3'/" android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 5/' android/app/build.gradle
+          sed -i -E "s/versionName .*/versionName '1.1.4'/" android/app/build.gradle
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -109,8 +109,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          if gh release view v1.1.2 >/dev/null 2>&1; then
-            gh release upload v1.1.2 "$APK" --clobber
+          if gh release view v1.1.4 >/dev/null 2>&1; then
+            gh release upload v1.1.4 "$APK" --clobber
           else
-            gh release create v1.1.2 "$APK" --title "پویش کتابخوانی نسخه 1.1.2" --notes "نسخه اصلاح‌شده با پنجره‌های وسط‌چین، دکمه بستن سراسری و گزارش نظرات خوانندگان."
+            gh release create v1.1.4 "$APK" --title "پویش کتابخوانی نسخه 1.1.4" --notes "افزودن خروجی PDF و Excel برای گزارش نظرات خوانندگان، همراه با امکان انتخاب تکی رده سنی امانت‌گیرنده."
           fi
