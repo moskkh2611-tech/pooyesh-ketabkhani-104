@@ -1,6 +1,10 @@
 
 name: Build Android APK
 
+concurrency:
+  group: pooyesh-android-build
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   push:
