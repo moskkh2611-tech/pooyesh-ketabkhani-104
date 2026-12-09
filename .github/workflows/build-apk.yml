@@ -92,8 +92,8 @@ jobs:
 
       - name: Set Android version
         run: |
-          sed -i -E 's/versionCode [0-9]+/versionCode 12/' android/app/build.gradle
-          sed -i -E "s/versionName .*/versionName '1.2.1'/" android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 13/' android/app/build.gradle
+          sed -i -E "s/versionName .*/versionName '1.2.2'/" android/app/build.gradle
 
       - name: Configure Android notification permissions
         run: |
@@ -139,8 +139,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          if gh release view v1.2.1 >/dev/null 2>&1; then
-            gh release upload v1.2.1 "$APK" --clobber
+          if gh release view v1.2.2 >/dev/null 2>&1; then
+            gh release upload v1.2.2 "$APK" --clobber
           else
-            gh release create v1.2.1 "$APK" --title "پویش کتابخوانی نسخه 1.2.1" --notes "پلن اعلان‌ها از نوار پایین به تنظیمات منتقل شد؛ اعلان‌ها با تاریخ و متن به‌صورت پایدار نگهداری می‌شوند و فقط با حذف دستی پاک می‌شوند."
+            gh release create v1.2.2 "$APK" --title "پویش کتابخوانی نسخه 1.2.2" --notes "پلن اعلان‌ها از نوار پایین به تنظیمات منتقل شد؛ اعلان‌ها با تاریخ و متن به‌صورت پایدار نگهداری می‌شوند و فقط با حذف دستی پاک می‌شوند."
           fi
