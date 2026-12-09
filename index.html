@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1559a6">
 <meta name="color-scheme" content="light">
-  <title>پویش کتابخوانی | نسخه ۱.۱.۹</title>
+  <title>پویش کتابخوانی | نسخه ۱.۲.۰</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--header:#1559a6;--primary:#1768bd;--accent:#19a6a0;--bg:#f2f6fb;--panel:#fff;--text:#172b43;--muted:#718096;--line:#e3eaf2;--danger:#d74747;--shadow:0 8px 24px rgba(22,54,91,.07);--font:'Vazirmatn',Tahoma,sans-serif;--fs:13px}
@@ -95,7 +95,7 @@ body:not(.authenticated) > header, body:not(.authenticated) > nav, body:not(.aut
 
 /* Karimi Library v1.0 — mobile-first application shell */
 .desktop-tabs{display:none!important}
-.mobile-bottom-nav{position:fixed;z-index:90;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -5px 22px #142b4614}
+.mobile-bottom-nav{position:fixed;z-index:90;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -5px 22px #142b4614}
 .mobile-bottom-nav button{border:0;background:transparent;color:var(--muted);display:grid;justify-items:center;gap:1px;padding:4px 2px;border-radius:10px;font:inherit;cursor:pointer}
 .mobile-bottom-nav button span{font-size:21px;line-height:1.25;font-weight:700}
 .mobile-bottom-nav button small{font-size:10px;font-weight:600}
@@ -227,7 +227,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
     <div class="brand-mark" aria-label="عکس پروفایل">ص</div>
     <div><h1>پویش کتابخوانی</h1><p>مدیریت کتاب‌ها، اعضا و امانت‌ها</p></div>
   </div>
-  <div class="header-meta"><span class="version">نسخه ۱.۱.۹</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
+  <div class="header-meta"><span class="version">نسخه ۱.۲.۰</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
     <button class="dots-btn" id="adminMenuBtn" type="button" aria-label="گزینه‌های مدیریت" aria-expanded="false">⋮</button>
     <div class="admin-dropdown" id="adminDropdown" hidden>
       <button type="button" id="openRefreshToolsBtn">رفرش اطلاعات (بدون حذف)</button>
@@ -239,7 +239,8 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 
 <nav class="tabs desktop-tabs" aria-label="صفحه‌های برنامه">
   <button class="tab active" data-tab="assets">کتاب‌ها</button>
-  <button class="tab" data-tab="reports">گزارش‌ها و تنظیمات</button>
+  <button class="tab" data-tab="reports">گزارش‌ها</button>
+  <button class="tab" data-tab="notifications">پلن اعلان‌ها</button>
 </nav>
 
 <main>
@@ -344,7 +345,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
     </article>
     <article class="panel" data-mobile-page="reports"><h3>گزارش خلاصه</h3><div id="reportSummary" class="report-stats"></div><button class="btn secondary" id="printReportBtn">چاپ گزارش</button></article>
     <article class="panel" data-mobile-page="reports"><h3>گزارش موضوعی</h3><label>گروه‌بندی بر اساس<select id="groupBy"><option value="department">موضوع</option><option value="storage">ناشر</option><option value="recipient">امانت‌گیرنده</option></select></label><div id="groupReport" class="group-report"></div></article>
-    <article class="panel" data-mobile-page="settings"><h3>خروجی و پشتیبان‌گیری</h3><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div class="stack-actions"><button class="btn primary" id="backupBtn">دریافت پشتیبان JSON</button><button class="btn secondary" id="restoreBtn">بازیابی از JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="exportBtn">خروجی اکسل فهرست فیلترشده</button><button class="btn secondary" id="exportFilteredPdfBtn">خروجی PDF فهرست فیلترشده</button><button class="btn secondary" id="exportCsvBtn">خروجی CSV</button><button class="btn secondary" id="exportAllExcelBtn">خروجی کامل اکسل</button><button class="btn secondary" id="exportAllPdfBtn">خروجی PDF کامل</button><button class="btn secondary" id="exportOperationsExcelBtn">خروجی اکسل کامل عملیات‌ها</button><button class="btn secondary" id="exportOperationsPdfBtn">خروجی PDF کامل عملیات‌ها</button></div><section class="backup-selective"><h4>خروجی گزینشی پشتیبان</h4><p class="muted">این فیلترها فقط روی خروجی گزینشی اثر دارند؛ پشتیبان کامل JSON و اطلاعات کتابخانه تغییر نمی‌کنند.</p><div class="form-grid"><label>امانت‌گیرنده<input id="backupRecipientFilter" placeholder="نام یا بخشی از نام"></label><label>موضوع کتاب<input id="backupDepartmentFilter" placeholder="موضوع"></label><label>وضعیت<select id="backupStatusFilter"><option value="">همه وضعیت‌ها</option><option value="borrowed">امانت‌داده‌شده</option><option value="available">موجود</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="backupOverdueOnly" type="checkbox"> فقط کتاب‌های دارای تأخیر</label></div><fieldset class="backup-columns"><legend>ستون‌های خروجی</legend><div class="form-grid" id="backupColumnChoices"><label><input type="checkbox" checked disabled data-backup-col="code"> کد کتاب (ثابت)</label><label><input type="checkbox" checked disabled data-backup-col="product"> نام کتاب (ثابت)</label><label><input type="checkbox" checked data-backup-col="department"> موضوع</label><label><input type="checkbox" data-backup-col="ageGroup"> رده سنی کتاب</label><label><input type="checkbox" data-backup-col="dimensions"> نویسنده</label><label><input type="checkbox" data-backup-col="storage"> ناشر</label><label><input type="checkbox" data-backup-col="location"> قفسه</label><label><input type="checkbox" checked data-backup-col="recipient"> امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="recipientPhone"> تلفن امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="loanDate"> تاریخ امانت</label><label><input type="checkbox" checked data-backup-col="dueDate"> موعد بازگشت</label><label><input type="checkbox" checked data-backup-col="actualReturnDate"> تاریخ بازگشت واقعی</label><label><input type="checkbox" checked data-backup-col="lateDays"> روزهای تأخیر</label><label><input type="checkbox" checked data-backup-col="status"> وضعیت</label></div></fieldset><div class="stack-actions"><button class="btn primary" id="backupSelectiveExcelBtn" type="button">خروجی گزینشی Excel</button><button class="btn secondary" id="backupSelectiveCsvBtn" type="button">خروجی گزینشی CSV</button><button class="btn ghost" id="backupSelectiveResetBtn" type="button">پاک‌کردن فیلترها</button></div><p id="backupSelectiveCount" class="muted">فیلترها فقط برای فایل خروجی اعمال می‌شوند.</p></section><p class="notice">اطلاعات در پروفایل مرورگر و همین دستگاه ذخیره می‌شود؛ پاک‌کردن داده‌های مرورگر ممکن است آن را حذف کند. پشتیبان منظم بگیرید.</p></article>
+    <article class="panel" data-mobile-page="reports"><h3>خروجی و پشتیبان‌گیری</h3><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div class="stack-actions"><button class="btn primary" id="backupBtn">دریافت پشتیبان JSON</button><button class="btn secondary" id="restoreBtn">بازیابی از JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="exportBtn">خروجی اکسل فهرست فیلترشده</button><button class="btn secondary" id="exportFilteredPdfBtn">خروجی PDF فهرست فیلترشده</button><button class="btn secondary" id="exportCsvBtn">خروجی CSV</button><button class="btn secondary" id="exportAllExcelBtn">خروجی کامل اکسل</button><button class="btn secondary" id="exportAllPdfBtn">خروجی PDF کامل</button><button class="btn secondary" id="exportOperationsExcelBtn">خروجی اکسل کامل عملیات‌ها</button><button class="btn secondary" id="exportOperationsPdfBtn">خروجی PDF کامل عملیات‌ها</button></div><section class="backup-selective"><h4>خروجی گزینشی پشتیبان</h4><p class="muted">این فیلترها فقط روی خروجی گزینشی اثر دارند؛ پشتیبان کامل JSON و اطلاعات کتابخانه تغییر نمی‌کنند.</p><div class="form-grid"><label>امانت‌گیرنده<input id="backupRecipientFilter" placeholder="نام یا بخشی از نام"></label><label>موضوع کتاب<input id="backupDepartmentFilter" placeholder="موضوع"></label><label>وضعیت<select id="backupStatusFilter"><option value="">همه وضعیت‌ها</option><option value="borrowed">امانت‌داده‌شده</option><option value="available">موجود</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="backupOverdueOnly" type="checkbox"> فقط کتاب‌های دارای تأخیر</label></div><fieldset class="backup-columns"><legend>ستون‌های خروجی</legend><div class="form-grid" id="backupColumnChoices"><label><input type="checkbox" checked disabled data-backup-col="code"> کد کتاب (ثابت)</label><label><input type="checkbox" checked disabled data-backup-col="product"> نام کتاب (ثابت)</label><label><input type="checkbox" checked data-backup-col="department"> موضوع</label><label><input type="checkbox" data-backup-col="ageGroup"> رده سنی کتاب</label><label><input type="checkbox" data-backup-col="dimensions"> نویسنده</label><label><input type="checkbox" data-backup-col="storage"> ناشر</label><label><input type="checkbox" data-backup-col="location"> قفسه</label><label><input type="checkbox" checked data-backup-col="recipient"> امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="recipientPhone"> تلفن امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="loanDate"> تاریخ امانت</label><label><input type="checkbox" checked data-backup-col="dueDate"> موعد بازگشت</label><label><input type="checkbox" checked data-backup-col="actualReturnDate"> تاریخ بازگشت واقعی</label><label><input type="checkbox" checked data-backup-col="lateDays"> روزهای تأخیر</label><label><input type="checkbox" checked data-backup-col="status"> وضعیت</label></div></fieldset><div class="stack-actions"><button class="btn primary" id="backupSelectiveExcelBtn" type="button">خروجی گزینشی Excel</button><button class="btn secondary" id="backupSelectiveCsvBtn" type="button">خروجی گزینشی CSV</button><button class="btn ghost" id="backupSelectiveResetBtn" type="button">پاک‌کردن فیلترها</button></div><p id="backupSelectiveCount" class="muted">فیلترها فقط برای فایل خروجی اعمال می‌شوند.</p></section><p class="notice">اطلاعات در پروفایل مرورگر و همین دستگاه ذخیره می‌شود؛ پاک‌کردن داده‌های مرورگر ممکن است آن را حذف کند. پشتیبان منظم بگیرید.</p></article>
     <article class="panel" data-mobile-page="loans"><h3>تاریخچهٔ امانت و بازگشت</h3><p class="muted">آخرین رویدادهای ثبت‌شده برای امانت و بازگشت کتاب‌ها</p><div id="loanHistoryList" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></article>
     <article class="panel appearance-panel" data-mobile-page="settings"><h3>تنظیمات ظاهر برنامه</h3>
       <label>قالب آماده<select id="themeSelect"><option value="solha">آبی کلاسیک</option><option value="turquoise">فیروزه‌ای</option><option value="green">سبز ملایم</option><option value="dark">حالت تاریک</option><option value="custom">قالب سفارشی</option></select></label>
@@ -357,7 +358,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <button class="btn primary" id="saveAppearanceBtn">ذخیره تنظیمات ظاهر</button>
       <div class="panel" id="passwordModePanel" style="margin-top:14px;padding:12px"><h3 style="margin-top:0">امنیت ورود</h3><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="disableLoginPassword" style="width:22px;height:22px"> حذف صفحهٔ ورود و بازکردن برنامه بدون رمز</label><p class="notice">هشدار: با فعال‌کردن این گزینه، هر فردی که به این دستگاه دسترسی داشته باشد می‌تواند وارد کتابخانه شود. فقط برای دستگاه شخصی یا محیط کنترل‌شده استفاده کنید.</p></div>
     </article>
-    <article class="panel support-review-panel" data-mobile-page="settings">
+    <article class="panel support-review-panel" data-mobile-page="reports">
       <h3>پشتیبانی و گزارش نظر خوانندگان</h3>
       <p class="muted">گزارش نظرهای ثبت‌شده با امکان ترکیب هم‌زمان فیلترهای کتاب، امانت‌گیرنده و رده سنی کتاب</p>
       <div class="form-grid review-filter-grid">
@@ -374,6 +375,13 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <div id="reviewReportResults" class="review-report-results"><p class="muted">برای مشاهده گزارش، فیلترها را اعمال کنید.</p></div>
     </article>
   </div>
+</section>
+<section id="notifications" class="tab-panel">
+  <div class="section-title"><div><h2>پلن اعلان‌ها</h2><p>اعلان‌های ثبت‌شده همراه با تاریخ و متن؛ حذف فقط با اقدام دستی شما انجام می‌شود.</p></div></div>
+  <article class="panel" data-mobile-page="notifications">
+    <div class="panel-heading"><div><h3>فهرست اعلان‌ها</h3><p class="muted">این فهرست روی همین دستگاه ذخیره می‌شود و با بستن و بازکردن برنامه پاک نخواهد شد.</p></div><strong id="notificationPlanCount">۰ اعلان</strong></div>
+    <div id="notificationPlanList" class="group-report"><p class="muted">هنوز اعلانی ثبت نشده است.</p></div>
+  </article>
 </section>
 </main>
 
@@ -421,14 +429,15 @@ body:not([data-theme="dark"]) { background:var(--bg); }
   <button type="button" data-mobile-target="books"><span>▤</span><small>کتاب‌ها</small></button>
   <button type="button" data-mobile-target="loans"><span>↔</span><small>امانت‌ها</small></button>
   <button type="button" data-mobile-target="reports"><span>▥</span><small>گزارش</small></button>
+  <button type="button" data-mobile-target="notifications"><span>♧</span><small>اعلان‌ها</small></button>
   <button type="button" data-mobile-target="settings"><span>⚙</span><small>تنظیمات</small></button>
 </nav>
-<footer>پویش کتابخوانی <span>نسخهٔ ۱.۱.۹</span> · نسخه مستقل اندروید</footer>
+<footer>پویش کتابخوانی <span>نسخهٔ ۱.۲.۰</span> · نسخه مستقل اندروید</footer>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script>/* inline database.js */
 /* IndexedDB persistence layer */
 const DB_NAME = "karimi_library_v1";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 let dbInstance;
 
 function openDatabase() {
@@ -449,6 +458,7 @@ function openDatabase() {
         history.createIndex("assetId", "assetId", { unique: false });
         history.createIndex("createdAt", "createdAt", { unique: false });
       }
+      if (!db.objectStoreNames.contains("notifications")) db.createObjectStore("notifications", { keyPath: "id" });
     };
     request.onsuccess = () => { dbInstance = request.result; resolve(dbInstance); };
     request.onerror = () => reject(request.error || new Error("خطا در بازکردن پایگاه داده"));
@@ -467,7 +477,7 @@ function storeRequest(storeName, mode, action) {
 }
 function clearEntireDatabase() {
   return openDatabase().then(db => new Promise((resolve, reject) => {
-    const names = ["assets", "settings", "history", "people"];
+    const names = ["assets", "settings", "history", "people", "notifications"];
     const tx = db.transaction(names, "readwrite");
     names.forEach(name => tx.objectStore(name).clear());
     tx.oncomplete = () => resolve(true);
@@ -491,6 +501,11 @@ const DB = {
   clearAllData: clearEntireDatabase,
   allSettings: () => storeRequest("settings", "readonly", s => s.getAll()),
   allHistory: () => storeRequest("history", "readonly", s => s.getAll()),
+  allNotifications: () => storeRequest("notifications", "readonly", s => s.getAll()),
+  getNotification: id => storeRequest("notifications", "readonly", s => s.get(id)),
+  putNotification: record => storeRequest("notifications", "readwrite", s => s.put(record)),
+  deleteNotification: id => storeRequest("notifications", "readwrite", s => s.delete(id)),
+  clearNotifications: () => storeRequest("notifications", "readwrite", s => s.clear()),
   addHistory: record => storeRequest("history", "readwrite", s => s.add(record)),
   clearHistory: () => storeRequest("history", "readwrite", s => s.clear()),
   clearPeople: () => storeRequest("people", "readwrite", s => s.clear())
@@ -505,8 +520,9 @@ const DB = {
   function setPage(page) {
     document.body.dataset.mobilePage = page;
     const needsReports = ['loans','reports','settings'].includes(page);
-    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === (needsReports ? 'reports' : 'assets')));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === (needsReports ? 'reports' : 'assets')));
+    const activeTab = page === 'notifications' ? 'notifications' : (needsReports ? 'reports' : 'assets');
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === activeTab));
     items.forEach(el => { el.hidden = el.dataset.mobilePage !== page; });
     buttons.forEach(b => b.classList.toggle('active', b.dataset.mobileTarget === page));
     window.scrollTo({top:0,behavior:'instant'});
@@ -1015,7 +1031,7 @@ function downloadBlob(blob, filename) {
 }
 async function createBackup() {
   const [assets, settings, history, people] = await Promise.all([DB.all(), DB.allSettings(), DB.allHistory(), DB.allPeople()]);
-  const payload={application:"Karimi Library",version:"1.1.9",createdAt:new Date().toISOString(),assets,settings,history,people};
+  const payload={application:"Karimi Library",version:"1.2.0",createdAt:new Date().toISOString(),assets,settings,history,people};
   downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"}),`karimi-library-backup-${new Date().toISOString().slice(0,10)}.json`);
 }
 async function restoreBackup(file) {
@@ -1129,7 +1145,7 @@ function exportOperationsPdf(items, reportTitle="گزارش کامل عملیا�
 <script>/* inline app.js */
 /* Karimi Library v1.0 - vanilla JS */
 const $ = id => document.getElementById(id);
-let assets = [], historyEntries = [], pendingImport = [], selectedImage = null, formVisible = true;
+let assets = [], historyEntries = [], notificationEntries = [], pendingImport = [], selectedImage = null, formVisible = true;
 const themes = {
   solha:{header:"#1559a6",primary:"#1768bd",accent:"#19a6a0",background:"#f2f6fb",panel:"#ffffff",text:"#172b43"},
   turquoise:{header:"#087e8b",primary:"#078c9c",accent:"#e09f3e",background:"#eef8f8",panel:"#ffffff",text:"#173b42"},
@@ -1158,7 +1174,7 @@ function getFiltered(){
   if($("sortOrder").value==="desc")list.reverse();return list;
 }
 async function refresh(){
-  [assets,historyEntries]=await Promise.all([DB.all(),DB.allHistory()]);render();
+  [assets,historyEntries,notificationEntries]=await Promise.all([DB.all(),DB.allHistory(),DB.allNotifications()]);render();
 }
 function render(){
   const filtered=getFiltered(), borrowed=assets.filter(a=>a.status==="borrowed").length;
@@ -1171,9 +1187,33 @@ function render(){
     <td>${escapeHtml(a.department||"—")}</td><td>${escapeHtml(a.ageGroup||"—")}</td><td>${escapeHtml(a.dimensions||"—")}</td><td>${escapeHtml([a.storage,a.location].filter(Boolean).join(" / ")||"—")}</td>
     <td>${escapeHtml(a.recipient||"—")}</td><td>${escapeHtml(displayJalali(a.loanDate))}</td><td>${escapeHtml(a.dueDate?displayJalali(a.dueDate):"—")}</td><td>${escapeHtml((a.actualReturnDate||a.returnDate)?displayJalali(a.actualReturnDate||a.returnDate):"—")}</td><td>${displayLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status)}</td><td><span class="status ${a.status}">${a.status==="borrowed"?"امانت‌داده‌شده":"موجود"}</span></td>
     <td><div class="row-actions">${window.SolhaAuth?.can("assets_edit")?`<button data-edit="${a.id}" title="ویرایش">ویرایش</button>`:""}${window.SolhaAuth?.can("assets_loan")?`<button data-loan="${a.id}" title="تغییر وضعیت">${a.status==="borrowed"?"بازگشت":"امانت"}</button>`:""}${window.SolhaAuth?.can("assets_delete")?`<button class="delete" data-delete="${a.id}" title="حذف">حذف</button>`:""}</div></td></tr>`).join(""):`<tr><td colspan="14" class="empty">هیچ کتاب مطابق جستجو یافت نشد.</td></tr>`;
-  populateFilters();renderReports();$("storageInfo").textContent=`ذخیره‌شده روی همین دستگاه · ${faNumber(assets.length)} رکورد`;
+  populateFilters();renderReports();renderNotificationPlan();$("storageInfo").textContent=`ذخیره‌شده روی همین دستگاه · ${faNumber(assets.length)} رکورد`;
 }
 window.solhaRender=render;
+function renderNotificationPlan(){
+  const list=$("notificationPlanList");
+  if(!list)return;
+  const rows=[...notificationEntries].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+  $("notificationPlanCount").textContent=faNumber(rows.length)+" اعلان";
+  list.innerHTML=rows.length?rows.map(n=>{
+    const when=n.scheduledAt||n.createdAt;
+    const date=when?new Date(when).toLocaleString("fa-IR"):"—";
+    const status=n.status==="cancelled"?"لغوشده":n.status==="scheduled"?"زمان‌بندی‌شده":"ثبت‌شده در برنامه";
+    return `<div class="group-row notification-plan-row"><span><b>${escapeHtml(n.title||"اعلان")}</b><br><small>${escapeHtml(date)} · ${escapeHtml(status)}</small><p>${escapeHtml(n.text||"")}</p></span><button class="btn ghost small" type="button" data-delete-notification="${escapeHtml(n.id)}">حذف</button></div>`;
+  }).join(""):'<p class="muted">هنوز اعلانی ثبت نشده است.</p>';
+}
+async function deleteNotificationPlan(id){
+  const n=await DB.getNotification(id);if(!n)return;
+  if(!confirm("این اعلان از فهرست برنامه حذف شود؟"))return;
+  const p=localNotificationPlugin();
+  if(p&&n.notificationId){try{await p.cancel({notifications:[{id:n.notificationId}]});}catch(e){console.warn(e);}}
+  await DB.deleteNotification(id);
+  notificationEntries=await DB.allNotifications();renderNotificationPlan();toast("اعلان حذف شد.");
+}
+$("notificationPlanList")?.addEventListener("click",e=>{
+  const b=e.target.closest("[data-delete-notification]");
+  if(b)deleteNotificationPlan(b.dataset.deleteNotification).catch(err=>toast("حذف اعلان ناموفق بود: "+err.message,true));
+});
 function populateSelect(id,values,label){const el=$(id),v=el.value;el.innerHTML=`<option value="">${label}</option>`+[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa")).map(x=>`<option>${escapeHtml(x)}</option>`).join("");el.value=v;}
 function populateFilters(){populateSelect("departmentFilter",assets.map(a=>a.department),"تمام موضوع‌ها");populateSelect("storageFilter",assets.map(a=>a.storage),"تمام ناشران");populateSelect("locationFilter",assets.map(a=>a.location),"تمام قفسه‌ها");}
 function selectedAgeGroups(){return [...document.querySelectorAll("#ageGroupOptions input[type=checkbox]:checked")].map(el=>el.value);}
@@ -1441,8 +1481,44 @@ async function ensureInternalCalendar(){
 function calculateLateDays(due,actual,status){if(!due)return 0;const end=actual||((status==="borrowed")?localISODate():"");if(!end)return 0;const s=Date.parse(due+"T00:00:00Z"),e=Date.parse(end+"T00:00:00Z");if(!Number.isFinite(s)||!Number.isFinite(e))return 0;return Math.max(0,Math.floor((e-s)/86400000));}
 function displayLateDays(due,actual,status){const days=calculateLateDays(due,actual,status);return days>0?faNumber(days):"";}
 function localNotificationPlugin(){return window.Capacitor?.Plugins?.LocalNotifications||null;}
-async function cancelDueReminder(a){const p=localNotificationPlugin();if(!p||!a?.id)return;try{await p.cancel({notifications:[{id:100000+(Number(a.id)%2000000000)}]});}catch(e){console.warn(e);}}
-async function scheduleDueReminder(a,ask){const p=localNotificationPlugin();if(!p||!a?.id||!a.dueDate||a.status!=="borrowed")return false;try{let permission=await p.checkPermissions();if(permission.display!=="granted"&&ask)permission=await p.requestPermissions();if(permission.display!=="granted"){if(ask)toast("برای اعلان موعد بازگشت، مجوز اعلان را فعال کن.",true);return false;}if(p.createChannel)await p.createChannel({id:"loan-due-reminders",name:"یادآوری موعد بازگشت",description:"اعلان موعد بازگشت کتاب‌های امانت‌داده‌شده",importance:4});const remainingDays=Math.floor((Date.parse(a.dueDate+"T00:00:00Z")-Date.parse(localISODate()+"T00:00:00Z"))/86400000);let at=new Date(Date.now()+Math.max(0,remainingDays)*86400000);at.setHours(9,0,0,0);if(remainingDays<=0)at=new Date(Date.now()+60000);const id=100000+(Number(a.id)%2000000000);await p.cancel({notifications:[{id:id}]});await p.schedule({notifications:[{id:id,title:"یادآوری موعد بازگشت کتاب",body:"کتاب: "+(a.product||"—")+" | امانت‌گیرنده: "+(a.recipient||"—")+" | تلفن: "+(a.recipientPhone||"ثبت نشده"),schedule:{at:at,allowWhileIdle:true},channelId:"loan-due-reminders"}]});return true;}catch(e){console.warn("Reminder schedule failed",e);if(ask)toast("زمان‌بندی اعلان انجام نشد: "+(e.message||e),true);return false;}}
+async function cancelDueReminder(a){
+  if(!a?.id)return;
+  const p=localNotificationPlugin(),notificationId=100000+(Number(a.id)%2000000000);
+  if(p){try{await p.cancel({notifications:[{id:notificationId}]});}catch(e){console.warn(e);}}
+  const record=await DB.getNotification("loan-"+a.id);
+  if(record){record.status="cancelled";record.updatedAt=new Date().toISOString();await DB.putNotification(record);}
+}
+async function scheduleDueReminder(a,ask){
+  if(!a?.id||!a.dueDate||a.status!=="borrowed")return false;
+  const remainingDays=Math.floor((Date.parse(a.dueDate+"T00:00:00Z")-Date.parse(localISODate()+"T00:00:00Z"))/86400000);
+  let at=new Date(Date.now()+Math.max(0,remainingDays)*86400000);at.setHours(9,0,0,0);
+  if(remainingDays<=0)at=new Date(Date.now()+60000);
+  const notificationId=100000+(Number(a.id)%2000000000),key="loan-"+a.id;
+  const title="یادآوری موعد بازگشت کتاب";
+  const body="کتاب: "+(a.product||"—")+" | امانت‌گیرنده: "+(a.recipient||"—")+" | تلفن: "+(a.recipientPhone||"ثبت نشده");
+  const previous=await DB.getNotification(key),now=new Date().toISOString();
+  const record={id:key,assetId:a.id,notificationId,title,text:body,scheduledAt:at.toISOString(),createdAt:previous?.createdAt||now,updatedAt:now,status:"pending"};
+  await DB.putNotification(record);
+  const p=localNotificationPlugin();
+  if(!p){record.status="in_app";await DB.putNotification(record);return true;}
+  try{
+    let permission=await p.checkPermissions();
+    if(permission.display!=="granted"&&ask)permission=await p.requestPermissions();
+    if(permission.display!=="granted"){
+      record.status="in_app";await DB.putNotification(record);
+      if(ask)toast("اعلان در پلن برنامه ثبت شد؛ برای اعلان سیستمی، مجوز اعلان را فعال کن.",true);
+      return false;
+    }
+    if(p.createChannel)await p.createChannel({id:"loan-due-reminders",name:"یادآوری موعد بازگشت",description:"اعلان موعد بازگشت کتاب‌های امانت‌داده‌شده",importance:4});
+    await p.cancel({notifications:[{id:notificationId}]});
+    await p.schedule({notifications:[{id:notificationId,title,body,schedule:{at,allowWhileIdle:true},channelId:"loan-due-reminders"}]});
+    record.status="scheduled";await DB.putNotification(record);return true;
+  }catch(e){
+    console.warn("Reminder schedule failed",e);record.status="in_app";record.error=String(e?.message||e);await DB.putNotification(record);
+    if(ask)toast("اعلان در پلن برنامه ثبت شد، اما زمان‌بندی سیستمی انجام نشد: "+(e.message||e),true);
+    return false;
+  }
+}
 async function confirmReturn(){const a=assets.find(x=>x.id===pendingReturnId);if(!a)return;let actual;try{actual=jalaliToGregorian($("actualReturnPicker").value);}catch(err){toast(err.message,true);return;}if(!actual){toast("تاریخ واقعی بازگشت را انتخاب کن.",true);return;}if(actual<(a.loanDate||"")){toast("تاریخ بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}const now=new Date(),time=now.toTimeString().slice(0,5),late=calculateLateDays(a.dueDate,actual,"available");a.status="available";a.actualReturnDate=actual;a.returnTime=time;await cancelDueReminder(a);await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"بازگشت کتاب",recipient:a.recipient||"",recipientPhone:a.recipientPhone||"",loanDate:a.loanDate||"",dueDate:a.dueDate||"",actualReturnDate:actual,eventDate:actual,eventTime:time,lateDays:late,createdAt:now.toISOString(),details:late?"کتاب با "+late+" روز تأخیر بازگشت":"کتاب در موعد مقرر یا زودتر بازگشت"});await DB.put(a);pendingReturnId=null;closeModal("returnDateModal");await refresh();toast(late?"بازگشت ثبت شد؛ "+faNumber(late)+" روز تأخیر.":"بازگشت کتاب ثبت شد.");}
 $("confirmReturnBtn").addEventListener("click",confirmReturn);
 const reportLabels={code:"کد کتاب",product:"نام کتاب",recipient:"امانت‌گیرنده",recipientPhone:"تلفن امانت‌گیرنده",loanDate:"تاریخ امانت",dueDate:"موعد بازگشت",actualReturnDate:"تاریخ بازگشت واقعی",lateDays:"تعداد روزهای تأخیر",status:"وضعیت بازگشت",department:"موضوع"};
@@ -1768,7 +1844,7 @@ init();
     document.querySelectorAll("#reports button,#reports input,#reports select").forEach(el=>{if(!el.closest(".user-admin-panel"))el.disabled=!(can("reports_view")||can("reports_export"));});
     document.querySelectorAll("[data-mobile-target=books]").forEach(b=>b.hidden=!showAssets);
     document.querySelectorAll("[data-mobile-target=dashboard]").forEach(b=>b.hidden=!can("assets_view"));
-    document.querySelectorAll("[data-mobile-target=loans],[data-mobile-target=reports]").forEach(b=>b.hidden=!can("reports_view"));
+    document.querySelectorAll("[data-mobile-target=loans],[data-mobile-target=reports],[data-mobile-target=notifications]").forEach(b=>b.hidden=!can("reports_view"));
     window.SolhaAuth={can,isAdmin:()=>current?.role==="admin",reloadUsers:async()=>{await loadUsers();current=users.find(u=>u.id===current?.id)||users.find(u=>u.role==="admin");applyAccess();},refreshUI:applyAccess};window.solhaRender?.();
   }
   function logout(){if(authDisabled){toast("ورود بدون رمز فعال است؛ خروج در این حالت غیرفعال است.");return;}current=null;document.body.classList.remove("authenticated");$("accountTools").hidden=true;$("authScreen").hidden=false;$("loginPass").value="";$("loginUser").value="";}
