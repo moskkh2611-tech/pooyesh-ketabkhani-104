@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1559a6">
 <meta name="color-scheme" content="light">
-  <title>پویش کتابخوانی | نسخه ۱.۲.۵</title>
+  <title>پویش کتابخوانی | نسخه ۱.۲.۶</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--header:#1559a6;--primary:#1768bd;--accent:#19a6a0;--bg:#f2f6fb;--panel:#fff;--text:#172b43;--muted:#718096;--line:#e3eaf2;--danger:#d74747;--shadow:0 8px 24px rgba(22,54,91,.07);--font:'Vazirmatn',Tahoma,sans-serif;--fs:13px}
@@ -297,7 +297,6 @@ body:not([data-theme="dark"]) { background:var(--bg); }
             <label>آیدی شبکه اجتماعی<input id="recipientSocial" maxlength="100" placeholder="مثلاً آیدی تلگرام یا اینستاگرام"></label>
           </div></details>
           <label>تاریخ امانت (شمسی)<input id="loanDate" class="jalali-date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۸/۱۱" autocomplete="off" readonly></label>
-          <label>ساعت تحویل<input id="loanTime" type="time"></label>
           <label>موعد بازگشت (شمسی)<input id="dueDate" class="jalali-date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۸/۱۱" autocomplete="off" readonly></label>
           
           <label>وضعیت کتاب<select id="loanStatus"><option value="available">موجود</option><option value="borrowed">امانت‌داده‌شده</option></select></label>
@@ -346,8 +345,22 @@ body:not([data-theme="dark"]) { background:var(--bg); }
         <section class="report-overview-card"><h4>گزارش موضوعی</h4><label>گروه‌بندی بر اساس<select id="groupBy"><option value="department">موضوع</option><option value="storage">ناشر</option><option value="recipient">امانت‌گیرنده</option></select></label><div id="groupReport" class="group-report"></div></section>
       </div>
     </article>
-    <article class="panel" data-mobile-page="reports"><h3>خروجی و پشتیبان‌گیری</h3><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div class="stack-actions"><button class="btn primary" id="backupBtn">دریافت پشتیبان JSON</button><button class="btn secondary" id="restoreBtn">بازیابی از JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="exportBtn">خروجی اکسل فهرست فیلترشده</button><button class="btn secondary" id="exportFilteredPdfBtn">خروجی PDF فهرست فیلترشده</button><button class="btn secondary" id="exportCsvBtn">خروجی CSV</button><button class="btn secondary" id="exportAllExcelBtn">خروجی کامل اکسل</button><button class="btn secondary" id="exportAllPdfBtn">خروجی PDF کامل</button><button class="btn secondary" id="exportOperationsExcelBtn">خروجی اکسل کامل عملیات‌ها</button><button class="btn secondary" id="exportOperationsPdfBtn">خروجی PDF کامل عملیات‌ها</button></div><section class="backup-selective"><h4>خروجی گزینشی پشتیبان</h4><p class="muted">این فیلترها فقط روی خروجی گزینشی اثر دارند؛ پشتیبان کامل JSON و اطلاعات کتابخانه تغییر نمی‌کنند.</p><div class="form-grid"><label>امانت‌گیرنده<input id="backupRecipientFilter" placeholder="نام یا بخشی از نام"></label><label>موضوع کتاب<input id="backupDepartmentFilter" placeholder="موضوع"></label><label>وضعیت<select id="backupStatusFilter"><option value="">همه وضعیت‌ها</option><option value="borrowed">امانت‌داده‌شده</option><option value="available">موجود</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="backupOverdueOnly" type="checkbox"> فقط کتاب‌های دارای تأخیر</label></div><fieldset class="backup-columns"><legend>ستون‌های خروجی</legend><div class="form-grid" id="backupColumnChoices"><label><input type="checkbox" checked disabled data-backup-col="code"> کد کتاب (ثابت)</label><label><input type="checkbox" checked disabled data-backup-col="product"> نام کتاب (ثابت)</label><label><input type="checkbox" checked data-backup-col="department"> موضوع</label><label><input type="checkbox" data-backup-col="ageGroup"> رده سنی کتاب</label><label><input type="checkbox" data-backup-col="dimensions"> نویسنده</label><label><input type="checkbox" data-backup-col="storage"> ناشر</label><label><input type="checkbox" data-backup-col="location"> قفسه</label><label><input type="checkbox" checked data-backup-col="recipient"> امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="recipientPhone"> تلفن امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="loanDate"> تاریخ امانت</label><label><input type="checkbox" checked data-backup-col="dueDate"> موعد بازگشت</label><label><input type="checkbox" checked data-backup-col="actualReturnDate"> تاریخ بازگشت واقعی</label><label><input type="checkbox" checked data-backup-col="lateDays"> روزهای تأخیر</label><label><input type="checkbox" checked data-backup-col="status"> وضعیت</label></div></fieldset><div class="stack-actions"><button class="btn primary" id="backupSelectiveExcelBtn" type="button">خروجی گزینشی Excel</button><button class="btn secondary" id="backupSelectiveCsvBtn" type="button">خروجی گزینشی CSV</button><button class="btn ghost" id="backupSelectiveResetBtn" type="button">پاک‌کردن فیلترها</button></div><p id="backupSelectiveCount" class="muted">فیلترها فقط برای فایل خروجی اعمال می‌شوند.</p></section><p class="notice">اطلاعات در پروفایل مرورگر و همین دستگاه ذخیره می‌شود؛ پاک‌کردن داده‌های مرورگر ممکن است آن را حذف کند. پشتیبان منظم بگیرید.</p></article>
-    <article class="panel" data-mobile-page="loans"><h3>تاریخچهٔ امانت و بازگشت</h3><p class="muted">آخرین رویدادهای ثبت‌شده برای امانت و بازگشت کتاب‌ها</p><div id="loanHistoryList" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></article>
+    <article class="panel" id="reportExportPanel" data-mobile-page="reports"><h3>خروجی‌ها، پشتیبان‌گیری و گزارش‌های تکمیلی</h3><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div id="reportExportActions"><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div class="stack-actions"><button class="btn primary" id="backupBtn">دریافت پشتیبان JSON</button><button class="btn secondary" id="restoreBtn">بازیابی از JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="exportBtn">خروجی اکسل فهرست فیلترشده</button><button class="btn secondary" id="exportFilteredPdfBtn">خروجی PDF فهرست فیلترشده</button><button class="btn secondary" id="exportCsvBtn">خروجی CSV</button><button class="btn secondary" id="exportAllExcelBtn">خروجی کامل اکسل</button><button class="btn secondary" id="exportAllPdfBtn">خروجی PDF کامل</button><button class="btn secondary" id="exportOperationsExcelBtn">خروجی اکسل کامل عملیات‌ها</button><button class="btn secondary" id="exportOperationsPdfBtn">خروجی PDF کامل عملیات‌ها</button></div><section class="backup-selective"><h4>خروجی گزینشی پشتیبان</h4><p class="muted">این فیلترها فقط روی خروجی گزینشی اثر دارند؛ پشتیبان کامل JSON و اطلاعات کتابخانه تغییر نمی‌کنند.</p><div class="form-grid"><label>امانت‌گیرنده<input id="backupRecipientFilter" placeholder="نام یا بخشی از نام"></label><label>موضوع کتاب<input id="backupDepartmentFilter" placeholder="موضوع"></label><label>وضعیت<select id="backupStatusFilter"><option value="">همه وضعیت‌ها</option><option value="borrowed">امانت‌داده‌شده</option><option value="available">موجود</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="backupOverdueOnly" type="checkbox"> فقط کتاب‌های دارای تأخیر</label></div><fieldset class="backup-columns"><legend>ستون‌های خروجی</legend><div class="form-grid" id="backupColumnChoices"><label><input type="checkbox" checked disabled data-backup-col="code"> کد کتاب (ثابت)</label><label><input type="checkbox" checked disabled data-backup-col="product"> نام کتاب (ثابت)</label><label><input type="checkbox" checked data-backup-col="department"> موضوع</label><label><input type="checkbox" data-backup-col="ageGroup"> رده سنی کتاب</label><label><input type="checkbox" data-backup-col="dimensions"> نویسنده</label><label><input type="checkbox" data-backup-col="storage"> ناشر</label><label><input type="checkbox" data-backup-col="location"> قفسه</label><label><input type="checkbox" checked data-backup-col="recipient"> امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="recipientPhone"> تلفن امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="loanDate"> تاریخ امانت</label><label><input type="checkbox" checked data-backup-col="dueDate"> موعد بازگشت</label><label><input type="checkbox" checked data-backup-col="actualReturnDate"> تاریخ بازگشت واقعی</label><label><input type="checkbox" checked data-backup-col="lateDays"> روزهای تأخیر</label><label><input type="checkbox" checked data-backup-col="status"> وضعیت</label></div></fieldset><div class="stack-actions"><button class="btn primary" id="backupSelectiveExcelBtn" type="button">خروجی گزینشی Excel</button><button class="btn secondary" id="backupSelectiveCsvBtn" type="button">خروجی گزینشی CSV</button><button class="btn ghost" id="backupSelectiveResetBtn" type="button">پاک‌کردن فیلترها</button></div><p id="backupSelectiveCount" class="muted">فیلترها فقط برای فایل خروجی اعمال می‌شوند.</p></section><p class="notice">اطلاعات در پروفایل مرورگر و همین دستگاه ذخیره می‌شود؛ پاک‌کردن داده‌های مرورگر ممکن است آن را حذف کند. پشتیبان منظم بگیرید.</p></div><section id="loanHistorySection" class="report-subsection" data-mobile-page="loans"><h3>تاریخچهٔ امانت و بازگشت</h3><p class="muted">آخرین رویدادهای ثبت‌شده برای امانت و بازگشت کتاب‌ها</p><div id="loanHistoryList" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></section><section id="supportReviewSection" class="report-subsection">
+      <h3>پشتیبانی و گزارش نظر خوانندگان</h3>
+      <p class="muted">گزارش نظرهای ثبت‌شده با امکان ترکیب هم‌زمان فیلترهای کتاب، امانت‌گیرنده و رده سنی کتاب</p>
+      <div class="form-grid review-filter-grid">
+        <label>نام کتاب<input id="reviewBookFilter" list="reviewBookOptions" placeholder="نام کامل یا بخشی از نام کتاب"><datalist id="reviewBookOptions"></datalist></label>
+        <label>نام امانت‌گیرنده<input id="reviewRecipientFilter" list="reviewRecipientOptions" placeholder="نام کامل یا بخشی از نام"><datalist id="reviewRecipientOptions"></datalist></label>
+        <label class="wide">رده سنی کتاب<select id="reviewAgeFilter"><option value="">تمام رده‌های سنی کتاب</option></select></label>
+      </div>
+      <div class="stack-actions review-report-actions">
+        <button class="btn primary" id="generateReviewReportBtn" type="button">اعمال فیلتر و نمایش گزارش</button>
+        <button class="btn secondary" id="openReviewPreviewBtn" type="button">پیش‌نمایش گزارش</button>
+        <button class="btn secondary" id="exportReviewReportExcelBtn" type="button">خروجی Excel نظرات</button><button class="btn secondary" id="exportReviewReportPdfBtn" type="button">خروجی PDF نظرات</button><button class="btn ghost" id="exportReviewReportBtn" type="button">خروجی CSV نظرات</button>
+        <button class="btn ghost" id="clearReviewFiltersBtn" type="button">پاک‌کردن فیلترها</button>
+      </div>
+      <div id="reviewReportResults" class="review-report-results"><p class="muted">برای مشاهده گزارش، فیلترها را اعمال کنید.</p></div>
+    </section></article>
     <article class="panel appearance-panel" data-mobile-page="settings"><h3>تنظیمات ظاهر برنامه</h3>
       <label>قالب آماده<select id="themeSelect"><option value="solha">آبی کلاسیک</option><option value="turquoise">فیروزه‌ای</option><option value="green">سبز ملایم</option><option value="dark">حالت تاریک</option><option value="custom">قالب سفارشی</option></select></label>
       <div class="color-grid">
@@ -364,22 +377,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
         <div id="notificationPlanList" class="group-report"><p class="muted">هنوز اعلانی ثبت نشده است.</p></div>
       </div>
     </article>
-    <article class="panel support-review-panel" data-mobile-page="reports">
-      <h3>پشتیبانی و گزارش نظر خوانندگان</h3>
-      <p class="muted">گزارش نظرهای ثبت‌شده با امکان ترکیب هم‌زمان فیلترهای کتاب، امانت‌گیرنده و رده سنی کتاب</p>
-      <div class="form-grid review-filter-grid">
-        <label>نام کتاب<input id="reviewBookFilter" list="reviewBookOptions" placeholder="نام کامل یا بخشی از نام کتاب"><datalist id="reviewBookOptions"></datalist></label>
-        <label>نام امانت‌گیرنده<input id="reviewRecipientFilter" list="reviewRecipientOptions" placeholder="نام کامل یا بخشی از نام"><datalist id="reviewRecipientOptions"></datalist></label>
-        <label class="wide">رده سنی کتاب<select id="reviewAgeFilter"><option value="">تمام رده‌های سنی کتاب</option></select></label>
-      </div>
-      <div class="stack-actions review-report-actions">
-        <button class="btn primary" id="generateReviewReportBtn" type="button">اعمال فیلتر و نمایش گزارش</button>
-        <button class="btn secondary" id="openReviewPreviewBtn" type="button">پیش‌نمایش گزارش</button>
-        <button class="btn secondary" id="exportReviewReportExcelBtn" type="button">خروجی Excel نظرات</button><button class="btn secondary" id="exportReviewReportPdfBtn" type="button">خروجی PDF نظرات</button><button class="btn ghost" id="exportReviewReportBtn" type="button">خروجی CSV نظرات</button>
-        <button class="btn ghost" id="clearReviewFiltersBtn" type="button">پاک‌کردن فیلترها</button>
-      </div>
-      <div id="reviewReportResults" class="review-report-results"><p class="muted">برای مشاهده گزارش، فیلترها را اعمال کنید.</p></div>
-    </article>
+    
   </div>
 </section>
 
@@ -878,10 +876,8 @@ async function exportAssets(records, fileName = "karimi-library.xlsx") {
         "تلفن پشتیبان",
         "آیدی شبکه اجتماعی",
         "تاریخ امانت",
-        "ساعت تحویل",
-        "تاریخ بازگشت",
-        "ساعت بازگشت",
-        "وضعیت",
+                "تاریخ بازگشت",
+                "وضعیت",
         "تصویر"
     ];
 
@@ -890,8 +886,8 @@ async function exportAssets(records, fileName = "karimi-library.xlsx") {
     sheet.columns = [
         { width: 8 }, { width: 16 }, { width: 28 }, { width: 18 }, { width: 16 },
         { width: 22 }, { width: 20 }, { width: 18 }, { width: 20 }, { width: 18 },
-        { width: 14 }, { width: 18 }, { width: 14 }, { width: 18 }, { width: 22 },
-        { width: 18 }, { width: 18 }, { width: 22 }
+        { width: 14 }, { width: 18 }, { width: 22 },
+        { width: 18 }, { width: 22 }
     ];
 
     const header = sheet.getRow(1);
@@ -928,9 +924,7 @@ async function exportAssets(records, fileName = "karimi-library.xlsx") {
             asset.recipientBackupPhone || "",
             asset.recipientSocial || "",
             asset.loanDate ? displayJalali(asset.loanDate) : "",
-            asset.loanTime || "",
             asset.returnDate ? displayJalali(asset.returnDate) : "",
-            asset.returnTime || "",
             asset.status === "borrowed" ? "امانت داده شده" : "موجود",
             ""
         ]);
@@ -977,15 +971,15 @@ async function exportAssets(records, fileName = "karimi-library.xlsx") {
                 asset.code || "", asset.product || "", asset.ageGroup || "",
                 event.type === "loan" ? "تحویل / امانت" : "بازگشت",
                 event.recipient || "",
-                dt && !Number.isNaN(dt.getTime()) ? dt.toLocaleString("fa-IR") : (event.at || "")
+                dt && !Number.isNaN(dt.getTime()) ? dt.toLocaleDateString("fa-IR") : (event.at ? String(event.at).slice(0,10) : "")
             ]);
         }
     }
     const historySheet = workbook.addWorksheet("سوابق امانت و بازگشت", {
         views: [{ rightToLeft: true, state: "frozen", ySplit: 1 }]
     });
-    historySheet.addRow(["کد کتاب", "عنوان کتاب", "رده سنی", "نوع عملیات", "امانت‌گیرنده", "تاریخ و ساعت"]);
-    historySheet.columns = [{width:18},{width:28},{width:16},{width:22},{width:24},{width:28}];
+    historySheet.addRow(["کد کتاب", "عنوان کتاب", "رده سنی", "نوع عملیات", "امانت‌گیرنده", "تاریخ"]);
+    historySheet.columns = [{width:18},{width:28},{width:16},{width:22},{width:24},{width:18}];
     historySheet.getRow(1).font = { bold: true, name: "Arial", size: 11 };
     historySheet.getRow(1).alignment = { vertical: "middle", horizontal: "center", wrapText: true };
     for (const row of historyRows) historySheet.addRow(row).alignment = { vertical: "middle", horizontal: "center", wrapText: true };
@@ -1100,16 +1094,14 @@ function operationExportRows(items) {
   const norm = (h) => {
     const action = h.action || (typeof historyLabel === "function" ? historyLabel(h.type) : h.type) || "رویداد";
     const rawDate = h.eventDate || h.at || h.createdAt || "";
-    let date = "—", time = "—";
-    if (h.eventDate) { date = displayJalali(h.eventDate); time = h.eventTime || "—"; }
+    let date = "—";
+    if (h.eventDate) date = displayJalali(h.eventDate);
     else if (rawDate) {
       const dt = new Date(rawDate);
-      if (!Number.isNaN(dt.getTime())) {
-        date = displayJalali(dt.toISOString().slice(0,10));
-        time = new Intl.DateTimeFormat("fa-IR", {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(dt);
-      } else date = String(rawDate);
+      if (!Number.isNaN(dt.getTime())) date = displayJalali(dt.toISOString().slice(0,10));
+      else date = String(rawDate).slice(0,10);
     }
-    return [date, time, action, h.code || "", h.product || "", h.recipient || "", h.operator || "", h.details || ""];
+    return [date, action, h.code || "", h.product || "", h.recipient || "", h.operator || "", h.details || ""];
   };
   return rows.sort((a,b)=>String(a.at||a.createdAt||"").localeCompare(String(b.at||b.createdAt||""))).map(norm);
 }
@@ -1119,8 +1111,8 @@ async function exportOperationsExcel(items, fileName="solha-operations.xlsx") {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "پویش کتابخوانی";
   const sheet = workbook.addWorksheet("همه عملیات‌ها", {views:[{rightToLeft:true,state:"frozen",ySplit:1}]});
-  sheet.addRow(["تاریخ شمسی","ساعت","نوع عملیات","کد کتاب","عنوان کتاب","امانت‌گیرنده","کاربر ثبت‌کننده","توضیحات"]);
-  sheet.columns = [{width:18},{width:14},{width:22},{width:16},{width:28},{width:22},{width:22},{width:42}];
+  sheet.addRow(["تاریخ شمسی","نوع عملیات","کد کتاب","عنوان کتاب","امانت‌گیرنده","کاربر ثبت‌کننده","توضیحات"]);
+  sheet.columns = [{width:18},{width:22},{width:16},{width:28},{width:22},{width:22},{width:42}];
   const head=sheet.getRow(1); head.height=28; head.font={bold:true,name:"Arial",size:11}; head.alignment={vertical:"middle",horizontal:"center",wrapText:true};
   head.eachCell(c=>c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFDCE6F1"}});
   const rows=operationExportRows(items);
@@ -1136,7 +1128,7 @@ function exportOperationsPdf(items, reportTitle="گزارش کامل عملیا�
   const w=window.open("","_blank");
   if(!w){if(typeof toast==="function")toast("پنجرهٔ چاپ مسدود شده است؛ اجازهٔ بازشدن پنجره را فعال کنید.",true);return;}
   w.document.open();
-  w.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${esc(reportTitle)}</title><style>@page{size:A4 landscape;margin:9mm}body{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#172b43}h1{font-size:17px}.meta{margin-bottom:12px;color:#586b7e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5df;padding:5px;text-align:right;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf1f8}tr{break-inside:avoid;page-break-inside:avoid}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h1>${esc(reportTitle)}</h1><div class="meta">پویش کتابخوانی · تعداد عملیات: ${rows.length} · تاریخ تهیه: ${esc(new Date().toLocaleDateString("fa-IR"))}</div><table><thead><tr><th>ردیف</th><th>تاریخ شمسی</th><th>ساعت</th><th>نوع عملیات</th><th>کد کتاب</th><th>عنوان کتاب</th><th>امانت‌گیرنده</th><th>کاربر ثبت‌کننده</th><th>توضیحات</th></tr></thead><tbody>${body||'<tr><td colspan="9">عملیاتی ثبت نشده است.</td></tr>'}</tbody></table><script>window.addEventListener('load',()=>window.print());<\/script></body></html>`);
+  w.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${esc(reportTitle)}</title><style>@page{size:A4 landscape;margin:9mm}body{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#172b43}h1{font-size:17px}.meta{margin-bottom:12px;color:#586b7e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5df;padding:5px;text-align:right;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf1f8}tr{break-inside:avoid;page-break-inside:avoid}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h1>${esc(reportTitle)}</h1><div class="meta">پویش کتابخوانی · تعداد عملیات: ${rows.length} · تاریخ تهیه: ${esc(new Date().toLocaleDateString("fa-IR"))}</div><table><thead><tr><th>ردیف</th><th>تاریخ شمسی</th><th>نوع عملیات</th><th>کد کتاب</th><th>عنوان کتاب</th><th>امانت‌گیرنده</th><th>کاربر ثبت‌کننده</th><th>توضیحات</th></tr></thead><tbody>${body||'<tr><td colspan="8">عملیاتی ثبت نشده است.</td></tr>'}</tbody></table><script>window.addEventListener('load',()=>window.print());<\/script></body></html>`);
   w.document.close();
 }
 
@@ -1224,17 +1216,19 @@ function setAgeGroupValue(value){const s=String(value||"");const ageMatch=s.matc
 function updateOtherAgeVisibility(){$("ageOtherField").hidden=!$("ageOtherToggle").checked;}
 $("ageOtherToggle").addEventListener("change",updateOtherAgeVisibility);
 function resetForm(){ $("assetForm").reset();document.querySelectorAll("#audienceAgeOptions input").forEach(x=>x.checked=false);$("assetId").value="";$("imageFile").value="";selectedImage=null;$("imagePreviewWrap").hidden=true;$("formTitle").textContent="ثبت کتاب جدید";$("saveAssetBtn").textContent="ذخیره کتاب"; }
-function fillForm(a){$("assetId").value=a.id;document.querySelectorAll("#audienceAgeOptions input").forEach(x=>x.checked=x.value===(a.audienceAge||"").split(/[،,]/)[0].trim());$("ownershipType").value=a.ownershipType||"donated";$("code").value=a.code;$("product").value=a.product;$("department").value=a.department||"";setAgeGroupValue(a.ageGroup||"");$("dimensions").value=a.dimensions||"";$("storage").value=a.storage||"";$("location").value=a.location||"";$("recipient").value=a.recipient||"";$("recipientPhone").value=a.recipientPhone||"";$("recipientBackupPhone").value=a.recipientBackupPhone||"";$("recipientSocial").value=a.recipientSocial||"";$("loanDate").value=a.loanDate?displayJalali(a.loanDate):"";$("loanTime").value=a.loanTime||"";$("dueDate").value=a.dueDate?displayJalali(a.dueDate):"";$("loanStatus").value=a.status||"available";selectedImage=a.imageData||null;showImagePreview(selectedImage);$("formTitle").textContent="ویرایش کتاب";$("saveAssetBtn").textContent="ذخیره تغییرات";if(window.innerWidth<780)$("formPanel").scrollIntoView({behavior:"smooth"});}
+function fillForm(a){$("assetId").value=a.id;document.querySelectorAll("#audienceAgeOptions input").forEach(x=>x.checked=x.value===(a.audienceAge||"").split(/[،,]/)[0].trim());$("ownershipType").value=a.ownershipType||"donated";$("code").value=a.code;$("product").value=a.product;$("department").value=a.department||"";setAgeGroupValue(a.ageGroup||"");$("dimensions").value=a.dimensions||"";$("storage").value=a.storage||"";$("location").value=a.location||"";$("recipient").value=a.recipient||"";$("recipientPhone").value=a.recipientPhone||"";$("recipientBackupPhone").value=a.recipientBackupPhone||"";$("recipientSocial").value=a.recipientSocial||"";$("loanDate").value=a.loanDate?displayJalali(a.loanDate):"";$("dueDate").value=a.dueDate?displayJalali(a.dueDate):"";$("loanStatus").value=a.status||"available";selectedImage=a.imageData||null;showImagePreview(selectedImage);$("formTitle").textContent="ویرایش کتاب";$("saveAssetBtn").textContent="ذخیره تغییرات";if(window.innerWidth<780)$("formPanel").scrollIntoView({behavior:"smooth"});}
 function showImagePreview(src){$("imagePreviewWrap").hidden=!src;if(src)$("imagePreview").src=src;}
 async function saveAsset(e){e.preventDefault();if(window.SolhaAuth && !window.SolhaAuth.can($("assetId").value?"assets_edit":"assets_add")){toast("شما اجازهٔ انجام این عملیات را ندارید.",true);return;}const id=$("assetId").value;const code=normalizeCode($("code").value);const duplicate=assets.find(a=>normalizeCode(a.code)===code&&String(a.id)!==id);
   if(duplicate){toast("این کد قبلاً ثبت شده است؛ کد کتاب باید یکتا باشد.",true);return;}
   const old=id?assets.find(a=>String(a.id)===id):null;const enteredRecipient=$("recipient").value.trim();const newStatus=$("loanStatus").value;if(newStatus==="borrowed"&&!enteredRecipient){toast("برای امانت‌دادن کتاب، واردکردن نام امانت‌گیرنده الزامی است.",true);$("recipient").focus();return;}const enteredLoanDate=jalaliToGregorian($("loanDate").value),enteredDueDate=jalaliToGregorian($("dueDate").value);if(enteredLoanDate&&enteredDueDate&&enteredDueDate<enteredLoanDate){toast("موعد بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}if(old?.status==="borrowed"&&old?.actualReturnDate&&enteredDueDate&&old.actualReturnDate<enteredDueDate){toast("موعد بازگشت نمی‌تواند بعد از تاریخ بازگشت واقعی قرار بگیرد.",true);return;}
-  const record={...(old||{}),code,product:$("product").value.trim(),department:$("department").value.trim(),ageGroup:ageGroupValue(),dimensions:$("dimensions").value.trim(),storage:$("storage").value.trim(),location:$("location").value.trim(),recipient:enteredRecipient,recipientPhone:$("recipientPhone").value.trim(),recipientBackupPhone:$("recipientBackupPhone").value.trim(),recipientSocial:$("recipientSocial").value.trim(),audienceAge:(["خردسال","کودک","نوجوان","جوان","بزرگسال"].includes(document.querySelector("#audienceAgeOptions input:checked")?.value)?document.querySelector("#audienceAgeOptions input:checked").value:""),ownershipType:$("ownershipType").value,loanDate:enteredLoanDate,loanTime:$("loanTime").value||"",dueDate:enteredDueDate,actualReturnDate:old?.actualReturnDate||old?.returnDate||"",status:$("loanStatus").value,imageData:selectedImage,imageName:$("imageFile").files[0]?.name||old?.imageName||"",updatedAt:new Date().toISOString()};
+  const record={...(old||{}),code,product:$("product").value.trim(),department:$("department").value.trim(),ageGroup:ageGroupValue(),dimensions:$("dimensions").value.trim(),storage:$("storage").value.trim(),location:$("location").value.trim(),recipient:enteredRecipient,recipientPhone:$("recipientPhone").value.trim(),recipientBackupPhone:$("recipientBackupPhone").value.trim(),recipientSocial:$("recipientSocial").value.trim(),audienceAge:(["خردسال","کودک","نوجوان","جوان","بزرگسال"].includes(document.querySelector("#audienceAgeOptions input:checked")?.value)?document.querySelector("#audienceAgeOptions input:checked").value:""),ownershipType:$("ownershipType").value,loanDate:enteredLoanDate,dueDate:enteredDueDate,actualReturnDate:old?.actualReturnDate||old?.returnDate||"",status:$("loanStatus").value,imageData:selectedImage,imageName:$("imageFile").files[0]?.name||old?.imageName||"",updatedAt:new Date().toISOString()};
   if(!Array.isArray(record.loanHistory))record.loanHistory=[];
   if((old?.status||"available")!==record.status){
     const eventAt=new Date().toISOString();
     record.loanHistory.push({type:record.status==="borrowed"?"loan":"return",at:eventAt,recipient:record.status==="borrowed"?record.recipient:(old?.recipient||"")});
-    if(record.status==="borrowed"){record.loanedAt=eventAt;record.actualReturnDate="";record.returnDate="";record.lateDays=0;record.returnTime="";}else record.returnedAt=eventAt;
+    if(record.status==="borrowed"){record.loanedAt=eventAt;record.actualReturnDate="";record.returnDate="";record.lateDays=0;}else record.returnedAt=eventAt;
+  }
+  delete record.loanTime;delete record.returnTime;
   }
   try{if(id)await DB.put(record);else{record.createdAt=new Date().toISOString();record.id=await DB.add(record);}if(record.status==="borrowed"&&record.dueDate)await scheduleDueReminder(record,false);else await cancelDueReminder(record);await DB.addHistory({assetId:record.id||Number(id)||null,code:record.code,product:record.product,action:id?"ویرایش کتاب":"ثبت کتاب",createdAt:new Date().toISOString(),details:"ثبت یا ویرایش مشخصات کتاب"});
     if(record.recipient && confirm(`مشخصات «${record.recipient}» به فهرست اشخاص ذخیره شود؟`)) await savePersonFromRecord(record);
@@ -1254,19 +1248,19 @@ $("confirmPersonSelect").addEventListener("click",async()=>{
  const a=assets.find(x=>x.id===pendingLoanId);if(!a)return;const due=jalaliToGregorian($("loanDueDate").value);if(!due){toast("لطفاً موعد بازگشت را انتخاب کن.",true);return;}if(due<localISODate()){toast("موعد بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}
  const people=await DB.allPeople(),person=people.find(p=>String(p.id)===$("savedPersonSelect").value),newName=$("newLoanPerson").value.trim(),name=newName||person?.name||"";if(!name){toast("یک شخص را انتخاب یا نام شخص جدید را وارد کن.",true);return;}
  const pickedAge=document.querySelector("#loanAudienceAgeOptions input:checked")?.value||"",ageGroup=["خردسال","کودک","نوجوان","جوان","بزرگسال"].includes(pickedAge)?pickedAge:"";
- const now=new Date(),date=localISODate(),time=now.toTimeString().slice(0,5);a.status="borrowed";a.recipient=name;a.loanDate=date;a.loanTime=time;a.dueDate=due;a.actualReturnDate="";a.returnDate="";a.lateDays=0;a.audienceAge=ageGroup;a.recipientPhone=$("loanPersonPhone").value.trim()||(person&&!newName?person.phone||"":"");
+ const now=new Date(),date=localISODate();a.status="borrowed";a.recipient=name;a.loanDate=date;delete a.loanTime;delete a.returnTime;a.dueDate=due;a.actualReturnDate="";a.returnDate="";a.lateDays=0;a.audienceAge=ageGroup;a.recipientPhone=$("loanPersonPhone").value.trim()||(person&&!newName?person.phone||"":"");
  if(person&&!newName){a.recipientBackupPhone=person.backupPhone||"";a.recipientSocial=person.social||"";}
  let saved=person;if(!saved)saved=people.find(p=>p.name.trim()===name);const personRecord={...(saved||{}),name,phone:a.recipientPhone||saved?.phone||"",backupPhone:a.recipientBackupPhone||saved?.backupPhone||"",social:a.recipientSocial||saved?.social||"",ageGroup,updatedAt:new Date().toISOString()};
  if(saved)await DB.putPerson(personRecord);else await DB.addPerson(personRecord);
- await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"تحویل / امانت",recipient:a.recipient,recipientPhone:a.recipientPhone||"",loanDate:date,dueDate:due,eventDate:date,eventTime:time,createdAt:now.toISOString(),details:"کتاب به امانت‌گیرنده واگذار شد"});
+ await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"تحویل / امانت",recipient:a.recipient,recipientPhone:a.recipientPhone||"",loanDate:date,dueDate:due,eventDate:date,createdAt:now.toISOString(),details:"کتاب به امانت‌گیرنده واگذار شد"});
  await DB.put(a);await scheduleDueReminder(a,true);closeModal("personPickerModal");pendingLoanId=null;await refresh();toast("امانت ثبت شد؛ موعد بازگشت و یادآور آن ذخیره شد.");
 });
 function showDetails(id){
   const a=assets.find(x=>x.id===Number(id));if(!a)return;
   const fmtTime=v=>{if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?escapeHtml(v):d.toLocaleString("fa-IR");};
   const history=historyEntries.filter(h=>Number(h.assetId)===Number(a.id));
-  const historyHtml=history.length?`<h3>سوابق تحویل و بازگشت</h3><div class="table-scroll"><table><thead><tr><th>عملیات</th><th>امانت‌گیرنده</th><th>تاریخ و ساعت</th></tr></thead><tbody>${[...history].sort((x,y)=>String(x.createdAt||"").localeCompare(String(y.createdAt||""))).reverse().map(h=>`<tr><td>${escapeHtml(h.action||"رویداد")}</td><td>${escapeHtml(h.recipient||"—")}</td><td>${escapeHtml(h.eventDate?displayJalali(h.eventDate):new Date(h.createdAt).toLocaleDateString("fa-IR"))} ${escapeHtml(h.eventTime||new Date(h.createdAt).toLocaleTimeString("fa-IR"))}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">برای این کتاب هنوز سابقهٔ تحویل و بازگشت ثبت نشده است.</p>';
-  $("assetDetails").innerHTML=`${a.imageData?`<img class="detail-image" src="${a.imageData}" alt="تصویر کتاب">`:""}<div class="detail-list">${[["کد کتاب",a.code],["عنوان کتاب",a.product],["موضوع",a.department],["رده سنی کتاب",a.ageGroup],["رده سنی امانت‌گیرنده",a.audienceAge],["نوع مالکیت",({donated:"اهدایی",organizer:"متعلق به برگزارکننده","temporary-loan":"امانت دریافتی برای استفاده تا پایان پویش"}[a.ownershipType]||"—")],["نویسنده",a.dimensions],["ناشر",a.storage],["قفسه / محل نگهداری",a.location],["امانت‌گیرنده",a.recipient],["شماره تلفن امانت‌گیرنده",a.recipientPhone],["شماره تلفن پشتیبان",a.recipientBackupPhone],["آیدی شبکه اجتماعی",a.recipientSocial],["تاریخ امانت (شمسی)",displayJalali(a.loanDate)],["ساعت تحویل",a.loanTime||"—"],["تاریخ بازگشت (شمسی)",displayJalali(a.returnDate)],["ساعت بازگشت",a.returnTime||"—"],["وضعیت",a.status==="borrowed"?"امانت‌داده‌شده":"موجود"]].map(([k,v])=>`<div class="detail-item"><strong>${k}</strong>${escapeHtml(v||"—")}</div>`).join("")}</div>${historyHtml}<section class="review-details"><h3>ثبت و مشاهده نظر خواننده</h3><div class="form-grid"><label>نام نظر‌دهنده<input id="reviewerName" maxlength="100" placeholder="نام خواننده"></label><label class="wide">نظر مختصر درباره کتاب<textarea id="reviewText" rows="3" maxlength="1200" placeholder="نظر خواننده..."></textarea></label></div><button class="btn primary" id="saveReviewBtn" type="button">ثبت نظر</button><div id="reviewList">${(a.readerReviews||[]).map(r=>`<div class="detail-item"><strong>${escapeHtml(r.name||"بدون نام")}</strong>${escapeHtml(r.text)}<small>${escapeHtml(r.date||"")}</small></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>'}</div></section>`;
+  const historyHtml=history.length?`<h3>سوابق تحویل و بازگشت</h3><div class="table-scroll"><table><thead><tr><th>عملیات</th><th>امانت‌گیرنده</th><th>تاریخ</th></tr></thead><tbody>${[...history].sort((x,y)=>String(x.createdAt||"").localeCompare(String(y.createdAt||""))).reverse().map(h=>`<tr><td>${escapeHtml(h.action||"رویداد")}</td><td>${escapeHtml(h.recipient||"—")}</td><td>${escapeHtml(h.eventDate?displayJalali(h.eventDate):new Date(h.createdAt).toLocaleDateString("fa-IR"))}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">برای این کتاب هنوز سابقهٔ تحویل و بازگشت ثبت نشده است.</p>';
+  $("assetDetails").innerHTML=`${a.imageData?`<img class="detail-image" src="${a.imageData}" alt="تصویر کتاب">`:""}<div class="detail-list">${[["کد کتاب",a.code],["عنوان کتاب",a.product],["موضوع",a.department],["رده سنی کتاب",a.ageGroup],["رده سنی امانت‌گیرنده",a.audienceAge],["نوع مالکیت",({donated:"اهدایی",organizer:"متعلق به برگزارکننده","temporary-loan":"امانت دریافتی برای استفاده تا پایان پویش"}[a.ownershipType]||"—")],["نویسنده",a.dimensions],["ناشر",a.storage],["قفسه / محل نگهداری",a.location],["امانت‌گیرنده",a.recipient],["شماره تلفن امانت‌گیرنده",a.recipientPhone],["شماره تلفن پشتیبان",a.recipientBackupPhone],["آیدی شبکه اجتماعی",a.recipientSocial],["تاریخ امانت (شمسی)",displayJalali(a.loanDate)],["تاریخ بازگشت (شمسی)",displayJalali(a.returnDate)],["وضعیت",a.status==="borrowed"?"امانت‌داده‌شده":"موجود"]].map(([k,v])=>`<div class="detail-item"><strong>${k}</strong>${escapeHtml(v||"—")}</div>`).join("")}</div>${historyHtml}<section class="review-details"><h3>ثبت و مشاهده نظر خواننده</h3><div class="form-grid"><label>نام نظر‌دهنده<input id="reviewerName" maxlength="100" placeholder="نام خواننده"></label><label class="wide">نظر مختصر درباره کتاب<textarea id="reviewText" rows="3" maxlength="1200" placeholder="نظر خواننده..."></textarea></label></div><button class="btn primary" id="saveReviewBtn" type="button">ثبت نظر</button><div id="reviewList">${(a.readerReviews||[]).map(r=>`<div class="detail-item"><strong>${escapeHtml(r.name||"بدون نام")}</strong>${escapeHtml(r.text)}<small>${escapeHtml(r.date||"")}</small></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>'}</div></section>`;
   openModal("detailModal");
   $("saveReviewBtn")?.addEventListener("click",async()=>{const name=$("reviewerName").value.trim(),text=$("reviewText").value.trim();if(!text){toast("متن نظر را وارد کن.",true);return;}a.readerReviews=Array.isArray(a.readerReviews)?a.readerReviews:[];a.readerReviews.push({name,text,date:new Date().toLocaleDateString("fa-IR")});await DB.put(a);toast("نظر خواننده ثبت شد.");showDetails(a.id);});
 }
@@ -1361,7 +1355,7 @@ function renderReports(){
   const groups=groupAssets(assets,$("groupBy").value);
   $("groupReport").innerHTML=groups.length?groups.map(([k,v])=>`<div class="group-row"><span>${escapeHtml(k)}</span><b>${faNumber(v)}</b></div>`).join(""):'<p class="muted">اطلاعاتی برای گزارش وجود ندارد.</p>';
   const recent=[...historyEntries].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,30);
-  $("loanHistoryList").innerHTML=recent.length?recent.map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")} (${escapeHtml(h.code||"")})<br><small>${escapeHtml(h.recipient||"")} ${h.eventDate?"· "+escapeHtml(displayJalali(h.eventDate)):""} ${escapeHtml(h.eventTime||"")}</small></span><small>${escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR"))}</small></div>`).join(""):'<p class="muted">هنوز رویدادی ثبت نشده است.</p>';
+  $("loanHistoryList").innerHTML=recent.length?recent.map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")} (${escapeHtml(h.code||"")})<br><small>${escapeHtml(h.recipient||"")} ${h.eventDate?"· "+escapeHtml(displayJalali(h.eventDate)):""}</small></span><small>${escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR"))}</small></div>`).join(""):'<p class="muted">هنوز رویدادی ثبت نشده است.</p>';
   renderReviewReports();
 }
 async function handleImport(file){try{const rows=await readSpreadsheet(file);const parsed=rowsToAssets(rows);pendingImport=parsed.records;const imgInfo=rows._imageExtraction||{};if(imgInfo.warnings?.length)toast(imgInfo.warnings[0],true);else if(imgInfo.extracted)toast(`${faNumber(imgInfo.extracted)} تصویر از اکسل استخراج شد.`);const existing=new Set(assets.map(a=>normalizeCode(a.code)));$("importMeta").textContent=`${faNumber(parsed.records.length)} ردیف معتبر · ${faNumber(parsed.errors.length)} خطا · ${parsed.headers?.length||0} ستون`;if(!parsed.records.length)throw new Error(parsed.errors.join(" "));$("importPreviewRows").innerHTML=parsed.records.slice(0,500).map(a=>`<tr><td>${a.imageData?`<img class="import-thumb" src="${a.imageData}" alt="تصویر">`:"—"}</td><td>${escapeHtml(a.code)}</td><td>${escapeHtml(a.product)}</td><td>${escapeHtml(a.department||"—")}</td><td>${escapeHtml(a.ageGroup||"—")}</td><td>${escapeHtml(a.storage||"—")}</td><td>${escapeHtml(a.location||"—")}</td><td>${escapeHtml(a.dimensions||"—")}</td><td>${a.status==="borrowed"?"امانت":"موجود"}</td><td class="${parsed.errors.length?"invalid":"valid"}">${existing.has(normalizeCode(a.code))?"کد تکراری":"آماده"}</td></tr>`).join("");if(parsed.records.length>500)toast("برای جلوگیری از سنگین‌شدن پیش‌نمایش، فقط ۵۰۰ ردیف نخست نمایش داده شده؛ همهٔ ردیف‌ها قابل ورود هستند.");if(parsed.errors.length)toast(parsed.errors.slice(0,3).join(" "),true);openModal("importModal");}catch(e){toast(e.message,true);}}
@@ -1457,22 +1451,32 @@ function renderInitialDateCalendar(year,month,selected){
 }
 async function ensureInternalCalendar(){
   const saved=await DB.getSetting("app_internal_calendar");
-  if(saved?.value?.baseDate&&Number.isFinite(Number(saved.value.anchorMs))){
+  const hasSavedCalendar=!!(saved?.value?.baseDate&&Number.isFinite(Number(saved.value.anchorMs)));
+  if(hasSavedCalendar&&saved.value.baseTime){
     appInternalCalendar=saved.value;
     const elapsed=Math.max(Number(appInternalCalendar.elapsedDays)||0,Math.floor((Date.now()-Number(appInternalCalendar.anchorMs))/86400000));
     if(elapsed>(Number(appInternalCalendar.elapsedDays)||0)){appInternalCalendar.elapsedDays=elapsed;await persistInternalCalendar();}
     startInternalClockTicker();return;
   }
-  const parts=jalaliParts(new Date()),yearStart=parts.year;
-  let year=yearStart,month=parts.month,selected="";
-  document.body.insertAdjacentHTML("beforeend",`<div class="modal open" id="initialDateSetupModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2>تنظیم تاریخ شروع برنامه</h2></div><p>امروز چندم است؟ تاریخ صحیح امروز را از تقویم انتخاب کن. برنامه از این تاریخ، روزها را به‌صورت داخلی و مستقل از تاریخ گوشی جلو می‌برد.</p><div class="return-calendar-head"><button class="btn small ghost" id="initialDatePrev" type="button">ماه قبل</button><strong id="initialDateMonthTitle"></strong><button class="btn small ghost" id="initialDateNext" type="button">ماه بعد</button></div><div id="initialDateCalendar" class="jalali-calendar"></div><p id="initialDateChosen" class="muted">هنوز تاریخی انتخاب نشده است.</p><div class="modal-actions"><button class="btn primary" id="saveInitialDate" type="button" disabled>تأیید و شروع برنامه</button></div></div></div>`);
+  if(hasSavedCalendar){
+    appInternalCalendar=saved.value;
+    appInternalCalendar.elapsedDays=Math.max(Number(appInternalCalendar.elapsedDays)||0,Math.floor((Date.now()-Number(appInternalCalendar.anchorMs))/86400000));
+  }
+  const currentInternal=hasSavedCalendar?internalTodayISO():"";
+  const parts=currentInternal?jalaliParts(new Date(currentInternal+"T12:00:00Z")):jalaliParts(new Date()),yearStart=parts.year;
+  let year=yearStart,month=parts.month,selected=currentInternal?(`${parts.year}/${String(parts.month).padStart(2,"0")}/${String(parts.day).padStart(2,"0")}`):"";
+  document.body.insertAdjacentHTML("beforeend",`<div class="modal open" id="initialDateSetupModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2>تنظیم تاریخ شروع برنامه</h2></div><p>تاریخ و ساعت شروع شمارش روزها را مشخص کن. برنامه از این زمان، هر ۲۴ ساعت یک روز جلو می‌رود و به تغییر ساعت گوشی وابسته نیست.</p><label class="wide" style="margin:12px 0">ساعت شروع روزشمار<input id="initialStartTime" type="time" required></label><div class="return-calendar-head"><button class="btn small ghost" id="initialDatePrev" type="button">ماه قبل</button><strong id="initialDateMonthTitle"></strong><button class="btn small ghost" id="initialDateNext" type="button">ماه بعد</button></div><div id="initialDateCalendar" class="jalali-calendar"></div><p id="initialDateChosen" class="muted">هنوز تاریخی انتخاب نشده است.</p><div class="modal-actions"><button class="btn primary" id="saveInitialDate" type="button" disabled>تأیید و شروع برنامه</button></div></div></div>`);
+  $("initialStartTime").value=new Date().toTimeString().slice(0,5);
+  if(selected){$("initialDateChosen").textContent="تاریخ انتخاب‌شده: "+faDigits(selected);$("saveInitialDate").disabled=false;}
   const draw=()=>renderInitialDateCalendar(year,month,selected);draw();
   $("initialDatePrev").addEventListener("click",()=>{if(--month<1){month=12;year--;}draw();});
   $("initialDateNext").addEventListener("click",()=>{if(++month>12){month=1;year++;}draw();});
   $("initialDateCalendar").addEventListener("click",e=>{const b=e.target.closest("[data-initial-date]");if(!b)return;selected=`${year}/${String(month).padStart(2,"0")}/${String(+b.dataset.initialDate).padStart(2,"0")}`;$("initialDateChosen").textContent="تاریخ انتخاب‌شده: "+faDigits(selected);$("saveInitialDate").disabled=false;draw();});
   await new Promise(resolve=>$("saveInitialDate").addEventListener("click",async()=>{
     if(!selected)return;
-    appInternalCalendar={baseDate:jalaliToGregorian(selected),anchorMs:Date.now(),elapsedDays:0};
+    const chosenTime=$("initialStartTime").value||new Date().toTimeString().slice(0,5),[hh,mm]=chosenTime.split(":").map(Number),now=new Date(),enteredMinutes=hh*60+mm,currentMinutes=now.getHours()*60+now.getMinutes();
+    const anchorMs=Date.now()+(enteredMinutes-currentMinutes)*60000;
+    appInternalCalendar={baseDate:jalaliToGregorian(selected),baseTime:chosenTime,anchorMs,elapsedDays:0};
     await persistInternalCalendar();startInternalClockTicker();
     $("initialDateSetupModal").remove();resolve();
   },{once:true}));
@@ -1518,7 +1522,7 @@ async function scheduleDueReminder(a,ask){
     return false;
   }
 }
-async function confirmReturn(){const a=assets.find(x=>x.id===pendingReturnId);if(!a)return;let actual;try{actual=jalaliToGregorian($("actualReturnPicker").value);}catch(err){toast(err.message,true);return;}if(!actual){toast("تاریخ واقعی بازگشت را انتخاب کن.",true);return;}if(a.dueDate&&actual<a.dueDate){toast("تاریخ بازگشت واقعی نمی‌تواند قبل از موعد بازگشت باشد.",true);return;}if(a.loanDate&&actual<a.loanDate){toast("تاریخ بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}const now=new Date(),time=now.toTimeString().slice(0,5),late=calculateLateDays(a.dueDate,actual,"borrowed");a.status="available";a.actualReturnDate=actual;a.returnDate=actual;a.lateDays=0;a.returnTime=time;await cancelDueReminder(a);await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"بازگشت کتاب",recipient:a.recipient||"",recipientPhone:a.recipientPhone||"",loanDate:a.loanDate||"",dueDate:a.dueDate||"",actualReturnDate:actual,eventDate:actual,eventTime:time,lateDays:late,createdAt:now.toISOString(),details:late?"کتاب با "+late+" روز تأخیر بازگشت":"کتاب در موعد مقرر یا زودتر بازگشت"});await DB.put(a);pendingReturnId=null;closeModal("returnDateModal");await refresh();toast(late?"بازگشت ثبت شد؛ "+faNumber(late)+" روز تأخیر.":"بازگشت کتاب ثبت شد.");}
+async function confirmReturn(){const a=assets.find(x=>x.id===pendingReturnId);if(!a)return;let actual;try{actual=jalaliToGregorian($("actualReturnPicker").value);}catch(err){toast(err.message,true);return;}if(!actual){toast("تاریخ واقعی بازگشت را انتخاب کن.",true);return;}if(a.dueDate&&actual<a.dueDate){toast("تاریخ بازگشت واقعی نمی‌تواند قبل از موعد بازگشت باشد.",true);return;}if(a.loanDate&&actual<a.loanDate){toast("تاریخ بازگشت نمی‌تواند قبل از تاریخ امانت باشد.",true);return;}const now=new Date(),late=calculateLateDays(a.dueDate,actual,"borrowed");a.status="available";a.actualReturnDate=actual;a.returnDate=actual;a.lateDays=0;delete a.loanTime;delete a.returnTime;await cancelDueReminder(a);await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"بازگشت کتاب",recipient:a.recipient||"",recipientPhone:a.recipientPhone||"",loanDate:a.loanDate||"",dueDate:a.dueDate||"",actualReturnDate:actual,eventDate:actual,lateDays:late,createdAt:now.toISOString(),details:late?"کتاب با "+late+" روز تأخیر بازگشت":"کتاب در موعد مقرر یا زودتر بازگشت"});await DB.put(a);pendingReturnId=null;closeModal("returnDateModal");await refresh();toast(late?"بازگشت ثبت شد؛ "+faNumber(late)+" روز تأخیر.":"بازگشت کتاب ثبت شد.");}
 $("confirmReturnBtn").addEventListener("click",confirmReturn);
 const reportLabels={code:"کد کتاب",product:"نام کتاب",recipient:"امانت‌گیرنده",recipientPhone:"تلفن امانت‌گیرنده",loanDate:"تاریخ امانت",dueDate:"موعد بازگشت",actualReturnDate:"تاریخ بازگشت واقعی",lateDays:"تعداد روزهای تأخیر",status:"وضعیت بازگشت",department:"موضوع"};
 function reportColumns(){return ["code","product",...Array.from(document.querySelectorAll("[data-report-col]:checked")).map(x=>x.dataset.reportCol).filter(x=>x!=="code"&&x!=="product")];}
@@ -1829,12 +1833,13 @@ init();
     const adminMenu=$("adminMenuWrap");if(adminMenu)adminMenu.hidden=current.role!=="admin";
     const reportCards=document.querySelectorAll("#reports .report-grid > article");
     if(reportCards[0])reportCards[0].hidden=!can("reports_view");
-    if(reportCards[1])reportCards[1].hidden=!can("reports_view");
-    if(reportCards[2])reportCards[2].hidden=!can("reports_export");
-    if(reportCards[3])reportCards[3].hidden=!can("reports_view");
-    if(reportCards[4])reportCards[4].hidden=false;
-    if(reportCards[5])reportCards[5].hidden=current.role!=="admin";
-    if(reportCards[6])reportCards[6].hidden=current.role!=="admin";
+    if(reportCards[1])reportCards[1].hidden=!(can("reports_view")||can("reports_export"));
+    if(reportCards[2])reportCards[2].hidden=!can("reports_view");
+    const exportActions=$("reportExportActions");if(exportActions)exportActions.hidden=!can("reports_export");
+    const loanHistorySection=$("loanHistorySection");if(loanHistorySection)loanHistorySection.hidden=!can("reports_view");
+    const supportReviewSection=$("supportReviewSection");if(supportReviewSection)supportReviewSection.hidden=!(can("reports_view")||can("reports_export"));
+    ["loanReportExcelBtn","loanReportPdfBtn","printReportBtn"].forEach(id=>{const el=$(id);if(el)el.hidden=!can("reports_export");});
+    if(reportCards[3])reportCards[3].hidden=current.role!=="admin";
     const canEditAssets=can("assets_add")||can("assets_edit");
     $("formPanel").hidden=!canEditAssets;$("tablePanel").hidden=!can("assets_view");$("summaryCards").hidden=!can("assets_view");
     $("workspace").classList.toggle("form-hidden",!canEditAssets&&can("assets_view"));
