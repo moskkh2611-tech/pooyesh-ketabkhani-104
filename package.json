@@ -1,8 +1,8 @@
 {
   "name": "pooyesh-ketabkhani-mobile",
-  "version": "1.1.9",
+  "version": "1.2.3",
   "private": true,
-  "description": "Pooyesh Ketabkhani mobile app v1.1.9",
+  "description": "Pooyesh Ketabkhani mobile app v1.2.3",
   "scripts": {
     "android:add": "cap add android",
     "android:sync": "cap sync android",
