@@ -56,44 +56,46 @@ jobs:
           console.log(`Validated ${checked} inline JavaScript blocks.`);
           NODE
 
-      - name: Restore persistent Android debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: pooyesh-android-debug-keystore-v1
-
-      - name: Ensure Android signing key exists
-        run: |
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          fi
-
-      - name: Persist Android signing identity for future updates
-        run: |
-          KEY_FILE=".github/signing/pooyesh-debug.keystore.b64"
-          mkdir -p .github/signing
-          if [ -f "$KEY_FILE" ]; then
-            base64 -d "$KEY_FILE" > ~/.android/debug.keystore
-            echo "Restored the permanent signing key from the repository."
-          else
-            base64 -w 0 ~/.android/debug.keystore > "$KEY_FILE"
-            printf '\n' >> "$KEY_FILE"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$KEY_FILE"
-            git commit -m "chore: preserve Android signing key for app updates"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-            echo "Saved the signing key permanently for future APK updates."
-          fi
-
       - name: Create Android project
         run: npx cap add android
 
+      - name: Configure permanent signing key explicitly
+        run: |
+          set -euo pipefail
+          mkdir -p .github/signing
+          base64 -d .github/signing/pooyesh-debug.keystore.b64 > .github/signing/pooyesh-debug.keystore
+          keytool -list -v -keystore .github/signing/pooyesh-debug.keystore -storetype PKCS12 -storepass android -alias androiddebugkey > /tmp/pooyesh-key-info.txt
+          KEY_FP="$(awk -F': ' '/SHA256:/{print $2; exit}' /tmp/pooyesh-key-info.txt | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_FP="A23FD05B07456DBB3D30FCCAB20CE9B799919FEC0767AE96721543EA772B097E"
+          echo "Permanent key SHA-256: $KEY_FP"
+          if [ "$KEY_FP" != "$EXPECTED_FP" ]; then
+            echo "ERROR: stored keystore is not the certificate used by version 1.2.7."
+            exit 1
+          fi
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file("../../.github/signing/pooyesh-debug.keystore")
+                      storeType "PKCS12"
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.debug
+                  }
+              }
+          }
+          GRADLE
+
       - name: Set Android version
         run: |
-          sed -i -E 's/versionCode [0-9]+/versionCode 19/' android/app/build.gradle
-          sed -i -E "s/versionName .*/versionName '1.2.8'/" android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 20/' android/app/build.gradle
+          sed -i -E "s/versionName .*/versionName '1.2.9'/" android/app/build.gradle
 
       - name: Configure Android notification permissions
         run: |
@@ -128,6 +130,19 @@ jobs:
             sleep $((attempt * 25))
           done
 
+      - name: Verify APK signature matches installed-version lineage
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          APK_FP="$("$APKSIGNER" verify --print-certs "$APK" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          KEY_FP="$(keytool -list -v -keystore .github/signing/pooyesh-debug.keystore -storetype PKCS12 -storepass android -alias androiddebugkey | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_FP="A23FD05B07456DBB3D30FCCAB20CE9B799919FEC0767AE96721543EA772B097E"
+          echo "APK certificate SHA-256: $APK_FP"
+          echo "Keystore certificate SHA-256: $KEY_FP"
+          test "$APK_FP" = "$KEY_FP"
+          test "$APK_FP" = "$EXPECTED_FP"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -139,8 +154,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          if gh release view v1.2.8 >/dev/null 2>&1; then
-            gh release upload v1.2.8 "$APK" --clobber
+          if gh release view v1.2.9 >/dev/null 2>&1; then
+            gh release upload v1.2.9 "$APK" --clobber
           else
-            gh release create v1.2.8 "$APK" --title "پویش کتابخوانی نسخه 1.2.8" --notes "جداسازی پیش‌نمایش رویدادهای امانت از گزارش‌ها، اصلاح نمایش محتوای آکاردئون‌های گزارش و حذف نمایش تکراری گزارش‌ها در منوهای دیگر."
+            gh release create v1.2.9 "$APK" --title "پویش کتابخوانی نسخه 1.2.9" --notes "اصلاح امضای دیجیتال APK برای امکان به‌روزرسانی روی نسخه 1.2.7، همراه با اصلاحات گزارش‌ها و پیش‌نمایش رویدادهای امانت."
           fi
