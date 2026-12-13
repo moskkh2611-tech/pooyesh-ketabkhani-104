@@ -378,8 +378,16 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       </div></details>
       <details class="report-accordion-item"><summary><span>خروجی‌ها و پشتیبان‌گیری</span><small>Excel، PDF، CSV و فایل پشتیبان</small></summary><div class="report-accordion-content">
       <div id="reportExportPanel" class="report-subsection report-export-section"><h3>فیلترهای تکمیلی، خروجی و پشتیبان‌گیری</h3><div id="reportExportActions"><p class="muted">برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان JSON را ذخیره کنید.</p><div class="stack-actions"><button class="btn primary" id="backupBtn">دریافت پشتیبان JSON</button><button class="btn secondary" id="restoreBtn">بازیابی از JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="exportBtn">خروجی اکسل فهرست فیلترشده</button><button class="btn secondary" id="exportFilteredPdfBtn">خروجی PDF فهرست فیلترشده</button><button class="btn secondary" id="exportCsvBtn">خروجی CSV</button><button class="btn secondary" id="exportAllExcelBtn">خروجی کامل اکسل</button><button class="btn secondary" id="exportAllPdfBtn">خروجی PDF کامل</button><button class="btn secondary" id="exportOperationsExcelBtn">خروجی اکسل کامل عملیات‌ها</button><button class="btn secondary" id="exportOperationsPdfBtn">خروجی PDF کامل عملیات‌ها</button></div><section class="backup-selective"><h4>خروجی گزینشی پشتیبان</h4><p class="muted">این فیلترها فقط روی خروجی گزینشی اثر دارند؛ پشتیبان کامل JSON و اطلاعات کتابخانه تغییر نمی‌کنند.</p><div class="form-grid"><label>امانت‌گیرنده<input id="backupRecipientFilter" placeholder="نام یا بخشی از نام"></label><label>موضوع کتاب<input id="backupDepartmentFilter" placeholder="موضوع"></label><label>وضعیت<select id="backupStatusFilter"><option value="">همه وضعیت‌ها</option><option value="borrowed">امانت‌داده‌شده</option><option value="available">موجود</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="backupOverdueOnly" type="checkbox"> فقط کتاب‌های دارای تأخیر</label></div><fieldset class="backup-columns"><legend>ستون‌های خروجی</legend><div class="form-grid" id="backupColumnChoices"><label><input type="checkbox" checked disabled data-backup-col="code"> کد کتاب (ثابت)</label><label><input type="checkbox" checked disabled data-backup-col="product"> نام کتاب (ثابت)</label><label><input type="checkbox" checked data-backup-col="department"> موضوع</label><label><input type="checkbox" data-backup-col="ageGroup"> رده سنی کتاب</label><label><input type="checkbox" data-backup-col="dimensions"> نویسنده</label><label><input type="checkbox" data-backup-col="storage"> ناشر</label><label><input type="checkbox" data-backup-col="location"> قفسه</label><label><input type="checkbox" checked data-backup-col="recipient"> امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="recipientPhone"> تلفن امانت‌گیرنده</label><label><input type="checkbox" data-backup-col="loanDate"> تاریخ امانت</label><label><input type="checkbox" checked data-backup-col="dueDate"> موعد بازگشت</label><label><input type="checkbox" checked data-backup-col="actualReturnDate"> تاریخ بازگشت واقعی</label><label><input type="checkbox" checked data-backup-col="lateDays"> روزهای تأخیر</label><label><input type="checkbox" checked data-backup-col="status"> وضعیت</label></div></fieldset><div class="stack-actions"><button class="btn primary" id="backupSelectiveExcelBtn" type="button">خروجی گزینشی Excel</button><button class="btn secondary" id="backupSelectiveCsvBtn" type="button">خروجی گزینشی CSV</button><button class="btn ghost" id="backupSelectiveResetBtn" type="button">پاک‌کردن فیلترها</button></div><p id="backupSelectiveCount" class="muted">فیلترها فقط برای فایل خروجی اعمال می‌شوند.</p></section><p class="notice">اطلاعات در پروفایل مرورگر و همین دستگاه ذخیره می‌شود؛ پاک‌کردن داده‌های مرورگر ممکن است آن را حذف کند. پشتیبان منظم بگیرید.</p></div></div></details>
-      <details class="report-accordion-item"><summary><span>تاریخچهٔ امانت و بازگشت</span><small>رویدادهای ثبت‌شدهٔ کتاب‌ها</small></summary><div class="report-accordion-content">
-      <section id="loanHistorySection" class="report-subsection"><h3>تاریخچهٔ امانت و بازگشت</h3><p class="muted">آخرین رویدادهای ثبت‌شده برای امانت و بازگشت کتاب‌ها</p><div id="loanHistoryList" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></section></div></details>
+      <details class="report-accordion-item"><summary><span>رویدادها</span><small>فیلتر و گزارش ثبت، ویرایش، تحویل، بازگشت و حذف کتاب</small></summary><div class="report-accordion-content">
+      <section id="loanHistorySection" class="report-subsection"><h3>گزارش رویدادهای کتابخانه</h3><p class="muted">نوع رویداد و مشخصات موردنظر را انتخاب کنید و گزارش کامل را بگیرید.</p>
+      <div class="form-grid">
+        <label>نوع رویداد<select id="eventsFilterAction"><option value="">همه رویدادها</option><option value="ثبت کتاب">ثبت کتاب</option><option value="ویرایش کتاب">ویرایش کتاب</option><option value="تحویل / امانت">تحویل کتاب</option><option value="بازگشت کتاب">بازگشت کتاب</option><option value="حذف کتاب">حذف کتاب</option></select></label>
+        <label>نام یا کد کتاب<input id="eventsFilterBook" placeholder="نام یا کد کتاب"></label>
+        <label>نام امانت‌گیرنده<input id="eventsFilterRecipient" placeholder="نام امانت‌گیرنده"></label>
+      </div>
+      <div class="stack-actions" style="margin-top:12px"><button class="btn primary" id="generateEventsReportBtn" type="button">تهیه گزارش رویدادها</button><button class="btn secondary" id="exportEventsCsvBtn" type="button">دریافت گزارش CSV</button><button class="btn ghost" id="resetEventsFilterBtn" type="button">پاک‌کردن فیلترها</button></div>
+      <p id="eventsReportCount" class="muted" style="margin-top:10px">همهٔ رویدادهای ثبت‌شده</p>
+      <div id="loanHistoryList" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></section></div></details>
       <details class="report-accordion-item"><summary><span>نظرات خوانندگان و پشتیبانی</span><small>جست‌وجو و دریافت گزارش نظرات</small></summary><div class="report-accordion-content">
       <section id="supportReviewSection" class="report-subsection">
       <h3>گزارش نظرات خوانندگان و پشتیبانی</h3>
@@ -400,7 +408,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       </div></details>
       </div>
     </div></article>
-    <article class="panel" data-mobile-page="loans"><h3>پیش‌نمایش رویدادهای امانت و بازگشت</h3><p class="muted">آخرین رویدادهای ثبت‌شده؛ برای گزارش کامل به بخش گزارش‌ها بروید.</p><div id="loanEventsPreview" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></article>
+    <article class="panel" data-mobile-page="loans"><h3>رویدادهای کتابخانه</h3><p class="muted">آخرین رویدادهای ثبت‌شدهٔ کتاب‌ها؛ برای فیلتر و دریافت گزارش کامل، بخش گزارش‌ها و آکاردئون «رویدادها» را باز کنید.</p><div id="loanEventsPreview" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></article>
     <article class="panel appearance-panel" data-mobile-page="settings"><h3>تنظیمات ظاهر برنامه</h3>
       <label>قالب آماده<select id="themeSelect"><option value="solha">آبی کلاسیک</option><option value="turquoise">فیروزه‌ای</option><option value="green">سبز ملایم</option><option value="dark">حالت تاریک</option><option value="custom">قالب سفارشی</option></select></label>
       <div class="color-grid">
@@ -465,7 +473,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 <nav class="mobile-bottom-nav" aria-label="ناوبری اصلی">
   <button type="button" data-mobile-target="dashboard" class="active"><span>⌂</span><small>خانه</small></button>
   <button type="button" data-mobile-target="books"><span>▤</span><small>کتاب‌ها</small></button>
-  <button type="button" data-mobile-target="loans"><span>↔</span><small>امانت‌ها</small></button>
+  <button type="button" data-mobile-target="loans"><span>↔</span><small>رویدادها</small></button>
   <button type="button" data-mobile-target="reports"><span>▥</span><small>گزارش</small></button>
   <button type="button" data-mobile-target="settings"><span>⚙</span><small>تنظیمات</small></button>
 </nav>
@@ -1414,13 +1422,38 @@ function renderReports(){
   $("reportSummary").innerHTML=summary.map(([k,v])=>`<div class="report-stat"><strong>${faNumber(v)}</strong><span>${k}</span></div>`).join("");
   const groups=groupAssets(assets,$("groupBy").value);
   $("groupReport").innerHTML=groups.length?groups.map(([k,v])=>`<div class="group-row"><span>${escapeHtml(k)}</span><b>${faNumber(v)}</b></div>`).join(""):'<p class="muted">اطلاعاتی برای گزارش وجود ندارد.</p>';
-  const recent=[...historyEntries].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,30);
-  const historyMarkup=recent.length?recent.map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")} (${escapeHtml(h.code||"")})<br><small>${escapeHtml(h.recipient||"")} ${h.eventDate?"· "+escapeHtml(displayJalali(h.eventDate)):""}</small></span><small>${escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR"))}</small></div>`).join(""):'<p class="muted">هنوز رویدادی ثبت نشده است.</p>';
-  $("loanHistoryList").innerHTML=historyMarkup;
+  const recent=[...historyEntries].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
   const loansPreview=$("loanEventsPreview");
   if(loansPreview)loansPreview.innerHTML=recent.slice(0,8).map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")}<br><small>${escapeHtml(h.recipient||"")} ${h.eventDate?"· "+escapeHtml(displayJalali(h.eventDate)):""}</small></span><small>${escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR"))}</small></div>`).join("")||'<p class="muted">هنوز رویدادی ثبت نشده است.</p>';
+  renderEventsReport();
   renderReviewReports();
 }
+function getFilteredEventRows(){
+  const action=$("eventsFilterAction")?.value||"";
+  const book=($("eventsFilterBook")?.value||"").trim().toLocaleLowerCase("fa");
+  const recipient=($("eventsFilterRecipient")?.value||"").trim().toLocaleLowerCase("fa");
+  return [...historyEntries].filter(h=>{
+    if(action&&h.action!==action)return false;
+    const bookText=[h.product,h.code].filter(Boolean).join(" ").toLocaleLowerCase("fa");
+    if(book&&!bookText.includes(book))return false;
+    if(recipient&&!String(h.recipient||"").toLocaleLowerCase("fa").includes(recipient))return false;
+    return true;
+  }).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+}
+function renderEventsReport(){
+  const target=$("loanHistoryList");if(!target)return;
+  const rows=getFilteredEventRows();
+  const count=$("eventsReportCount");if(count)count.textContent="تعداد رویدادهای مطابق فیلتر: "+faNumber(rows.length);
+  target.innerHTML=rows.length?rows.map(h=>`<div class="group-row"><span><b>${escapeHtml(h.action||"رویداد")}</b> · ${escapeHtml(h.product||"")} (${escapeHtml(h.code||"")})<br><small>${escapeHtml(h.recipient||"—")} · ${escapeHtml(h.eventDate?displayJalali(h.eventDate):h.createdAt?new Date(h.createdAt).toLocaleDateString("fa-IR"):"—")}</small>${h.details?"<br><small>"+escapeHtml(h.details)+"</small>":""}</span><small>${h.createdAt?escapeHtml(new Date(h.createdAt).toLocaleDateString("fa-IR")):""}</small></div>`).join(""):'<p class="muted">رویدادی با این فیلترها پیدا نشد.</p>';
+}
+$("generateEventsReportBtn").addEventListener("click",renderEventsReport);
+$("resetEventsFilterBtn").addEventListener("click",()=>{$("eventsFilterAction").value="";$("eventsFilterBook").value="";$("eventsFilterRecipient").value="";renderEventsReport();});
+$("exportEventsCsvBtn").addEventListener("click",()=>{
+  const rows=getFilteredEventRows();
+  const data=[["نوع رویداد","کد کتاب","عنوان کتاب","امانت‌گیرنده","تاریخ رویداد","توضیحات"],...rows.map(h=>[h.action,h.code,h.product,h.recipient,h.eventDate?displayJalali(h.eventDate):h.createdAt?new Date(h.createdAt).toLocaleDateString("fa-IR"):"",h.details])];
+  const csv="\\uFEFF"+data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+  downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pooyesh-events-report.csv");
+});
 async function handleImport(file){try{const rows=await readSpreadsheet(file);const parsed=rowsToAssets(rows);pendingImport=parsed.records;const imgInfo=rows._imageExtraction||{};if(imgInfo.warnings?.length)toast(imgInfo.warnings[0],true);else if(imgInfo.extracted)toast(`${faNumber(imgInfo.extracted)} تصویر از اکسل استخراج شد.`);const existing=new Set(assets.map(a=>normalizeCode(a.code)));$("importMeta").textContent=`${faNumber(parsed.records.length)} ردیف معتبر · ${faNumber(parsed.errors.length)} خطا · ${parsed.headers?.length||0} ستون`;if(!parsed.records.length)throw new Error(parsed.errors.join(" "));$("importPreviewRows").innerHTML=parsed.records.slice(0,500).map(a=>`<tr><td>${a.imageData?`<img class="import-thumb" src="${a.imageData}" alt="تصویر">`:"—"}</td><td>${escapeHtml(a.code)}</td><td>${escapeHtml(a.product)}</td><td>${escapeHtml(a.department||"—")}</td><td>${escapeHtml(a.ageGroup||"—")}</td><td>${escapeHtml(a.storage||"—")}</td><td>${escapeHtml(a.location||"—")}</td><td>${escapeHtml(a.dimensions||"—")}</td><td>${a.status==="borrowed"?"امانت":"موجود"}</td><td class="${parsed.errors.length?"invalid":"valid"}">${existing.has(normalizeCode(a.code))?"کد تکراری":"آماده"}</td></tr>`).join("");if(parsed.records.length>500)toast("برای جلوگیری از سنگین‌شدن پیش‌نمایش، فقط ۵۰۰ ردیف نخست نمایش داده شده؛ همهٔ ردیف‌ها قابل ورود هستند.");if(parsed.errors.length)toast(parsed.errors.slice(0,3).join(" "),true);openModal("importModal");}catch(e){toast(e.message,true);}}
 async function confirmImport(){if(window.SolhaAuth&&!window.SolhaAuth.can("assets_add")){toast("دسترسی ورود اکسل برای شما فعال نیست.",true);return;}const mode=$("duplicateMode").value;let added=0,updated=0,skipped=0,duplicates=new Map();for(const a of pendingImport){const key=normalizeCode(a.code),old=assets.find(x=>normalizeCode(x.code)===key);if(old){if(mode==="skip"){skipped++;continue;}if(mode==="update"){await DB.put({...old,...a,id:old.id,imageData:a.imageData||old.imageData});updated++;continue;}let n=2;while(assets.some(x=>normalizeCode(x.code)===`${key}-${n}`)||duplicates.has(`${key}-${n}`))n++;a.code=`${key}-${n}`;duplicates.set(a.code,true);}await DB.add(a);added++;}closeModal("importModal");pendingImport=[];await refresh();toast(`ورود پایان یافت: ${faNumber(added)} جدید، ${faNumber(updated)} به‌روزرسانی، ${faNumber(skipped)} ردشده.`);}
 async function cleanSelectedData(){
