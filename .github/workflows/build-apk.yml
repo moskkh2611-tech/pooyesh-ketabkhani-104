@@ -189,7 +189,10 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
 
-          APK_FP="$("$APKSIGNER" verify --print-certs "$APK" 2>&1 | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          APK_VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1 || true)"
+echo "=== APK SIGNATURE VERIFICATION OUTPUT ==="
+printf '%s\n' "$APK_VERIFY_OUTPUT" 
+
           EXPECTED_FP="0416C45512123687E5C0AEE5F4F1861FFA452217E4029FDE822200FEE48FCE3F"
 
           BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
