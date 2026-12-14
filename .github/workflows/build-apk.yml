@@ -82,26 +82,35 @@ jobs:
             exit 1
           fi
 
-          # Validate the keystore password separately from the alias.
+          # Inspect the decoded keystore without ever printing its contents.
+          echo "Decoded keystore size: $(wc -c < /tmp/pooyesh-release-key.jks) bytes"
+          file /tmp/pooyesh-release-key.jks || true
+
           if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
             > /tmp/pooyesh-keystore-list.txt 2> /tmp/pooyesh-key-error.txt; then
-            echo "::error::Keystore password is incorrect, or the uploaded keystore file is invalid."
-            cat /tmp/pooyesh-key-error.txt
+            echo "::error::Keystore could not be opened. Check that ANDROID_KEYSTORE_BASE64 is the Base64 text of the original .jks file, and ANDROID_KEYSTORE_PASSWORD is its store password."
+            echo "--- keytool stdout ---"
+            cat /tmp/pooyesh-keystore-list.txt || true
+            echo "--- keytool stderr ---"
+            cat /tmp/pooyesh-key-error.txt || true
             exit 1
           fi
 
-          if ! grep -Fq " $ANDROID_KEY_ALIAS" /tmp/pooyesh-keystore-list.txt; then
-            echo "::error::Keystore opened successfully, but the alias stored in ANDROID_KEY_ALIAS was not found. Available aliases:"
-            sed -n 's/^.*: //p' /tmp/pooyesh-keystore-list.txt
+          echo "Keystore opened successfully."
+          echo "Available aliases:"
+          awk -F': ' '/^[[:space:]]*[^,]+, /{print $1}' /tmp/pooyesh-keystore-list.txt
+
+          if ! grep -Fq "$ANDROID_KEY_ALIAS" /tmp/pooyesh-keystore-list.txt; then
+            echo "::error::Keystore opened, but ANDROID_KEY_ALIAS was not found. Check the alias secret."
             exit 1
           fi
 
           if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
             -alias "$ANDROID_KEY_ALIAS" -v > /tmp/pooyesh-key-info.txt 2> /tmp/pooyesh-key-error.txt; then
-            echo "::error::Could not read the selected signing key."
-            cat /tmp/pooyesh-key-error.txt
+            echo "::error::The alias exists, but the key entry could not be read. Check the key password and key entry."
+            cat /tmp/pooyesh-key-error.txt || true
             exit 1
           fi
 
@@ -114,7 +123,7 @@ jobs:
             exit 1
           fi
           if [ "$KEY_FP" != "$EXPECTED_FP" ]; then
-            echo "::error::Signing certificate fingerprint mismatch."
+            echo "::error::Signing certificate fingerprint mismatch. The uploaded keystore is not the expected permanent signing key."
             exit 1
           fi
 
