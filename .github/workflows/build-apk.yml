@@ -82,12 +82,26 @@ jobs:
             exit 1
           fi
 
+          # Validate the keystore password separately from the alias.
           if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
-            -alias "$ANDROID_KEY_ALIAS" -v \
-            > /tmp/pooyesh-key-info.txt 2> /tmp/pooyesh-key-error.txt; then
-            echo "::error::Keytool could not open the keystore with the supplied password and alias. Safe diagnostic:"
-            sed -E 's/(password|passphrase)[^:]*:.*/\1: [redacted]/Ig' /tmp/pooyesh-key-error.txt
+            > /tmp/pooyesh-keystore-list.txt 2> /tmp/pooyesh-key-error.txt; then
+            echo "::error::Keystore password is incorrect, or the uploaded keystore file is invalid."
+            cat /tmp/pooyesh-key-error.txt
+            exit 1
+          fi
+
+          if ! grep -Fq " $ANDROID_KEY_ALIAS" /tmp/pooyesh-keystore-list.txt; then
+            echo "::error::Keystore opened successfully, but the alias stored in ANDROID_KEY_ALIAS was not found. Available aliases:"
+            sed -n 's/^.*: //p' /tmp/pooyesh-keystore-list.txt
+            exit 1
+          fi
+
+          if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            -alias "$ANDROID_KEY_ALIAS" -v > /tmp/pooyesh-key-info.txt 2> /tmp/pooyesh-key-error.txt; then
+            echo "::error::Could not read the selected signing key."
+            cat /tmp/pooyesh-key-error.txt
             exit 1
           fi
 
