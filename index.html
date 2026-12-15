@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1559a6">
 <meta name="color-scheme" content="light">
-  <title>پویش کتابخوانی | نسخه ۱.۲.۹</title>
+  <title>پویش کتابخوانی | نسخه ۱.۳.۱</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--header:#1559a6;--primary:#1768bd;--accent:#19a6a0;--bg:#f2f6fb;--panel:#fff;--text:#172b43;--muted:#718096;--line:#e3eaf2;--danger:#d74747;--shadow:0 8px 24px rgba(22,54,91,.07);--font:'Vazirmatn',Tahoma,sans-serif;--fs:13px}
@@ -15,45 +15,6 @@ body[data-theme="dark"]{--bg:#101a27;--panel:#192638;--text:#e5edf7;--muted:#9ba
 @media(max-width:780px){.workspace{grid-template-columns:1fr}.workspace .form-panel{order:0}.workspace .table-panel{order:1}.toolbar{align-items:stretch;flex-direction:column}.toolbar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar-actions .btn{white-space:normal}.report-grid{grid-template-columns:1fr}.header-meta{font-size:.8em}.table-scroll{max-height:60vh}}
 @media(max-width:480px){main{padding:13px 9px 24px}.topbar{padding:12px}.brand-mark{width:38px;height:38px}.header-meta{width:100%;justify-content:space-between}.summary-grid{gap:8px}.stat-card{padding:11px}.stat-card strong{font-size:1.55em}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.panel{padding:12px}.filters select{min-width:calc(50% - 5px)}.color-grid{grid-template-columns:repeat(2,1fr)}.detail-list{grid-template-columns:1fr}.report-stats{grid-template-columns:repeat(2,1fr)}}
 @media print{.topbar,.tabs,.toolbar,.form-panel,.filters,.row-actions,footer,.btn{display:none!important}body{background:#fff;color:#000}.panel,.stat-card{box-shadow:none;border:0}.workspace{display:block}.table-scroll{max-height:none;overflow:visible}th{position:static}}
-
-/* Authentication and account management */
-body:not(.authenticated) > header, body:not(.authenticated) > nav, body:not(.authenticated) > main, body:not(.authenticated) > footer {display:none!important}
-.auth-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--header),var(--primary))}
-.auth-screen[hidden]{display:none}
-.auth-card{width:min(430px,100%);background:var(--panel);color:var(--text);padding:32px;border-radius:20px;box-shadow:0 20px 70px #0003;display:grid;gap:15px}
-.auth-card h1{font-size:22px;margin:0}.auth-card p{margin:0;color:#738096}
-.auth-card label,.auth-modal label{display:grid;gap:7px;font-weight:600}
-.auth-card input,.auth-modal input:not([type=checkbox]),.auth-modal select{width:100%;padding:11px;border:1px solid #ccd5e1;border-radius:9px;background:var(--panel);color:var(--text)}
-.auth-logo{width:55px;height:55px;border-radius:16px;background:var(--primary);color:white;display:grid;place-items:center;font-size:28px;font-weight:bold}
-.auth-error{color:#c0392b!important}
-.account-tools{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:10px 18px;background:var(--panel);border-bottom:1px solid #dce4ee;flex-wrap:wrap}
-.account-tools[hidden]{display:none}
-.auth-modal{max-width:720px}.auth-modal form{display:grid;gap:13px;margin-bottom:18px}
-.permission-grid{display:flex;gap:18px;flex-wrap:wrap;padding:12px;background:var(--bg);border-radius:10px}
-.permission-grid label{display:flex;align-items:center;gap:7px}
-.auth-modal [hidden]{display:none!important}
-
-/* Refined account/profile experience */
-.brand-mark{overflow:hidden;border:1px solid #ffffff55;box-shadow:0 5px 16px #082d5b30}
-.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
-.brand-mark .avatar-fallback{width:100%;height:100%;display:grid;place-items:center}
-.auth-logo{border-radius:18px;box-shadow:0 8px 22px color-mix(in srgb,var(--primary) 25%,transparent)}
-.tabs{position:sticky;top:0;z-index:8;box-shadow:0 5px 18px #18395a0a;overflow-x:auto}
-.tab{border-radius:10px 10px 0 0;white-space:nowrap}
-.tab.active{background:color-mix(in srgb,var(--primary) 7%,var(--panel))}
-.account-tools{position:sticky;top:51px;z-index:7;box-shadow:0 4px 14px #18395a0a}
-#accountWelcome{display:flex;align-items:center;gap:9px;font-weight:700;margin-left:auto}
-.welcome-avatar,.user-table-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--primary) 13%,var(--panel));color:var(--primary);font-weight:800;vertical-align:middle}
-.welcome-avatar img,.user-table-avatar{width:36px;height:36px;object-fit:cover}
-.avatar-fallback{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--primary) 13%,var(--panel));color:var(--primary);font-weight:800}
-.profile-photo-editor{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px;background:var(--bg);border-radius:13px;margin-bottom:8px}
-.profile-photo-editor img,.new-user-photo img{width:82px;height:82px;object-fit:cover;border-radius:50%;background:var(--panel);border:3px solid color-mix(in srgb,var(--primary) 20%,var(--panel))}
-.profile-photo-editor img:not([src]),.profile-photo-editor img[src=""]{visibility:hidden}
-.new-user-photo{display:flex;align-items:center;gap:15px;margin:6px 0 13px;padding:12px;background:var(--bg);border-radius:12px}
-.user-table-avatar{border-radius:50%}
-.auth-card{backdrop-filter:blur(12px);border:1px solid #ffffff88}
-.auth-screen{background:radial-gradient(circle at 15% 15%,#ffffff30,transparent 28%),linear-gradient(135deg,#123c70,#1768bd 55%,#11a6a0)}
-@media(max-width:600px){.account-tools{top:48px}.tabs{padding-inline:8px}.tab{padding:10px 12px}.profile-photo-editor{align-items:flex-start}.account-tools{gap:7px}}
 
 /* New dimensions/specification columns and Persian dates */
 #assetRows td.spec-cell{max-width:240px;min-width:150px;white-space:normal;line-height:1.8;overflow-wrap:anywhere}
@@ -254,9 +215,9 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 <header class="topbar">
   <div class="brand">
     <div class="brand-mark" aria-label="عکس پروفایل">ص</div>
-    <div><h1>پویش کتابخوانی</h1><p>مدیریت کتاب‌ها، اعضا و امانت‌ها</p></div>
+    <div><h1 id="currentPageTitle">خانه</h1><p>پویش کتابخوانی</p></div>
   </div>
-  <div class="header-meta"><span class="version">نسخه ۱.۲.۷</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
+  <div class="header-meta"><span class="version">نسخه ۱.۳.۱</span><span></span><div class="admin-menu-wrap" id="adminMenuWrap" hidden>
     <button class="dots-btn" id="adminMenuBtn" type="button" aria-label="گزینه‌های مدیریت" aria-expanded="false">⋮</button>
     <div class="admin-dropdown" id="adminDropdown" hidden>
       <button type="button" id="openRefreshToolsBtn">رفرش اطلاعات (بدون حذف)</button>
@@ -381,7 +342,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <details class="report-accordion-item"><summary><span>رویدادها</span><small>فیلتر و گزارش ثبت، ویرایش، تحویل، بازگشت و حذف کتاب</small></summary><div class="report-accordion-content">
       <section id="loanHistorySection" class="report-subsection"><h3>گزارش رویدادهای کتابخانه</h3><p class="muted">نوع رویداد و مشخصات موردنظر را انتخاب کنید و گزارش کامل را بگیرید.</p>
       <div class="form-grid">
-        <label>نوع رویداد<select id="eventsFilterAction"><option value="">همه رویدادها</option><option value="ثبت کتاب">ثبت کتاب</option><option value="ویرایش کتاب">ویرایش کتاب</option><option value="تحویل / امانت">تحویل کتاب</option><option value="بازگشت کتاب">بازگشت کتاب</option><option value="حذف کتاب">حذف کتاب</option></select></label>
+        <label>نوع رویداد<select id="eventsFilterAction"><option value="">همه رویدادها</option><option value="__register__">ثبت کتاب</option><option value="__loan__">تحویل کتاب</option><option value="بازگشت کتاب">بازگشت کتاب</option><option value="__other__">سایر رویدادها</option></select></label>
         <label>نام یا کد کتاب<input id="eventsFilterBook" placeholder="نام یا کد کتاب"></label>
         <label>نام امانت‌گیرنده<input id="eventsFilterRecipient" placeholder="نام امانت‌گیرنده"></label>
       </div>
@@ -408,8 +369,15 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       </div></details>
       </div>
     </div></article>
-    <article class="panel" data-mobile-page="loans"><h3>رویدادهای کتابخانه</h3><p class="muted">آخرین رویدادهای ثبت‌شدهٔ کتاب‌ها؛ برای فیلتر و دریافت گزارش کامل، بخش گزارش‌ها و آکاردئون «رویدادها» را باز کنید.</p><div id="loanEventsPreview" class="group-report"><p class="muted">هنوز رویدادی ثبت نشده است.</p></div></article>
-    <article class="panel appearance-panel" data-mobile-page="settings"><h3>تنظیمات ظاهر برنامه</h3>
+    <article class="panel" data-mobile-page="events"><h3>رویدادهای کتابخانه</h3><p class="muted">رویدادهای ثبت‌شده را فیلتر و گزارش‌گیری کنید.</p></article>
+    <article class="panel" data-mobile-page="settings" id="profileSettingsPanel">
+<h3>پروفایل و امنیت</h3><label>انتخاب پروفایل<select id="activeProfileSelect"></select></label>
+<p class="muted">پروفایل‌های قبلی حفظ شده‌اند؛ ساخت یا مدیریت حساب و سطح دسترسی در این نسخه وجود ندارد.</p>
+<form id="changePasswordForm" class="form-grid" style="margin-top:12px">
+<label class="wide">رمز فعلی<input id="profileOldPassword" type="password" autocomplete="current-password" required></label>
+<label>رمز جدید<input id="profileNewPassword" type="password" minlength="3" autocomplete="new-password" required></label>
+<label>تکرار رمز جدید<input id="profileConfirmPassword" type="password" minlength="3" autocomplete="new-password" required></label>
+<div class="wide"><button class="btn primary" type="submit">تغییر رمز</button></div></form></article><article class="panel appearance-panel" data-mobile-page="settings"><h3>تنظیمات ظاهر برنامه</h3>
       <label>قالب آماده<select id="themeSelect"><option value="solha">آبی کلاسیک</option><option value="turquoise">فیروزه‌ای</option><option value="green">سبز ملایم</option><option value="dark">حالت تاریک</option><option value="custom">قالب سفارشی</option></select></label>
       <div class="color-grid">
         <label>رنگ سربرگ<input type="color" id="headerColor"></label><label>رنگ اصلی<input type="color" id="primaryColor"></label><label>رنگ تأکیدی<input type="color" id="accentColor"></label><label>پس‌زمینه<input type="color" id="backgroundColor"></label><label>رنگ پنل<input type="color" id="panelColor"></label><label>رنگ متن<input type="color" id="textColor"></label>
@@ -418,7 +386,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
       <label>اندازهٔ فونت: <strong id="fontSizeValue">۱۳</strong> پیکسل<input id="fontSize" type="range" min="8" max="16" value="13"></label>
       <label>بارگذاری فونت (TTF / OTF / TTC)<input type="file" id="fontFile" accept=".ttf,.otf,.ttc,font/ttf,font/otf"></label>
       <button class="btn primary" id="saveAppearanceBtn">ذخیره تنظیمات ظاهر</button>
-      <div class="panel" id="passwordModePanel" style="margin-top:14px;padding:12px"><h3 style="margin-top:0">امنیت ورود</h3><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="disableLoginPassword" style="width:22px;height:22px"> حذف صفحهٔ ورود و بازکردن برنامه بدون رمز</label><p class="notice">هشدار: با فعال‌کردن این گزینه، هر فردی که به این دستگاه دسترسی داشته باشد می‌تواند وارد کتابخانه شود. فقط برای دستگاه شخصی یا محیط کنترل‌شده استفاده کنید.</p></div>
+      
       <div class="panel" id="notificationPlanPanel" style="margin-top:14px;padding:14px">
         <div class="panel-heading"><div><h3 style="margin:0">پلن اعلان‌ها</h3><p class="muted">اعلان‌های ثبت‌شده همراه با تاریخ و متن؛ حذف فقط با اقدام دستی شما انجام می‌شود.</p></div><strong id="notificationPlanCount">۰ اعلان</strong></div>
         <p class="muted">این فهرست روی همین دستگاه ذخیره می‌شود و با بستن و بازکردن برنامه پاک نخواهد شد.</p>
@@ -442,7 +410,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
   <section class="danger-section"><h3>مواردی که دوباره بارگذاری شوند</h3>
     <label><input type="checkbox" class="refresh-choice" value="assets" checked> کتاب‌ها و مشخصات کتاب (شامل وضعیت کتاب)</label>
     <label><input type="checkbox" class="refresh-choice" value="history" checked> سوابق و تاریخچه عملیات</label>
-    <label><input type="checkbox" class="refresh-choice" value="users"> کاربران و سطح دسترسی</label>
+    
     <label><input type="checkbox" class="refresh-choice" value="appearance"> تنظیمات ظاهر برنامه</label>
     <button class="btn primary" id="runSelectedRefreshBtn" type="button">اجرای رفرش انتخاب‌شده</button>
   </section>
@@ -454,7 +422,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
     <label><input type="checkbox" class="clean-choice" value="assets"> تمام کتاب‌ها و مشخصات کتاب</label>
     <label><input type="checkbox" class="clean-choice" value="images"> تصاویر جلد کتاب‌ها</label>
     <label><input type="checkbox" class="clean-choice" value="loans"> اطلاعات امانت‌ها و تحویل‌ها (بازگرداندن وضعیت به موجود)</label>
-    <label><input type="checkbox" class="clean-choice" value="users"> کاربران عادی و سطح دسترسی آن‌ها (مدیر اصلی حفظ می‌شود)</label>
+    
     <label><input type="checkbox" class="clean-choice" value="history"> سوابق و تاریخچه تمام عملیات</label>
     <label><input type="checkbox" class="clean-choice" value="appearance"> تنظیمات ظاهر برنامه</label>
     <button class="btn danger-btn" id="cleanSelectedDataBtn" type="button">پاک‌سازی موارد انتخاب‌شده</button>
@@ -473,11 +441,11 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 <nav class="mobile-bottom-nav" aria-label="ناوبری اصلی">
   <button type="button" data-mobile-target="dashboard" class="active"><span>⌂</span><small>خانه</small></button>
   <button type="button" data-mobile-target="books"><span>▤</span><small>کتاب‌ها</small></button>
-  <button type="button" data-mobile-target="loans"><span>↔</span><small>رویدادها</small></button>
+  <button type="button" data-mobile-target="events"><span>↔</span><small>رویدادها</small></button>
   <button type="button" data-mobile-target="reports"><span>▥</span><small>گزارش</small></button>
   <button type="button" data-mobile-target="settings"><span>⚙</span><small>تنظیمات</small></button>
 </nav>
-<footer>پویش کتابخوانی <span>نسخهٔ ۱.۲.۹</span> · توسعه‌دهنده: مصطفی کریمی خضرا · نسخه مستقل اندروید</footer>
+<footer>پویش کتابخوانی <span>نسخهٔ ۱.۳.۱</span> · توسعه‌دهنده: مصطفی کریمی خضرا · نسخه مستقل اندروید</footer>
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 <script>/* inline database.js */
 /* IndexedDB persistence layer */
@@ -564,11 +532,19 @@ const DB = {
   const items = [...document.querySelectorAll('[data-mobile-page]')];
   function setPage(page) {
     document.body.dataset.mobilePage = page;
-    const needsReports = ['loans','reports','settings'].includes(page);
-    const activeTab = page === 'notifications' ? 'notifications' : (needsReports ? 'reports' : 'assets');
+    const needsReports = ['events','reports','settings'].includes(page);
+    const activeTab = needsReports ? 'reports' : 'assets';
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === activeTab));
     items.forEach(el => { el.hidden = el.dataset.mobilePage !== page; });
+    const titleMap={dashboard:'خانه',books:'کتاب‌ها',events:'رویدادها',reports:'گزارش‌ها',settings:'تنظیمات'};
+    const pageTitle=document.getElementById('currentPageTitle');if(pageTitle)pageTitle.textContent=titleMap[page]||'پویش کتابخوانی';
+    if(page==='events'){
+      const section=document.getElementById('loanHistorySection');
+      const target=document.querySelector('[data-mobile-page="events"]');
+      if(section&&target&&!target.contains(section)){section.closest('details.report-accordion-item')?.remove();target.appendChild(section);}
+      if(typeof renderEventsReport==='function')renderEventsReport();
+    }
     buttons.forEach(b => b.classList.toggle('active', b.dataset.mobileTarget === page));
     window.scrollTo({top:0,behavior:'instant'});
   }
@@ -1433,7 +1409,10 @@ function getFilteredEventRows(){
   const book=($("eventsFilterBook")?.value||"").trim().toLocaleLowerCase("fa");
   const recipient=($("eventsFilterRecipient")?.value||"").trim().toLocaleLowerCase("fa");
   return [...historyEntries].filter(h=>{
-    if(action&&h.action!==action)return false;
+    if(action==="__register__"&&h.action!=="ثبت کتاب")return false;
+     if(action==="__loan__"&&!["تحویل / امانت","تحویل کتاب","ثبت امانت"].includes(h.action))return false;
+     if(action==="__other__"&&["ثبت کتاب","تحویل / امانت","تحویل کتاب","ثبت امانت","بازگشت کتاب"].includes(h.action))return false;
+     if(action&&!["__register__","__loan__","__other__"].includes(action)&&h.action!==action)return false;
     const bookText=[h.product,h.code].filter(Boolean).join(" ").toLocaleLowerCase("fa");
     if(book&&!bookText.includes(book))return false;
     if(recipient&&!String(h.recipient||"").toLocaleLowerCase("fa").includes(recipient))return false;
@@ -1640,12 +1619,12 @@ const reportLabels={code:"کد کتاب",product:"نام کتاب",recipient:"ا
 function reportColumns(){return ["code","product",...Array.from(document.querySelectorAll("[data-report-col]:checked")).map(x=>x.dataset.reportCol).filter(x=>x!=="code"&&x!=="product")];}
 function latestReturnHistory(a){return historyEntries.filter(h=>Number(h.assetId)===Number(a.id)&&h.action==="بازگشت کتاب").sort((x,y)=>String(y.createdAt||y.eventDate||"").localeCompare(String(x.createdAt||x.eventDate||"")))[0]||null;}
 function reportValue(a,k){if(k==="dueDate")return a.dueDate?displayJalali(a.dueDate):"—";if(k==="actualReturnDate"){const h=latestReturnHistory(a),d=a.actualReturnDate||a.returnDate||h?.actualReturnDate||"";return d?displayJalali(d):"—";}if(k==="loanDate")return a.loanDate?displayJalali(a.loanDate):"—";if(k==="lateDays"){if(a.status==="borrowed")return displayLateDays(a.dueDate,"",a.status);const h=latestReturnHistory(a);return h?faNumber(Number(h.lateDays)||0):faNumber(0);}if(k==="status")return a.status==="borrowed"?"امانت‌داده‌شده":"بازگشته / موجود";return a[k]||"—";}
-function getLoanReportRows(){const from=$("reportFromDate").value?jalaliToGregorian($("reportFromDate").value):"",to=$("reportToDate").value?jalaliToGregorian($("reportToDate").value):"",status=$("reportStatus").value,recipient=$("reportRecipientFilter").value.trim().toLocaleLowerCase("fa");return assets.filter(a=>{const loan=a.loanDate||"";if(from&&(!loan||loan<from))return false;if(to&&(!loan||loan>to))return false;if(recipient&&!String(a.recipient||"").toLocaleLowerCase("fa").includes(recipient))return false;const late=calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(status==="borrowed"&&a.status!=="borrowed")return false;if(status==="available"&&a.status!=="available")return false;if(status==="overdue"&&(a.status!=="borrowed"||late<=0))return false;return true;}).sort(naturalCodeCompare);}
-let currentLoanReport=[];
-function renderLoanReport(){const rows=getLoanReportRows(),cols=reportColumns(),esc=escapeHtml;currentLoanReport=rows;const head=cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join(""),body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join("");$("loanReportPreview").innerHTML='<div class="table-footer"><span>تعداد رکورد: '+faNumber(rows.length)+'</span><span>کد و نام کتاب همیشه در گزارش هستند.</span></div><table><thead><tr>'+head+'</tr></thead><tbody>'+(body||'<tr><td class="empty" colspan="'+cols.length+'">موردی مطابق فیلترها پیدا نشد.</td></tr>')+'</tbody></table>';}
+function getLoanReportRows(){const from=$("reportFromDate").value?jalaliToGregorian($("reportFromDate").value):"",to=$("reportToDate").value?jalaliToGregorian($("reportToDate").value):"",status=$("reportStatus").value,recipient=$("reportRecipientFilter").value.trim().toLocaleLowerCase("fa");return assets.filter(a=>{const hasLoan=!!(a.loanDate||a.actualReturnDate||a.returnDate||a.status==="borrowed"||historyEntries.some(h=>Number(h.assetId)===Number(a.id)&&["تحویل / امانت","تحویل کتاب","ثبت امانت","بازگشت کتاب"].includes(h.action)));if(!hasLoan)return false;const loan=a.loanDate||"";if(from&&(!loan||loan<from))return false;if(to&&(!loan||loan>to))return false;if(recipient&&!String(a.recipient||"").toLocaleLowerCase("fa").includes(recipient))return false;const late=calculateLateDays(a.dueDate,a.actualReturnDate||a.returnDate,a.status);if(status==="borrowed"&&a.status!=="borrowed")return false;if(status==="available"&&a.status!=="available")return false;if(status==="overdue"&&(a.status!=="borrowed"||late<=0))return false;return true;}).sort(naturalCodeCompare);}
+let currentLoanReport=[];let loanReportBuilt=false;
+function renderLoanReport(){const rows=getLoanReportRows(),cols=reportColumns(),esc=escapeHtml;currentLoanReport=rows;loanReportBuilt=true;const head=cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join(""),body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join("");$("loanReportPreview").innerHTML='<div class="table-footer"><span>تعداد رکورد: '+faNumber(rows.length)+'</span><span>کد و نام کتاب همیشه در گزارش هستند.</span></div><table><thead><tr>'+head+'</tr></thead><tbody>'+(body||'<tr><td class="empty" colspan="'+cols.length+'">موردی مطابق فیلترها پیدا نشد.</td></tr>')+'</tbody></table>';}
 $("buildLoanReportBtn").addEventListener("click",renderLoanReport);
 $("resetLoanReportBtn").addEventListener("click",()=>{$("reportFromDate").value="";$("reportToDate").value="";$("reportRecipientFilter").value="";$("reportStatus").value="";document.querySelectorAll("[data-report-col]").forEach(c=>{if(!c.disabled)c.checked=["recipient","dueDate","actualReturnDate","lateDays","status"].includes(c.dataset.reportCol);});renderLoanReport();});
-$("loanReportExcelBtn").addEventListener("click",async()=>{const rows=currentLoanReport.length?currentLoanReport:getLoanReportRows(),cols=reportColumns();if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است.",true);return;}const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("گزارش امانت‌ها",{views:[{rightToLeft:true}]});ws.columns=cols.map(k=>({header:reportLabels[k],key:k,width:k==="product"?30:20}));rows.forEach(a=>{const row={};cols.forEach(k=>row[k]=reportValue(a,k));ws.addRow(row);});ws.getRow(1).font={bold:true};const buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-loan-report.xlsx");});
+$("loanReportExcelBtn").addEventListener("click",async()=>{const rows=loanReportBuilt?currentLoanReport:getLoanReportRows(),cols=reportColumns();if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است.",true);return;}const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("گزارش امانت‌ها",{views:[{rightToLeft:true}]});ws.columns=cols.map(k=>({header:reportLabels[k],key:k,width:k==="product"?30:20}));rows.forEach(a=>{const row={};cols.forEach(k=>row[k]=reportValue(a,k));ws.addRow(row);});ws.getRow(1).font={bold:true};const buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-loan-report.xlsx");});
 $("loanReportPdfBtn").addEventListener("click",()=>{const rows=currentLoanReport.length?currentLoanReport:getLoanReportRows(),cols=reportColumns(),esc=escapeHtml,body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join(""),w=window.open("","_blank");if(!w){toast("اجازهٔ بازشدن پنجرهٔ گزارش را بده.",true);return;}w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گزارش امانت‌ها</title><style>body{font-family:Tahoma,Arial;font-size:11px;padding:15px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;text-align:right}th{background:#e8eef5}@page{size:A4 landscape;margin:10mm}</style><h2>گزارش امانت‌های پویش کتابخوانی</h2><p>تعداد رکورد: '+rows.length+'</p><table><thead><tr>'+cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>window.print();<\/script></html>');w.document.close();});
 
 async function init(){try{await openDatabase();await ensureInternalCalendar();await refresh();refreshSelectiveBackupCount();for(const loan of assets.filter(x=>x.status==="borrowed"&&x.dueDate))await scheduleDueReminder(loan,false);const saved=await DB.getSetting("appearance");applyAppearance(saved?.value||{...themes.solha,theme:"solha",font:"'Vazirmatn',Tahoma,sans-serif",fontSize:13});}catch(e){toast("خطا در راه‌اندازی پایگاه داده: "+e.message,true);}}
@@ -1674,7 +1653,7 @@ $("exportBtn").addEventListener("click", async () => {
     try {
         await exportAssets(
             getFiltered(),
-            "karimi-library-filtered.xlsx"
+            "pooyesh-ketabkhani-filtered.xlsx"
         );
 
         toast("خروجی اکسل آماده شد.");
@@ -1687,7 +1666,7 @@ $("exportAllExcelBtn").addEventListener("click", async () => {
     try {
         await exportAssets(
             [...assets].sort(naturalCodeCompare),
-            "karimi-library-all.xlsx"
+            "pooyesh-ketabkhani-all.xlsx"
         );
 
         toast("خروجی کامل اکسل آماده شد.");
@@ -1700,7 +1679,7 @@ $("exportAllExcelBtn").addEventListener("click", async () => {
 $("exportCsvBtn").addEventListener("click",()=>exportCsv(getFiltered()));
 $("exportFilteredPdfBtn").addEventListener("click",()=>exportAssetsPdf(getFiltered(),"گزارش PDF فهرست کتاب‌های فیلترشده پویش کتابخوانی"));
 $("exportAllPdfBtn").addEventListener("click",()=>exportAssetsPdf([...assets].sort(naturalCodeCompare),"گزارش PDF کامل پویش کتابخوانی"));
-$("exportOperationsExcelBtn").addEventListener("click",async()=>{try{const allOperations=await DB.allHistory();await exportOperationsExcel(allOperations,"karimi-library-operations.xlsx");toast("خروجی اکسل کامل عملیات‌ها آماده شد.");}catch(e){console.error(e);toast(e.message,true);}});
+$("exportOperationsExcelBtn").addEventListener("click",async()=>{try{const allOperations=await DB.allHistory();await exportOperationsExcel(allOperations,"pooyesh-ketabkhani-operations.xlsx");toast("خروجی اکسل کامل عملیات‌ها آماده شد.");}catch(e){console.error(e);toast(e.message,true);}});
 $("exportOperationsPdfBtn").addEventListener("click",async()=>{try{const allOperations=await DB.allHistory();exportOperationsPdf(allOperations,"گزارش کامل عملیات پویش کتابخوانی");}catch(e){toast(e.message,true);}});
 
 const backupColumnLabels={code:"کد کتاب",product:"نام کتاب",department:"موضوع",ageGroup:"رده سنی کتاب",dimensions:"نویسنده",storage:"ناشر",location:"قفسه",recipient:"امانت‌گیرنده",recipientPhone:"تلفن امانت‌گیرنده",loanDate:"تاریخ امانت",dueDate:"موعد بازگشت",actualReturnDate:"تاریخ بازگشت واقعی",lateDays:"روزهای تأخیر",status:"وضعیت"};
@@ -1772,250 +1751,15 @@ $("clearReviewFiltersBtn").addEventListener("click",()=>{$("reviewBookFilter").v
 init();
 
 </script>
-<script>/* inline auth.js */
-/* Local account and access management */
+<script>/* Single-device profiles and password settings; no account administration or access levels. */
 (() => {
-  const $ = id => document.getElementById(id);
-  const enc = new TextEncoder();
-  // WebCrypto is unavailable on some HTTP LAN origins (for example, opening
-  // the app from a phone via http://192.168.x.x). Keep login functional there.
-  const hash = async value => {
-    const bytes = enc.encode(String(value));
-    if (globalThis.crypto?.subtle) {
-      const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
-      return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
-    }
-    // Compatibility fallback for local/LAN use only; not a replacement for
-    // server-side password hashing in an internet-facing deployment.
-    let out = "";
-    for (let seed=0; seed<4; seed++) {
-      let h = (2166136261 ^ (seed * 0x9e3779b9)) >>> 0;
-      for (const b of bytes) { h ^= b; h = Math.imul(h, 16777619) >>> 0; }
-      h ^= h >>> 16; h = Math.imul(h, 2246822507) >>> 0; h ^= h >>> 13;
-      out += h.toString(16).padStart(8,"0");
-    }
-    return out;
-  };
-  const makeId = () => globalThis.crypto?.randomUUID?.() || (`u_${Date.now()}_${Math.random().toString(36).slice(2)}`);
-  let users = [], current = null, authDisabled = false;
-  const perms = ["assets_view","assets_add","assets_edit","assets_delete","assets_loan","reports_view","reports_export"];
-  const labels = {assets_view:"مشاهدهٔ فهرست کتاب‌ها",assets_add:"ثبت کتاب و ورود اکسل",assets_edit:"ویرایش کتاب",assets_delete:"حذف کتاب",assets_loan:"ثبت امانت و بازگشت کتاب",reports_view:"مشاهدهٔ گزارش‌ها",reports_export:"خروجی اکسل و پشتیبان‌گیری"};
-  const descriptions = {assets_view:"دیدن جدول و جزئیات کتاب‌ها",assets_add:"ثبت دستی یا واردکردن فایل اکسل",assets_edit:"تغییر اطلاعات کتاب‌ها",assets_delete:"حذف رکوردهای کتاب",assets_loan:"ثبت تحویل، امانت و بازگشت",reports_view:"دیدن آمار و گزارش‌ها",reports_export:"گرفتن فایل اکسل، CSV و پشتیبان"};
-  function migratePermissions(list){const old=new Set(list||[]),out=new Set(old);if(old.has("assets")){["assets_view","assets_add","assets_edit","assets_delete","assets_loan"].forEach(x=>out.add(x));out.delete("assets");}if(old.has("reports")){["reports_view","reports_export"].forEach(x=>out.add(x));out.delete("reports");}out.delete("users");return [...out].filter(x=>perms.includes(x));}
-  const safe = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const toast = msg => window.toast ? window.toast(msg) : alert(msg);
-  const avatarFallback = name => `<span class="avatar-fallback">${safe((name||"ک").trim().slice(0,1))}</span>`;
-  async function readAvatar(file){
-    if(!file)return "";
-    if(!file.type.startsWith("image/"))throw new Error("لطفاً یک فایل تصویری انتخاب کنید.");
-    if(file.size>12*1024*1024)throw new Error("حجم عکس اولیه باید کمتر از ۱۲ مگابایت باشد.");
-    const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("خواندن تصویر ناموفق بود."));r.readAsDataURL(file);});
-    const img=new Image();img.src=data;await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("تصویر قابل نمایش نیست؛ آن را به JPG یا PNG تبدیل کنید."));});
-    const scale=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL("image/jpeg",.8);
-  }
-  function inject() {
-    document.body.insertAdjacentHTML("beforeend", `
-      <div id="authScreen" class="auth-screen"><form id="loginForm" class="auth-card">
-        <div class="auth-logo">ص</div><h1>ورود به سیستم مدیریت کتابخانه</h1><p>برای ادامه وارد حساب کاربری خود شوید.</p>
-        <label>نام کاربری<input id="loginUser" autocomplete="username" required></label>
-        <label>رمز عبور<input id="loginPass" type="password" autocomplete="current-password" required></label>
-        <p id="loginError" class="auth-error" hidden>نام کاربری یا رمز عبور اشتباه است.</p>
-        <button class="btn primary" type="submit">ورود به حساب</button>
-      </form></div>
-      <div id="accountTools" class="account-tools" hidden>
-        <span id="accountWelcome"></span><button class="btn small secondary" id="profileBtn">پروفایل حساب</button>
-        <button class="btn small ghost" id="logoutBtn">خروج</button>
-      </div>
-      <div class="modal" id="profileModal" aria-hidden="true"><div class="modal-card auth-modal">
-        <div class="modal-head"><h2>پروفایل حساب کاربری</h2><button class="icon-btn" data-close="profileModal">×</button></div>
-        <form id="profileForm">
-        <div class="profile-photo-editor"><img id="profileAvatarPreview" alt="عکس پروفایل" src="" /><label>عکس پروفایل<input id="profileAvatarFile" type="file" accept="image/*"></label><button class="btn ghost small" type="button" id="removeProfileAvatar">حذف عکس</button></div>
-        <label>نام نمایشی<input id="profileName" maxlength="100" required></label>
-        <label>نام کاربری جدید<input id="profileUsername" maxlength="60" required></label>
-        <label>رمز عبور فعلی<input id="profileCurrentPass" type="password" required></label>
-        <label>رمز عبور جدید (در صورت تغییر)<input id="profileNewPass" type="password" minlength="3"></label>
-        <button class="btn primary" type="submit">ذخیره تغییرات</button></form>
-      </div></div>
-      <div class="modal" id="usersModal" aria-hidden="true"><div class="modal-card large-modal auth-modal">
-        <div class="modal-head"><div><h2>مدیریت حساب‌های کاربری</h2><p>ساخت حساب مستقل و تعیین سطح دسترسی</p><button class="btn primary small" type="button" id="newUserBtn">＋ افزودن کاربر جدید</button></div><button class="icon-btn" data-close="usersModal">×</button></div>
-        <form id="userForm"><input type="hidden" id="editUserId">
-          <div class="new-user-photo"><label>عکس پروفایل کاربر<input id="newUserAvatar" type="file" accept="image/*"></label><img id="newUserAvatarPreview" alt="پیش‌نمایش عکس کاربر" hidden></div>
-          <div class="form-grid"><label>نام نمایشی<input id="newDisplayName" required maxlength="100"></label>
-          <label>نام کاربری<input id="newUsername" required maxlength="60"></label>
-          <label>رمز عبور<input id="newPassword" type="password" minlength="3"></label>
-          <label>وضعیت حساب<select id="newUserActive"><option value="true">فعال</option><option value="false">غیرفعال</option></select></label></div>
-          <div class="permission-heading">سطح دسترسی کاربر (هر قابلیت را جداگانه فعال کنید):</div><div class="permission-grid">${perms.map(p=>`<label><input type="checkbox" class="user-perm" value="${p}"> <span><b>${labels[p]}</b><small>${descriptions[p]}</small></span></label>`).join("")}</div><p class="muted">مدیریت حساب‌ها و تعیین دسترسی‌ها فقط در اختیار مدیر اصلی است.</p>
-          <button class="btn primary" type="submit">ذخیره حساب</button><button class="btn ghost" type="button" id="cancelUserEdit">پاک‌کردن فرم</button>
-        </form><div class="table-scroll"><table><thead><tr><th>تصویر</th><th>نام و مشخصات</th><th>نام کاربری</th><th>وضعیت</th><th>دسترسی‌ها</th><th>عملیات</th></tr></thead><tbody id="usersRows"></tbody></table></div>
-      </div></div>`);
-    const reports = $("reports");
-    const article = document.createElement("article");
-    article.className = "panel user-admin-panel"; article.dataset.mobilePage = "settings";
-    article.innerHTML = `<h3>حساب‌های کاربری و دسترسی‌ها</h3><p class="muted">ایجاد حساب جدید و تنظیم دسترسی کاربران سیستم.</p><button class="btn primary" id="manageUsersBtn">مدیریت کاربران</button>`;
-    reports.querySelector(".report-grid").append(article);
-    $("manageUsersBtn").addEventListener("click",()=>{resetUserForm();renderUsers();open("usersModal");});
-    $("newUserBtn").addEventListener("click",resetUserForm);
-    $("loginForm").addEventListener("submit",login);
-    $("disableLoginPassword").addEventListener("change",e=>setLoginBypass(e.target.checked));
-    $("logoutBtn").addEventListener("click",logout);
-    $("profileBtn").addEventListener("click",showProfile);
-    $("profileForm").addEventListener("submit",saveProfile);
-    $("profileAvatarFile").addEventListener("change", async e => { try { current.avatar = await readAvatar(e.target.files[0]); $("profileAvatarPreview").src=current.avatar; } catch(err){toast(err.message);} });
-    $("removeProfileAvatar").addEventListener("click",()=>{current.avatar="";$("profileAvatarPreview").removeAttribute("src");$("profileAvatarFile").value="";});
-    $("newUserAvatar").addEventListener("change", async e => { try { $("newUserAvatarPreview").src=await readAvatar(e.target.files[0]);$("newUserAvatarPreview").hidden=false; } catch(err){toast(err.message);} });
-    $("userForm").addEventListener("submit",saveUser);
-    $("cancelUserEdit").addEventListener("click",resetUserForm);
-    document.querySelectorAll("#profileModal [data-close],#usersModal [data-close]").forEach(b=>b.addEventListener("click",()=>close(b.dataset.close)));
-  }
-  function open(id){$(id).classList.add("open");$(id).setAttribute("aria-hidden","false");}
-  function close(id){$(id).classList.remove("open");$(id).setAttribute("aria-hidden","true");}
-  async function loadUsers(){
-    const saved=await DB.getSetting("auth_users");
-    users=saved?.value||[];
-    if(!users.length){
-      users=[{id:"admin",username:"admin",displayName:"مدیر کتابخانه",passwordHash:await hash("123"),role:"admin",active:true,permissions:perms}];
-      await persist();
-    } else {
-      users=users.map(u=>({...u,permissions:u.role==="admin"?perms:migratePermissions(u.permissions)}));
-    }
-    // One-time v4.6.3 administrator password reset. Existing assets and user
-    // accounts remain untouched; only the built-in admin credentials are reset.
-    const resetMarker=await DB.getSetting("admin_password_reset_v463");
-    if(!resetMarker?.value){
-      let admin=users.find(u=>u.id==="admin" || u.role==="admin");
-      if(!admin){
-        admin={id:"admin",displayName:"مدیر کتابخانه",role:"admin",active:true,permissions:perms};
-        users.unshift(admin);
-      }
-      admin.username="admin";
-      admin.passwordHash=await hash("123");
-      admin.role="admin";
-      admin.active=true;
-      admin.permissions=[...perms];
-      await persist();
-      await DB.setSetting("admin_password_reset_v463",true);
-    } else {
-      await persist();
-    }
-  }
-  const persist=()=>DB.setSetting("auth_users",users);
-  async function enterWithoutLogin(){
-    const admin=users.find(u=>u.role==="admin"&&u.active)||users.find(u=>u.active);
-    if(!admin)return;
-    current=admin;$('loginError').hidden=true;$('authScreen').hidden=true;
-    document.body.classList.add('authenticated');$('accountTools').hidden=true;updateAvatarUI();applyAccess();
-  }
-  async function syncPasswordModeUI(){
-    const box=$('disableLoginPassword'),panel=$('passwordModePanel');
-    if(box)box.checked=authDisabled;if(panel)panel.hidden=current?.role!=='admin';
-    const logoutBtn=$('logoutBtn');if(logoutBtn)logoutBtn.hidden=authDisabled;
-  }
-  async function setLoginBypass(enabled){
-    if(current?.role!=='admin'){toast('فقط مدیر اصلی می‌تواند این تنظیم را تغییر دهد.');return;}
-    authDisabled=!!enabled;await DB.setSetting('auth_disabled',authDisabled);await syncPasswordModeUI();
-    if(authDisabled){await enterWithoutLogin();toast('ورود بدون رمز فعال شد؛ دسترسی دستگاه را کنترل کنید.');}
-    else{toast('ورود با رمز فعال شد. برای اعمال کامل، از حساب خارج شوید.');}
-  }
-  async function login(e){
-    e.preventDefault();if(authDisabled){await enterWithoutLogin();return;}
-    const u=$("loginUser").value.trim(), p=await hash($("loginPass").value);
-    const found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.passwordHash===p&&x.active);
-    if(!found){$("loginError").hidden=false;return;}
-    current=found;$("loginError").hidden=true;$("authScreen").hidden=true;
-    document.body.classList.add("authenticated");
-    $("accountTools").hidden=false;
-    $("accountWelcome").textContent=`سلام، ${found.displayName}`;
-    updateAvatarUI();
-    applyAccess();await syncPasswordModeUI();
-  }
-  function updateAvatarUI(){
-    const mark=document.querySelector(".brand-mark");
-    if(mark)mark.innerHTML=current?.avatar?`<img src="${current.avatar}" alt="عکس پروفایل">`:avatarFallback(current?.displayName||"ک");
-    const welcome=$("accountWelcome");
-    if(welcome)welcome.innerHTML=`<span class="welcome-avatar">${current?.avatar?`<img src="${current.avatar}" alt="">`:avatarFallback(current?.displayName||"ک")}</span><span>سلام، ${safe(current?.displayName||"")}</span>`;
-  }
-  function can(permission){return current?.role==="admin"||!!current?.permissions?.includes(permission);}
-  function applyAccess(){
-    const showAssets=["assets_view","assets_add","assets_edit","assets_delete","assets_loan"].some(can),showReports=can("reports_view")||can("reports_export");
-    document.querySelector('[data-tab="assets"]').hidden=!showAssets;document.querySelector('[data-tab="reports"]').hidden=!showReports;
-    $("assets").hidden=!showAssets;$("reports").hidden=!showReports;
-    const first=document.querySelector('.tab[data-tab]:not([hidden])');
-    if(first){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===first));document.querySelectorAll(".tab-panel").forEach(x=>x.classList.toggle("active",x===first.dataset.tab));}
-    const manage=$("manageUsersBtn")?.closest(".user-admin-panel");if(manage)manage.hidden=current.role!=="admin";
-    const adminMenu=$("adminMenuWrap");if(adminMenu)adminMenu.hidden=current.role!=="admin";
-    const reportCards=document.querySelectorAll("#reports .report-grid > article");
-    if(reportCards[0])reportCards[0].hidden=!(can("reports_view")||can("reports_export"));
-    const appearancePanel=document.querySelector("#reports .appearance-panel");
-    if(appearancePanel)appearancePanel.hidden=false;
-    const exportActions=$("reportExportActions");if(exportActions)exportActions.hidden=!can("reports_export");
-    const loanHistorySection=$("loanHistorySection");if(loanHistorySection)loanHistorySection.hidden=!can("reports_view");
-    const supportReviewSection=$("supportReviewSection");if(supportReviewSection)supportReviewSection.hidden=!(can("reports_view")||can("reports_export"));
-    ["loanReportExcelBtn","loanReportPdfBtn","printReportBtn"].forEach(id=>{const el=$(id);if(el)el.hidden=!can("reports_export");});
-    const userAdminPanel=document.querySelector("#reports .user-admin-panel");if(userAdminPanel)userAdminPanel.hidden=current.role!=="admin";
-    const canEditAssets=can("assets_add")||can("assets_edit");
-    $("formPanel").hidden=!canEditAssets;$("tablePanel").hidden=!can("assets_view");$("summaryCards").hidden=!can("assets_view");
-    $("workspace").classList.toggle("form-hidden",!canEditAssets&&can("assets_view"));
-    $("importBtn").hidden=!can("assets_add");$("newAssetBtn").hidden=!can("assets_add");
-    ["exportBtn","exportAllExcelBtn","exportCsvBtn","exportFilteredPdfBtn","exportAllPdfBtn","backupBtn","restoreBtn"].forEach(id=>$(id).hidden=!can("reports_export"));
-    $("formPanel").querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=!(can("assets_add")||can("assets_edit")));
-    document.querySelectorAll("#reports button,#reports input,#reports select").forEach(el=>{if(!el.closest(".user-admin-panel"))el.disabled=!(can("reports_view")||can("reports_export"));});
-    document.querySelectorAll("[data-mobile-target=books]").forEach(b=>b.hidden=!showAssets);
-    document.querySelectorAll("[data-mobile-target=dashboard]").forEach(b=>b.hidden=!can("assets_view"));
-    document.querySelectorAll("[data-mobile-target=loans],[data-mobile-target=reports],[data-mobile-target=notifications]").forEach(b=>b.hidden=!can("reports_view"));
-    window.SolhaAuth={can,isAdmin:()=>current?.role==="admin",reloadUsers:async()=>{await loadUsers();current=users.find(u=>u.id===current?.id)||users.find(u=>u.role==="admin");applyAccess();},refreshUI:applyAccess};window.solhaRender?.();
-  }
-  function logout(){if(authDisabled){toast("ورود بدون رمز فعال است؛ خروج در این حالت غیرفعال است.");return;}current=null;document.body.classList.remove("authenticated");$("accountTools").hidden=true;$("authScreen").hidden=false;$("loginPass").value="";$("loginUser").value="";}
-  async function showProfile(){
-    $("profileName").value=current.displayName;$("profileUsername").value=current.username;
-    $("profileAvatarPreview").src=current.avatar||"";
-    $("profileCurrentPass").value="";$("profileNewPass").value="";open("profileModal");
-  }
-  async function saveProfile(e){
-    e.preventDefault();
-    if(await hash($("profileCurrentPass").value)!==current.passwordHash){toast("رمز عبور فعلی درست نیست.");return;}
-    const username=$("profileUsername").value.trim();
-    if(users.some(x=>x.id!==current.id&&x.username.toLowerCase()===username.toLowerCase())){toast("این نام کاربری قبلاً استفاده شده است.");return;}
-    current.username=username;current.displayName=$("profileName").value.trim();
-    if($("profileNewPass").value)current.passwordHash=await hash($("profileNewPass").value);
-    await persist();updateAvatarUI();close("profileModal");toast("پروفایل با موفقیت به‌روزرسانی شد.");
-  }
-  function renderUsers(){if(current?.role!=="admin")return;
-    $("usersRows").innerHTML=users.map(u=>`<tr><td>${u.avatar?`<img class="user-table-avatar" src="${u.avatar}" alt="">`:avatarFallback(u.displayName)}</td><td>${safe(u.displayName)}</td><td>${safe(u.username)}</td><td>${u.active?"فعال":"غیرفعال"}</td><td>${u.role==="admin"?"همه":(u.permissions||[]).map(p=>labels[p]).join("، ")}</td><td><div class="row-actions">${u.id!=="admin"?`<button data-user-edit="${safe(u.id)}">ویرایش</button>`:"حساب مدیر اصلی"}${u.id!=="admin"?`<button class="delete" data-user-delete="${safe(u.id)}">حذف</button>`:""}</div></td></tr>`).join("");
-    $("usersRows").querySelectorAll("[data-user-edit]").forEach(b=>b.addEventListener("click",()=>editUser(b.dataset.userEdit)));
-    $("usersRows").querySelectorAll("[data-user-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("این حساب حذف شود؟"))return;users=users.filter(u=>u.id!==b.dataset.userDelete);await persist();renderUsers();}));
-  }
-  function resetUserForm(){ $("userForm").reset();document.querySelectorAll(".user-perm").forEach(c=>c.checked=false);$("editUserId").value="";$("newPassword").required=true;$("newPassword").placeholder="رمز عبور";$("newUserAvatarPreview").removeAttribute("src");$("newUserAvatarPreview").hidden=true;}
-  function editUser(id){
-    const u=users.find(x=>x.id===id);if(!u||u.role==="admin")return;
-    $("editUserId").value=u.id;$("newDisplayName").value=u.displayName;$("newUsername").value=u.username;
-    $("newPassword").value="";$("newPassword").required=false;$("newPassword").placeholder="خالی بماند تا رمز تغییر نکند";
-    $("newUserActive").value=String(u.active);
-    $("newUserAvatarPreview").src=u.avatar||"";$("newUserAvatarPreview").hidden=!u.avatar;
-    document.querySelectorAll(".user-perm").forEach(c=>c.checked=(u.permissions||[]).includes(c.value));
-  }
-  async function saveUser(e){
-    e.preventDefault();if(current?.role!=="admin"){toast("فقط مدیر اصلی اجازهٔ مدیریت کاربران را دارد.");return;}
-    const id=$("editUserId").value, username=$("newUsername").value.trim();
-    if(users.some(u=>u.id!==id&&u.username.toLowerCase()===username.toLowerCase())){toast("نام کاربری تکراری است.");return;}
-    let u=users.find(x=>x.id===id);
-    if(id && (!u || u.role==="admin")){toast("حساب مدیر اصلی از این بخش قابل ویرایش نیست.");return;}
-    if(!u){u={id:makeId(),role:"user",permissions:[]};users.push(u);}
-    u.displayName=$("newDisplayName").value.trim();u.username=username;
-    // The built-in administrator cannot accidentally be disabled or demoted.
-    u.active = u.role === "admin" ? true : $("newUserActive").value === "true";
-    u.permissions=[...document.querySelectorAll(".user-perm:checked")].map(c=>c.value);
-    if(u.role === "admin") u.permissions=[...perms];
-    if($("newUserAvatarPreview").src && !$("newUserAvatarPreview").hidden)u.avatar=$("newUserAvatarPreview").src;
-    else if(!id)u.avatar="";
-    if($("newPassword").value)u.passwordHash=await hash($("newPassword").value);
-    if(!u.passwordHash){toast("برای حساب جدید رمز عبور تعیین کنید.");users=users.filter(x=>x!==u);return;}
-    await persist();resetUserForm();renderUsers();toast(id?"حساب کاربری ویرایش شد.":"کاربر جدید با موفقیت اضافه شد.");
-  }
-  async function start(){
-    inject();
-    try{await openDatabase(); await loadUsers(); const bypass=await DB.getSetting("auth_disabled");authDisabled=!!bypass?.value;await syncPasswordModeUI();if(authDisabled)await enterWithoutLogin();}catch(e){$("loginError").textContent="راه‌اندازی حساب‌ها ناموفق بود: "+e.message;$("loginError").hidden=false;}
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
-})();
-</script>
+ const $=id=>document.getElementById(id),enc=new TextEncoder();let profiles=[],current=null;
+ const hash=async value=>{const bytes=enc.encode(String(value));if(globalThis.crypto?.subtle){const d=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");}let out="";for(let seed=0;seed<4;seed++){let h=(2166136261^(seed*0x9e3779b9))>>>0;for(const b of bytes){h^=b;h=Math.imul(h,16777619)>>>0;}h^=h>>>16;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;out+=h.toString(16).padStart(8,"0");}return out;};
+ const toast=msg=>window.toast?window.toast(msg):alert(msg);
+ window.SolhaAuth={can:()=>true,isAdmin:()=>true,reloadUsers:async()=>{},refreshUI:()=>{}};
+ function renderProfiles(){const el=$("activeProfileSelect");if(!el)return;el.innerHTML=profiles.map(p=>'<option value="'+String(p.id).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+String(p.displayName||p.username||"پروفایل").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</option>').join("");el.value=String(current?.id??"");}
+ async function changePassword(e){e.preventDefault();const old=$("profileOldPassword").value,next=$("profileNewPassword").value,again=$("profileConfirmPassword").value;if(!current){toast("ابتدا یک پروفایل انتخاب کنید.");return;}if(await hash(old)!==current.passwordHash){toast("رمز فعلی صحیح نیست.");return;}if(next.length<3){toast("رمز جدید باید دست‌کم ۳ نویسه باشد.");return;}if(next!==again){toast("تکرار رمز جدید یکسان نیست.");return;}current.passwordHash=await hash(next);await DB.setSetting("auth_users",profiles);$("changePasswordForm").reset();toast("رمز پروفایل با موفقیت تغییر کرد.");}
+ async function start(){try{await openDatabase();const saved=await DB.getSetting("auth_users");profiles=Array.isArray(saved?.value)?saved.value:[];if(!profiles.length){profiles=[{id:"main-profile",username:"library",displayName:"پروفایل اصلی کتابخانه",passwordHash:await hash("123"),role:"admin",active:true,permissions:[]}];await DB.setSetting("auth_users",profiles);}profiles=profiles.filter(p=>p&&p.active!==false);if(!profiles.length)throw new Error("پروفایل فعالی برای انتخاب وجود ندارد.");const selected=await DB.getSetting("active_profile_id");current=profiles.find(p=>String(p.id)===String(selected?.value))||profiles[0];await DB.setSetting("active_profile_id",current.id);renderProfiles();$("activeProfileSelect")?.addEventListener("change",async e=>{current=profiles.find(p=>String(p.id)===e.target.value)||profiles[0];await DB.setSetting("active_profile_id",current.id);toast("پروفایل فعال تغییر کرد.");});$("changePasswordForm")?.addEventListener("submit",changePassword);$("adminMenuWrap")?.removeAttribute("hidden");document.body.classList.add("authenticated");}catch(err){console.error(err);toast("بارگذاری تنظیمات پروفایل ناموفق بود: "+err.message);}}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();</script>
 </body></html>
