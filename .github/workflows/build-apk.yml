@@ -208,7 +208,7 @@ jobs:
             exit 1
           fi
 
-          APK_FP="$(awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' /tmp/pooyesh-apk-verify.txt | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+       APK_FP="$(awk '/certificate SHA-256 digest:/ {print $NF; exit}' /tmp/pooyesh-apk-verify.txt | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
 
           EXPECTED_FP="0416C45512123687E5C0AEE5F4F1861FFA452217E4029FDE822200FEE48FCE3F"
 
