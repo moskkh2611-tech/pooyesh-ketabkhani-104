@@ -232,6 +232,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 </nav>
 
 <main>
+  <div class="section-title" id="pageSectionHeading"><div><h2 id="pageSectionHeadingText">خانه</h2><p id="pageSectionDescription">نمای کلی کتابخانه و آمار ثبت‌شده</p></div></div>
 <section id="assets" class="tab-panel active">
   <div class="summary-grid" id="summaryCards" data-mobile-page="dashboard">
     <article class="stat-card"><span>مجموع کتاب‌ها</span><strong id="totalCount">۰</strong><small>تمام کتاب‌های ثبت‌شده</small></article>
@@ -319,7 +320,6 @@ body:not([data-theme="dark"]) { background:var(--bg); }
 </section>
 
 <section id="reports" class="tab-panel">
-  <div class="section-title"><div><h2>گزارش‌ها</h2><p>گزارش‌ها، فیلترها و خروجی‌های کتابخانه</p></div></div>
   <div class="report-grid">
     <article class="panel" data-mobile-page="reports">
       <div class="report-accordion-list">
@@ -536,8 +536,11 @@ const DB = {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === activeTab));
     items.forEach(el => { el.hidden = el.dataset.mobilePage !== page; });
-    const titleMap={dashboard:'خانه',books:'کتاب‌ها',events:'رویدادها',reports:'گزارش‌ها',settings:'تنظیمات'};
-    const pageTitle=document.getElementById('currentPageTitle');if(pageTitle)pageTitle.textContent=titleMap[page]||'خانه';
+    const titleMap={dashboard:'خانه',books:'کتاب‌ها',events:'رویدادها',reports:'گزارش',settings:'تنظیمات'};
+    const descriptionMap={dashboard:'نمای کلی کتابخانه و آمار ثبت‌شده',books:'فهرست کتاب‌ها و ثبت یا ویرایش کتاب',events:'تاریخچه ثبت کتاب، تحویل و بازگشت',reports:'گزارش‌ها، فیلترها و خروجی‌های کتابخانه',settings:'تنظیمات برنامه و مدیریت پروفایل'};
+    const pageTitle=document.getElementById('currentPageTitle');if(pageTitle)pageTitle.textContent='پویش کتابخوانی';
+    const heading=document.getElementById('pageSectionHeadingText');if(heading)heading.textContent=titleMap[page]||'خانه';
+    const description=document.getElementById('pageSectionDescription');if(description)description.textContent=descriptionMap[page]||descriptionMap.dashboard;
     if(page==='events'){
       const section=document.getElementById('loanHistorySection');
       const target=document.querySelector('[data-mobile-page="events"]');
