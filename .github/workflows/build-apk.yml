@@ -51,12 +51,14 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           let checked = 0;
+
           for (const [index, match] of scripts.entries()) {
             if (match[1].trim()) {
               new Function(match[1]);
               checked++;
             }
           }
+
           console.log(`Validated ${checked} inline JavaScript blocks.`);
           NODE
 
@@ -77,53 +79,50 @@ jobs:
           done
 
           echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > /tmp/pooyesh-release-key.jks
+
           if [ ! -s /tmp/pooyesh-release-key.jks ]; then
             echo "::error::Decoded keystore is empty."
             exit 1
           fi
 
-          # Inspect the decoded keystore without ever printing its contents.
           echo "Decoded keystore size: $(wc -c < /tmp/pooyesh-release-key.jks) bytes"
           file /tmp/pooyesh-release-key.jks || true
 
           if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
             > /tmp/pooyesh-keystore-list.txt 2> /tmp/pooyesh-key-error.txt; then
-            echo "::error::Keystore could not be opened. Check that ANDROID_KEYSTORE_BASE64 is the Base64 text of the original .jks file, and ANDROID_KEYSTORE_PASSWORD is its store password."
-            echo "--- keytool stdout ---"
+
+            echo "::error::Keystore could not be opened."
             cat /tmp/pooyesh-keystore-list.txt || true
-            echo "--- keytool stderr ---"
             cat /tmp/pooyesh-key-error.txt || true
             exit 1
           fi
 
           echo "Keystore opened successfully."
-          echo "Available aliases:"
-          awk -F': ' '/^[[:space:]]*[^,]+, /{print $1}' /tmp/pooyesh-keystore-list.txt
 
           if ! grep -Fq "$ANDROID_KEY_ALIAS" /tmp/pooyesh-keystore-list.txt; then
-            echo "::error::Keystore opened, but ANDROID_KEY_ALIAS was not found. Check the alias secret."
+            echo "::error::Keystore alias was not found."
             exit 1
           fi
 
           if ! keytool -list -keystore /tmp/pooyesh-release-key.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
-            -alias "$ANDROID_KEY_ALIAS" -v > /tmp/pooyesh-key-info.txt 2> /tmp/pooyesh-key-error.txt; then
-            echo "::error::The alias exists, but the key entry could not be read. Check the key password and key entry."
+            -alias "$ANDROID_KEY_ALIAS" -v \
+            > /tmp/pooyesh-key-info.txt 2> /tmp/pooyesh-key-error.txt; then
+
+            echo "::error::The key entry could not be read. Check the key password."
             cat /tmp/pooyesh-key-error.txt || true
             exit 1
           fi
 
           KEY_FP="$(awk -F': ' '/SHA256:/{print $2; exit}' /tmp/pooyesh-key-info.txt | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+
           EXPECTED_FP="0416C45512123687E5C0AEE5F4F1861FFA452217E4029FDE822200FEE48FCE3F"
 
           echo "Signing certificate fingerprint: $KEY_FP"
-          if [ -z "$KEY_FP" ]; then
-            echo "::error::Could not read the certificate SHA-256 fingerprint."
-            exit 1
-          fi
-          if [ "$KEY_FP" != "$EXPECTED_FP" ]; then
-            echo "::error::Signing certificate fingerprint mismatch. The uploaded keystore is not the expected permanent signing key."
+
+          if [ -z "$KEY_FP" ] || [ "$KEY_FP" != "$EXPECTED_FP" ]; then
+            echo "::error::Signing certificate fingerprint mismatch."
             exit 1
           fi
 
@@ -160,11 +159,15 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
+
           permission = '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
+
           if "android.permission.SCHEDULE_EXACT_ALARM" not in s:
               s = s.replace("<application", permission + "    <application", 1)
+
           p.write_text(s)
           PY
 
@@ -186,24 +189,50 @@ jobs:
 
           APK="android/app/build/outputs/apk/release/app-release.apk"
 
+          if [ ! -f "$APK" ]; then
+            echo "::error::Release APK was not found."
+            exit 1
+          fi
+
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
 
-          APK_VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1 || true)"
-echo "=== APK SIGNATURE VERIFICATION OUTPUT ==="
-printf '%s\n' "$APK_VERIFY_OUTPUT" 
+          if [ -z "$APKSIGNER" ] || [ -z "$AAPT" ]; then
+            echo "::error::Android APK verification tools were not found."
+            exit 1
+          fi
+
+          if ! "$APKSIGNER" verify --verbose --print-certs "$APK" > /tmp/pooyesh-apk-verify.txt 2>&1; then
+            echo "::error::APK signature verification failed."
+            cat /tmp/pooyesh-apk-verify.txt
+            exit 1
+          fi
+
+          APK_FP="$(awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' /tmp/pooyesh-apk-verify.txt | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
 
           EXPECTED_FP="0416C45512123687E5C0AEE5F4F1861FFA452217E4029FDE822200FEE48FCE3F"
 
-          BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
+          BADGING="$("$AAPT" dump badging "$APK" | sed -n '1p')"
 
           echo "APK certificate SHA-256: $APK_FP"
           echo "APK metadata: $BADGING"
 
-          test "$APK_FP" = "$EXPECTED_FP"
+          if [ -z "$APK_FP" ]; then
+            echo "::error::Could not extract APK certificate SHA-256."
+            cat /tmp/pooyesh-apk-verify.txt
+            exit 1
+          fi
+
+          if [ "$APK_FP" != "$EXPECTED_FP" ]; then
+            echo "::error::APK signing certificate does not match the permanent signing key."
+            exit 1
+          fi
+
           [[ "$BADGING" == *"name='ir.pooyesh.ketabkhani'"* ]]
           [[ "$BADGING" == *"versionCode='21'"* ]]
           [[ "$BADGING" == *"versionName='1.3.0'"* ]]
+
+          echo "APK signature and version verified successfully."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -222,7 +251,7 @@ printf '%s\n' "$APK_VERIFY_OUTPUT"
           else
             gh release create v1.3.0 "$APK" \
               --title "پویش کتابخوانی نسخه 1.3.0" \
-              --notes "ساخت APK با امضای دائمی جدید."
+              --notes "ساخت APK با امضای دائمی."
           fi
 
       - name: Remove temporary signing files
@@ -230,3 +259,4 @@ printf '%s\n' "$APK_VERIFY_OUTPUT"
         run: |
           rm -f /tmp/pooyesh-release-key.jks
           rm -f android/app/pooyesh-release-key.jks
+          rm -f /tmp/pooyesh-apk-verify.txt
