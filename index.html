@@ -20,9 +20,6 @@ body[data-theme="dark"]{--bg:#101a27;--panel:#192638;--text:#e5edf7;--muted:#9ba
 #assetRows td.spec-cell{max-width:240px;min-width:150px;white-space:normal;line-height:1.8;overflow-wrap:anywhere}
 #assetRows td{vertical-align:middle}
 #loanDate{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.permission-heading{font-weight:800;color:var(--primary);margin-top:4px}
-.permission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.permission-grid label{display:flex;align-items:flex-start;gap:9px;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .permission-grid label span{display:grid;gap:4px}.permission-grid small{font-weight:400;color:var(--muted);line-height:1.5}
 .thumb{cursor:zoom-in}
 
@@ -372,7 +369,7 @@ body:not([data-theme="dark"]) { background:var(--bg); }
     <article class="panel" data-mobile-page="events"><h3>رویدادهای کتابخانه</h3><p class="muted">رویدادهای ثبت‌شده را فیلتر و گزارش‌گیری کنید.</p></article>
     <article class="panel" data-mobile-page="settings" id="profileSettingsPanel">
 <h3>پروفایل و امنیت</h3><label>انتخاب پروفایل<select id="activeProfileSelect"></select></label>
-<p class="muted">پروفایل‌های قبلی حفظ شده‌اند؛ ساخت یا مدیریت حساب و سطح دسترسی در این نسخه وجود ندارد.</p>
+<p class="muted">پروفایل‌های قبلی حفظ شده‌اند؛ در این نسخه امکان ساخت یا مدیریت حساب وجود ندارد.</p>
 <form id="changePasswordForm" class="form-grid" style="margin-top:12px">
 <label class="wide">رمز فعلی<input id="profileOldPassword" type="password" autocomplete="current-password" required></label>
 <label>رمز جدید<input id="profileNewPassword" type="password" minlength="3" autocomplete="new-password" required></label>
@@ -1625,7 +1622,7 @@ function renderLoanReport(){const rows=getLoanReportRows(),cols=reportColumns(),
 $("buildLoanReportBtn").addEventListener("click",renderLoanReport);
 $("resetLoanReportBtn").addEventListener("click",()=>{$("reportFromDate").value="";$("reportToDate").value="";$("reportRecipientFilter").value="";$("reportStatus").value="";document.querySelectorAll("[data-report-col]").forEach(c=>{if(!c.disabled)c.checked=["recipient","dueDate","actualReturnDate","lateDays","status"].includes(c.dataset.reportCol);});renderLoanReport();});
 $("loanReportExcelBtn").addEventListener("click",async()=>{const rows=loanReportBuilt?currentLoanReport:getLoanReportRows(),cols=reportColumns();if(!window.ExcelJS){toast("کتابخانهٔ اکسل بارگذاری نشده است.",true);return;}const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("گزارش امانت‌ها",{views:[{rightToLeft:true}]});ws.columns=cols.map(k=>({header:reportLabels[k],key:k,width:k==="product"?30:20}));rows.forEach(a=>{const row={};cols.forEach(k=>row[k]=reportValue(a,k));ws.addRow(row);});ws.getRow(1).font={bold:true};const buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"pooyesh-loan-report.xlsx");});
-$("loanReportPdfBtn").addEventListener("click",()=>{const rows=currentLoanReport.length?currentLoanReport:getLoanReportRows(),cols=reportColumns(),esc=escapeHtml,body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join(""),w=window.open("","_blank");if(!w){toast("اجازهٔ بازشدن پنجرهٔ گزارش را بده.",true);return;}w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گزارش امانت‌ها</title><style>body{font-family:Tahoma,Arial;font-size:11px;padding:15px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;text-align:right}th{background:#e8eef5}@page{size:A4 landscape;margin:10mm}</style><h2>گزارش امانت‌های پویش کتابخوانی</h2><p>تعداد رکورد: '+rows.length+'</p><table><thead><tr>'+cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>window.print();<\/script></html>');w.document.close();});
+$("loanReportPdfBtn").addEventListener("click",()=>{const rows=loanReportBuilt?currentLoanReport:getLoanReportRows(),cols=reportColumns(),esc=escapeHtml,body=rows.map(a=>"<tr>"+cols.map(k=>"<td>"+esc(reportValue(a,k))+"</td>").join("")+"</tr>").join(""),w=window.open("","_blank");if(!w){toast("اجازهٔ بازشدن پنجرهٔ گزارش را بده.",true);return;}w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گزارش امانت‌ها</title><style>body{font-family:Tahoma,Arial;font-size:11px;padding:15px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;text-align:right}th{background:#e8eef5}@page{size:A4 landscape;margin:10mm}</style><h2>گزارش امانت‌های پویش کتابخوانی</h2><p>تعداد رکورد: '+rows.length+'</p><table><thead><tr>'+cols.map(k=>"<th>"+esc(reportLabels[k])+"</th>").join("")+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>window.print();<\/script></html>');w.document.close();});
 
 async function init(){try{await openDatabase();await ensureInternalCalendar();await refresh();refreshSelectiveBackupCount();for(const loan of assets.filter(x=>x.status==="borrowed"&&x.dueDate))await scheduleDueReminder(loan,false);const saved=await DB.getSetting("appearance");applyAppearance(saved?.value||{...themes.solha,theme:"solha",font:"'Vazirmatn',Tahoma,sans-serif",fontSize:13});}catch(e){toast("خطا در راه‌اندازی پایگاه داده: "+e.message,true);}}
 $("assetForm").addEventListener("submit",saveAsset);
