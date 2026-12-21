@@ -1194,7 +1194,7 @@ function getFiltered(){
   if($("sortOrder").value==="desc")list.reverse();return list;
 }
 async function refresh(){
-  [assets,historyEntries,notificationEntries]=await Promise.all([DB.all(),DB.allHistory(),DB.allNotifications()]);render();
+  [assets,historyEntries,notificationEntries]=await Promise.all([DB.all(),DB.allHistory(),DB.allNotifications()]);render();await refreshSavedRecipientOptions();
 }
 function render(){
   const filtered=getFiltered(), borrowed=assets.filter(a=>a.status==="borrowed").length;
@@ -1263,6 +1263,9 @@ async function saveAsset(e){e.preventDefault();if(window.SolhaAuth && !window.So
     resetForm();await refresh();toast(id?"تغییرات ذخیره شد.":"کتاب با موفقیت ثبت شد.");}catch(err){toast("ذخیره‌سازی انجام نشد: "+err.message,true);}
 }
 async function savePersonFromRecord(r){const people=await DB.allPeople();const exists=people.find(p=>p.name.trim()===r.recipient.trim());const person={...(exists||{}),name:r.recipient.trim(),phone:r.recipientPhone||exists?.phone||"",backupPhone:r.recipientBackupPhone||exists?.backupPhone||"",social:r.recipientSocial||exists?.social||"",birthDate:r.recipientBirthDate||exists?.birthDate||"",ageGroup:r.audienceAge||exists?.ageGroup||"",updatedAt:new Date().toISOString()};if(exists)await DB.putPerson(person);else await DB.addPerson(person);toast("شخص در فهرست اشخاص ذخیره شد.");}
+async function refreshSavedRecipientOptions(){const people=await DB.allPeople();const list=$("savedRecipientOptions");if(list)list.innerHTML=people.map(p=>'<option value="'+escapeHtml(p.name)+'"></option>').join("");}
+$("recipient").addEventListener("change",async()=>{const name=$("recipient").value.trim();if(!name)return;const people=await DB.allPeople(),p=people.find(x=>String(x.name||"").trim()===name);if(!p)return;$("recipientPhone").value=p.phone||"";$("recipientBackupPhone").value=p.backupPhone||"";$("recipientSocial").value=p.social||"";$("recipientBirthDate").value=p.birthDate?displayJalali(p.birthDate):"";document.querySelectorAll("#audienceAgeOptions input").forEach(x=>x.checked=x.value===(p.ageGroup||""));});
+
 async function deleteAsset(id){if(window.SolhaAuth&&!window.SolhaAuth.can("assets_delete")){toast("دسترسی حذف برای شما فعال نیست.",true);return;}const a=assets.find(x=>x.id===Number(id));if(!a||!confirm(`کتاب «${a.product}» با کد ${a.code} حذف شود؟`))return;await DB.addHistory({assetId:a.id,code:a.code,product:a.product,action:"حذف کتاب",createdAt:new Date().toISOString(),details:"کتاب از فهرست حذف شد"});await DB.delete(id);if($("assetId").value===String(id))resetForm();await refresh();toast("کتاب حذف شد.");}
 let pendingLoanId=null, pendingReturnId=null;
 async function toggleLoan(id){
